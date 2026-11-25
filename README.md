@@ -80,7 +80,7 @@ Kontrak JSON, nama key, dan nilai source_type yang diizinkan dikunci sistem dan 
 4. **Crossref** menjadi sumber utama fakta keberadaan karya. DOI diperiksa dengan `/works/{doi}`; 404 dilanjutkan ke `/works/{doi}/agency`. DOI yang merujuk karya lain memicu pencarian teks.
 5. **Pencarian teks** memakai satu `query.bibliographic` berisi referensi lengkap, `rows=5`, dan field `select` yang diperlukan. Tidak ada filter terpisah.
 6. **Matching** memakai normalized Levenshtein dan Jaro-Winkler. Kandidat berambang tinggi langsung ditemukan; kandidat ambigu dapat dibandingkan LLM; kandidat rendah tidak ditemukan.
-7. **Fallback OpenAlex**: bila Crossref tidak menghasilkan kandidat yang memadai, sistem mencari di OpenAlex sebagai indeks pelengkap; hasilnya dinilai dengan matcher yang sama dan digabung dengan kandidat Crossref.
+7. **Fallback OpenAlex**: bila Crossref tidak menghasilkan kandidat yang memadai, sistem mencari di OpenAlex sebagai indeks pelengkap; hasilnya dinilai dengan matcher yang sama dan digabung dengan kandidat Crossref. Pencarian memakai teks referensi penuh sehingga presisinya terbatas untuk judul yang mirip.
 8. **Pelabelan** membedakan metadata berbeda, sumber di luar cakupan Crossref, DOI agency lain, kegagalan parsing, dan referensi jurnal/konferensi yang tidak ditemukan.
 
 Bobot serta `T_high`/`T_low` awal berada di `src/lib/config.ts`. Nilai tersebut adalah titik awal rekayasa, **belum dikalibrasi dengan dataset validasi penelitian**.
