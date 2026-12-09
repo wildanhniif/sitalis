@@ -55,7 +55,10 @@ export function SkillEditor() {
       return;
     }
     if (!skillRoles.some((role) => result.data[role].editable.trim().length > 0)) {
-      clearStoredSkill();
+      if (!clearStoredSkill()) {
+        setFeedback("Skill lama tidak dapat dihapus dari penyimpanan browser.");
+        return;
+      }
       setStatus("default");
       setFeedback("Semua kolom kosong. Skill dikembalikan ke default.");
       return;
@@ -69,10 +72,13 @@ export function SkillEditor() {
   };
 
   const handleReset = () => {
-    const cleared = clearStoredSkill();
+    if (!clearStoredSkill()) {
+      setFeedback("Skill tidak dapat dihapus dari penyimpanan browser.");
+      return;
+    }
     setValues(emptySkill);
     setStatus("default");
-    setFeedback(cleared ? "Skill dikembalikan ke default." : "Skill default aktif, tetapi penyimpanan browser tidak dapat dibersihkan.");
+    setFeedback("Skill dikembalikan ke default.");
   };
 
   return (

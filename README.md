@@ -5,7 +5,7 @@ Memeriksa keberadaan karya dan kesesuaian metadatanya terhadap Crossref, lalu me
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Vitest](https://img.shields.io/badge/tests-41%20lulus-6E9F18?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/tests-62%20lulus-6E9F18?logo=vitest&logoColor=white)
 ![Konteks](https://img.shields.io/badge/konteks-skripsi%20S1%20Informatika-1f6feb)
 
 Aplikasi web untuk memeriksa keberadaan referensi dan kesesuaian metadatanya dengan Crossref. Sitalis memberikan **dugaan yang disertai bukti, bukan vonis** bahwa suatu referensi pasti palsu. Sistem tidak menilai apakah isi kutipan mendukung argumen dalam naskah.
@@ -123,7 +123,7 @@ Ringkasan hasil pengujian end-to-end pada dataset benchmark 80 entri (20 per kel
 
 Rincian per label dan confusion matrix run 200 entri ada di `metrics.json`; pembahasan run 80 entri ada di [LAPORAN_BENCHMARK.md](LAPORAN_BENCHMARK.md). Posisi riset terhadap penelitian pembanding ada di [ANALISIS_NOVELTY.md](ANALISIS_NOVELTY.md).
 
-Tersedia dataset benchmark seimbang 200 entri di `data/benchmark_200.csv` (50 valid, 50 partial, 50 suspected, 50 unverified). Entri valid dan partial memakai record ber-DOI dari Crossref/PubMed; entri suspected memakai 50 sitasi `major_hallucination` dari dataset CiteCheck; entri unverified memakai buku, laporan, regulasi, dan skripsi nyata di luar Crossref. Dataset 80 entri (`data/benchmark_80.csv`) dan 60 entri (`data/benchmark_60.csv`) tetap tersedia untuk komparabilitas.
+Tersedia dataset benchmark seimbang 200 entri di `data/benchmark_200.csv` (50 valid, 50 partial, 50 suspected, 50 unverified). Entri valid dan partial memakai record ber-DOI dari Crossref/PubMed; entri suspected memakai 50 sitasi `major_hallucination` dari dataset CiteCheck; entri unverified memakai buku, laporan, regulasi, skripsi, artikel jurnal lokal, dan sumber web nyata di luar Crossref. Dataset 80 entri (`data/benchmark_80.csv`) dan 60 entri (`data/benchmark_60.csv`) tetap tersedia untuk komparabilitas.
 
 Validasi integritas struktur dataset dapat dilakukan kapan saja tanpa API key:
 ```bash

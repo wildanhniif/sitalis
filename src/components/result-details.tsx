@@ -125,7 +125,7 @@ function WorkSummary({
             {loading ? "Meringkas abstrak…" : "Hasilkan ringkasan via AI"}
           </Button>
           <p className="mt-2 text-[11px] text-muted-foreground/80">
-            Panggilan LLM dibatasi 180 token ke endpoint yang dikonfigurasi pada .env.
+            Panggilan LLM dibatasi 180 token ke endpoint yang dikonfigurasi pada halaman Pengaturan atau .env.
           </p>
         </>
       ) : (

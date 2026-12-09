@@ -90,7 +90,7 @@ export default function AboutPage() {
             <ShieldCheck className="size-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="mt-3.5 text-sm font-semibold text-foreground">Privasi & Penyimpanan Data</h2>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              Aplikasi ini beroperasi tanpa database terpusat pihak ketiga. Seluruh riwayat pengujian hanya tersimpan di localStorage browser Anda. Naskah lengkap Anda tidak pernah diunggah ke pihak luar.
+              Aplikasi ini tidak memakai basis data terpusat. Riwayat utama tersimpan di localStorage browser; server hanya menyimpan cache sementara maksimal 50 laporan di memori. Berkas diproses di server untuk ekstraksi teks, lalu hanya entri referensi yang dikirim ke Crossref, OpenAlex, dan penyedia LLM.
             </p>
           </div>
           <div className="card p-5">
