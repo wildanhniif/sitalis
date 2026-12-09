@@ -28,11 +28,12 @@ export function SkillEditor() {
 
   const load = useCallback(() => {
     const stored = getStoredSkill();
-    if (stored) {
+    if (stored && skillRoles.some((role) => stored[role].editable.trim().length > 0)) {
       setValues(stored);
       setStatus("custom");
     } else {
-      setValues(emptySkill);
+      if (stored) clearStoredSkill();
+      setValues(stored ?? emptySkill);
       setStatus("default");
     }
   }, []);
@@ -53,6 +54,12 @@ export function SkillEditor() {
       setFeedback("Teks skill melebihi batas 5000 karakter per peran.");
       return;
     }
+    if (!skillRoles.some((role) => result.data[role].editable.trim().length > 0)) {
+      clearStoredSkill();
+      setStatus("default");
+      setFeedback("Semua kolom kosong. Skill dikembalikan ke default.");
+      return;
+    }
     if (saveStoredSkill(result.data)) {
       setStatus("custom");
       setFeedback("Skill tersimpan di browser dan berlaku untuk pemeriksaan berikutnya.");
@@ -62,10 +69,10 @@ export function SkillEditor() {
   };
 
   const handleReset = () => {
-    clearStoredSkill();
+    const cleared = clearStoredSkill();
     setValues(emptySkill);
     setStatus("default");
-    setFeedback("Skill dikembalikan ke default.");
+    setFeedback(cleared ? "Skill dikembalikan ke default." : "Skill default aktif, tetapi penyimpanan browser tidak dapat dibersihkan.");
   };
 
   return (
@@ -114,14 +121,17 @@ export function SkillEditor() {
               className="w-full rounded-lg border border-border/80 bg-background p-3 text-xs leading-relaxed text-foreground outline-none transition-colors focus:border-sky-500/60 dark:bg-surface"
             />
             <p className="mt-1 text-[11px] text-muted-foreground">
-              Kosongkan untuk memakai instruksi default. Karakter tersisa: {5000 - values[role].editable.length}.
+              Kosongkan untuk memakai instruksi default.{" "}
+              {values[role].editable.length > 5000
+                ? `Melebihi batas ${values[role].editable.length - 5000} karakter.`
+                : `Karakter tersisa: ${5000 - values[role].editable.length}.`}
             </p>
           </div>
         ))}
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <Button size="sm" onClick={handleSave}>
+        <Button size="sm" onClick={handleSave} disabled={skillRoles.some((role) => values[role].editable.length > 5000)}>
           <Save className="size-3.5" /> Simpan Skill
         </Button>
         <Button variant="secondary" size="sm" onClick={handleReset} disabled={status !== "custom"}>

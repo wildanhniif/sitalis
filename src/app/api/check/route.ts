@@ -1,4 +1,4 @@
-import { skillSchema } from "@/lib/llm/skill";
+import { skillSchema, type StoredSkill } from "@/lib/llm/skill";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { getCrossrefClient } from "@/lib/crossref/client";
@@ -13,7 +13,7 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 const inputSchema = z.object({
-  skill: skillSchema.nullish(),
+  skill: z.unknown().optional(),
   references: z.array(z.string().trim().min(15).max(30_000)).min(1).max(200),
   title: z.string().trim().max(200).default("Pemeriksaan referensi"),
   source: z.enum(["upload", "paste"]).default("paste"),
@@ -25,6 +25,14 @@ export async function POST(request: Request) {
     input = inputSchema.parse(await request.json());
   } catch {
     return Response.json({ error: "Daftar referensi tidak valid. Periksa entri kosong atau batas 200 referensi." }, { status: 400 });
+  }
+  let skill: StoredSkill | undefined;
+  if (input.skill != null) {
+    const parsedSkill = skillSchema.safeParse(input.skill);
+    if (!parsedSkill.success) {
+      return Response.json({ error: "Profil skill tidak valid." }, { status: 400 });
+    }
+    skill = parsedSkill.data;
   }
   const config = getEffectiveConfig();
   if (!config.crossrefMailto || !config.llmBaseUrl || !config.llmModel) {
@@ -42,7 +50,7 @@ export async function POST(request: Request) {
         for (let index = 0; index < input.references.length; index++) {
           let result: CheckResult;
           try {
-            result = await checkReference(input.references[index], { crossref: getCrossrefClient(), llm: getLlmClient(), openalex: getOpenAlexClient(), skill: input.skill ?? undefined });
+            result = await checkReference(input.references[index], { crossref: getCrossrefClient(), llm: getLlmClient(), openalex: getOpenAlexClient(), skill });
           } catch (error) {
             result = { id: randomUUID(), referenceText: input.references[index], parsed: null, label: "unverified", reason: "Pemeriksaan terhenti karena layanan tidak tersedia.", evidence: error instanceof Error ? error.message : "Kesalahan layanan.", candidates: [], bestCandidate: null, comparatorUsed: false, elapsedMs: 0, tokens: 0 };
           }

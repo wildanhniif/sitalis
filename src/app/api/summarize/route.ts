@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const inputSchema = z.object({
-  skill: skillSchema.nullish(),
+  skill: z.unknown().optional(),
   doi: z.string().trim().max(300).regex(/^10\.\d{4,9}\/\S+$/i, "Format DOI tidak valid."),
 });
 
@@ -21,7 +21,13 @@ export async function POST(request: Request) {
   try {
     const input = inputSchema.parse(await request.json());
     doi = input.doi;
-    skill = input.skill ?? undefined;
+    if (input.skill != null) {
+      const parsedSkill = skillSchema.safeParse(input.skill);
+      if (!parsedSkill.success) {
+        return Response.json({ error: "Profil skill tidak valid." }, { status: 400, headers: noStore });
+      }
+      skill = parsedSkill.data;
+    }
   } catch {
     return Response.json({ error: "DOI yang diminta tidak valid." }, { status: 400, headers: noStore });
   }

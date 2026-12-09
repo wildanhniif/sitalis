@@ -37,10 +37,6 @@ export function buildSkillPrompt(role: SkillRole, skill?: StoredSkill | null): s
   return `${editable} ${DEFAULT_SKILL[role].locked}`;
 }
 
-export function buildSkillProfile(skill?: StoredSkill | null): SkillProfile {
-  return Object.fromEntries(skillRoles.map((role) => [role, { editable: skill?.[role]?.editable ?? DEFAULT_SKILL[role].editable, locked: DEFAULT_SKILL[role].locked }])) as SkillProfile;
-}
-
 export function parseStoredSkill(value: string | null): StoredSkill | null {
   if (!value) return null;
   try {
