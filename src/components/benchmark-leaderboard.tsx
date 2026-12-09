@@ -90,14 +90,14 @@ export function BenchmarkLeaderboard() {
     const response = await fetch("/api/benchmark/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ baseUrl, apiKey, model, dataset: "benchmark_60.csv" }),
+      body: JSON.stringify({ baseUrl, apiKey, model, dataset: "benchmark_200.csv" }),
     });
     const data = await response.json();
     if (!response.ok) {
       setError(data.error ?? "Gagal memulai benchmark.");
       return;
     }
-    setJob({ id: data.jobId, status: "running", done: 0, total: 60, current: "", startedAt: Date.now(), elapsedMs: 0 });
+    setJob({ id: data.jobId, status: "running", done: 0, total: 200, current: "", startedAt: Date.now(), elapsedMs: 0 });
   };
 
   const handleImport = async (file: File) => {
@@ -136,7 +136,7 @@ export function BenchmarkLeaderboard() {
             <Trophy className="size-4 text-amber-500" /> Leaderboard Antar-Model
           </h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Jalankan benchmark 60 sampel dengan model LLM berbeda langsung dari web, hasil tersimpan di server dan diurutkan dari macro-F1 terbaik.
+            Jalankan benchmark 200 sampel dengan model LLM berbeda langsung dari web, hasil tersimpan di server dan diurutkan dari macro-F1 terbaik.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -183,7 +183,7 @@ export function BenchmarkLeaderboard() {
             </label>
           </div>
           <p className="text-[11px] text-muted-foreground">
-            Endpoint harus kompatibel OpenAI (memiliki /chat/completions). Dataset: benchmark_60.csv (60 sampel, 15 per label). Satu benchmark berjalan ±5-10 menit di server; jangan tutup halaman ini.
+            Endpoint harus kompatibel OpenAI (memiliki /chat/completions). Dataset: benchmark_200.csv (200 sampel, 50 per label). Satu benchmark berjalan ±30-60 menit di server; jangan tutup halaman ini.
           </p>
           {job ? (
             <div className="space-y-2">

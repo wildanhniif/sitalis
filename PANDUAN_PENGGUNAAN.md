@@ -245,16 +245,16 @@ id,reference_text,true_label,source_type
 
 `id` harus unik. `true_label` berisi `valid`, `partial`, `suspected`, atau `unverified`. `source_type` adalah metadata dataset; pipeline tetap menentukan jenis sumber dari teks referensi.
 
-Jalankan evaluasi menggunakan dataset benchmark 60 entri:
+Jalankan evaluasi menggunakan dataset benchmark 200 entri:
 
 ```bash
-npm run eval -- data/benchmark_60.csv
+npm run eval -- data/benchmark_200.csv
 ```
 
 Validasi integritas dataset dapat dilakukan kapan saja tanpa memanggil API:
 
 ```bash
-npx tsx scripts/validate-dataset.ts data/benchmark_60.csv
+npx tsx scripts/validate-dataset.ts data/benchmark_200.csv
 ```
 
 Output:
@@ -262,7 +262,7 @@ Output:
 - `predictions.csv`;
 - `metrics.json`.
 
-Evaluasi memakai pipeline dan kredensial yang sama sehingga dapat menghabiskan kuota LLM. Gunakan `data/benchmark_60.csv` yang sudah memiliki ground truth seimbang 4 kelas untuk pelaporan performa Bab 4 skripsi.
+Evaluasi memakai pipeline dan kredensial yang sama sehingga dapat menghabiskan kuota LLM. Gunakan `data/benchmark_200.csv` yang sudah memiliki ground truth seimbang 4 kelas (50 entri per label, termasuk sumber Indonesia tanpa DOI) untuk pelaporan performa Bab 4 skripsi. Dataset 80 dan 60 entri tetap tersedia untuk komparabilitas.
 
 ## 13. Menjalankan mode produksi lokal
 

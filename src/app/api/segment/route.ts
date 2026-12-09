@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getLlmClient } from "@/lib/llm/client";
+import { getEffectiveConfig } from "@/lib/runtime-config";
 import { segmentWithLlm } from "@/lib/llm/segmenter";
 
 export const runtime = "nodejs";
@@ -15,7 +16,8 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Teks terlalu panjang (maksimum 20.000 karakter) atau tidak valid untuk dirapikan otomatis." }, { status: 400, headers: noStore });
   }
-  if (!process.env.LLM_BASE_URL || !process.env.LLM_MODEL) {
+  const config = getEffectiveConfig();
+  if (!config.llmBaseUrl || !config.llmModel) {
     return Response.json({ error: "Konfigurasi LLM belum lengkap." }, { status: 503, headers: noStore });
   }
   try {

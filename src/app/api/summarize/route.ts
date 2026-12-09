@@ -2,6 +2,7 @@ import { skillSchema, type StoredSkill } from "@/lib/llm/skill";
 import { z } from "zod";
 import { getCrossrefClient } from "@/lib/crossref/client";
 import { getLlmClient, LlmResponseError } from "@/lib/llm/client";
+import { getEffectiveConfig } from "@/lib/runtime-config";
 import { summarizeWork } from "@/lib/llm/summary";
 
 export const runtime = "nodejs";
@@ -25,7 +26,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "DOI yang diminta tidak valid." }, { status: 400, headers: noStore });
   }
 
-  if (!process.env.CROSSREF_MAILTO || !process.env.LLM_BASE_URL || !process.env.LLM_MODEL) {
+  const config = getEffectiveConfig();
+  if (!config.crossrefMailto || !config.llmBaseUrl || !config.llmModel) {
     return Response.json({ error: "Konfigurasi LLM atau CROSSREF_MAILTO belum lengkap." }, { status: 503, headers: noStore });
   }
 

@@ -1,0 +1,1755 @@
+{
+  "generated_at": "2026-12-07T11:06:13Z",
+  "dataset": "benchmark_200.csv",
+  "composition": {
+    "valid": 50,
+    "partial": 50,
+    "suspected": 50,
+    "unverified": 50
+  },
+  "sources": {
+    "valid_partial": "OpenAlex/PubMed works with DOI, type article/conference-paper, 2015-2025; partial entries use publication_year +1",
+    "suspected": "CiteCheck corruption_metadata.json, ground_truth_label=hallucinated_major (326 records)",
+    "unverified": "Open Library books with ISBN and no DOI",
+    "legacy": "20 valid, 20 partial, and 20 unverified entries retained from benchmark_80.csv"
+  },
+  "entries": [
+    {
+      "id": "1",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "1"
+    },
+    {
+      "id": "2",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "2"
+    },
+    {
+      "id": "3",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "3"
+    },
+    {
+      "id": "4",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "4"
+    },
+    {
+      "id": "5",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "5"
+    },
+    {
+      "id": "6",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "6"
+    },
+    {
+      "id": "7",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "7"
+    },
+    {
+      "id": "8",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "8"
+    },
+    {
+      "id": "9",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "9"
+    },
+    {
+      "id": "10",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "10"
+    },
+    {
+      "id": "11",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "11"
+    },
+    {
+      "id": "12",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "12"
+    },
+    {
+      "id": "13",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "13"
+    },
+    {
+      "id": "14",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "14"
+    },
+    {
+      "id": "15",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "15"
+    },
+    {
+      "id": "16",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "61"
+    },
+    {
+      "id": "17",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "62"
+    },
+    {
+      "id": "18",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "63"
+    },
+    {
+      "id": "19",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "64"
+    },
+    {
+      "id": "20",
+      "label": "valid",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "65"
+    },
+    {
+      "id": "21",
+      "label": "valid",
+      "source": "pubmed",
+      "doi": "10.1016/j.jcms.2025.08.004",
+      "pmid": "40830000"
+    },
+    {
+      "id": "22",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.ijhm.2014.12.004",
+      "openalex": "https://openalex.org/W2087023459",
+      "query": "Academic foundations of hospitality management research with an emerging country focus: A citation and co-citation analysis"
+    },
+    {
+      "id": "23",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1007/978-3-319-25485-2_6",
+      "openalex": "https://openalex.org/W2295857822",
+      "query": "Author Profiling and Plagiarism Detection"
+    },
+    {
+      "id": "24",
+      "label": "valid",
+      "source": "pubmed",
+      "doi": "10.1038/s41415-026-0094-9",
+      "pmid": "42601424"
+    },
+    {
+      "id": "25",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.jss.2015.06.063",
+      "openalex": "https://openalex.org/W806202468",
+      "query": "Continuous software engineering: A roadmap and agenda"
+    },
+    {
+      "id": "26",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1109/ms.2015.62",
+      "openalex": "https://openalex.org/W2326454698",
+      "query": "Docker [Software engineering]"
+    },
+    {
+      "id": "27",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1109/apsec.2015.53",
+      "openalex": "https://openalex.org/W2362779523",
+      "query": "Eye-Tracking Metrics in Software Engineering"
+    },
+    {
+      "id": "28",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.eswa.2015.07.048",
+      "openalex": "https://openalex.org/W1019309611",
+      "query": "PDLK: Plagiarism detection using linguistic knowledge"
+    },
+    {
+      "id": "29",
+      "label": "valid",
+      "source": "pubmed",
+      "doi": "10.1371/journal.pone.0319551",
+      "pmid": "40198663"
+    },
+    {
+      "id": "30",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1109/isit.2015.7282975",
+      "openalex": "https://openalex.org/W1962818100",
+      "query": "Private information retrieval for coded storage"
+    },
+    {
+      "id": "31",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1260/0309-524x.39.1.1",
+      "openalex": "https://openalex.org/W2040933335",
+      "query": "Reference Cases for Verification of Operation and Maintenance Simulation Models for Offshore Wind Farms"
+    },
+    {
+      "id": "32",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1109/tencon.2015.7372818",
+      "openalex": "https://openalex.org/W2247962317",
+      "query": "Reference Model of specifications toward Independent Verification and Validation"
+    },
+    {
+      "id": "33",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.7710/2162-3309.1236",
+      "openalex": "https://openalex.org/W1946443269",
+      "query": "Scholarly Communication as a Core Competency: Prevalence, Activities, and Concepts of Scholarly Communication Librarianship as Shown Through Job Advertisements"
+    },
+    {
+      "id": "34",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1108/el-09-2014-0160",
+      "openalex": "https://openalex.org/W2165041528",
+      "query": "Scholarly communication trends in the digital age"
+    },
+    {
+      "id": "35",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1111/bjet.12345",
+      "openalex": "https://openalex.org/W2105582967",
+      "query": "Social network aided plagiarism detection"
+    },
+    {
+      "id": "36",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.is.2015.07.008",
+      "openalex": "https://openalex.org/W2103849350",
+      "query": "Social networks and information retrieval, how are they converging? A survey, a taxonomy and an analysis of social information retrieval approaches and platforms"
+    },
+    {
+      "id": "37",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1561/1500000043",
+      "openalex": "https://openalex.org/W2271423210",
+      "query": "Temporal Information Retrieval"
+    },
+    {
+      "id": "38",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1109/rev.2015.7087258",
+      "openalex": "https://openalex.org/W2077994427",
+      "query": "The bibliographic reference collection GRC2014 for the Online Laboratory Research community"
+    },
+    {
+      "id": "39",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.5334/dsj-2015-008",
+      "openalex": "https://openalex.org/W1953762146",
+      "query": "Towards Data Science"
+    },
+    {
+      "id": "40",
+      "label": "valid",
+      "source": "pubmed",
+      "doi": "10.7717/peerj-cs.3128",
+      "pmid": "40989286"
+    },
+    {
+      "id": "41",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1613/jair.4992",
+      "openalex": "https://openalex.org/W1888026739",
+      "query": "A Primer on Neural Network Models for Natural Language Processing"
+    },
+    {
+      "id": "42",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.jss.2016.09.015",
+      "openalex": "https://openalex.org/W2522186013",
+      "query": "A survey of the use of crowdsourcing in software engineering"
+    },
+    {
+      "id": "43",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.fss.2016.12.018",
+      "openalex": "https://openalex.org/W2567481001",
+      "query": "Aggregation operators in Information Retrieval"
+    },
+    {
+      "id": "44",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1080/09737766.2016.1213967",
+      "openalex": "https://openalex.org/W2559351005",
+      "query": "Citation Analysis of Science"
+    },
+    {
+      "id": "45",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.dss.2016.03.006",
+      "openalex": "https://openalex.org/W2510695141",
+      "query": "Cloud computing research in the IS discipline: A citation/co-citation analysis"
+    },
+    {
+      "id": "46",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1016/j.acalib.2016.09.001",
+      "openalex": "https://openalex.org/W2518670245",
+      "query": "Comparison of the Accuracy of Bibliographical References Generated for Medical Citation Styles by EndNote, Mendeley, RefWorks and Zotero"
+    },
+    {
+      "id": "47",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.1080/12460125.2016.1171610",
+      "openalex": "https://openalex.org/W2344311283",
+      "query": "Data science: supporting decision-making"
+    },
+    {
+      "id": "48",
+      "label": "valid",
+      "source": "openalex",
+      "doi": "10.2218/jls.v0i0.1403",
+      "openalex": "https://openalex.org/W2264652416",
+      "query": "Detailed Guide to Citing Bibliographic References"
+    },
+    {
+      "id": "49",
+      "label": "valid",
+      "source": "pubmed",
+      "doi": "10.2196/72998",
+      "pmid": "40173368"
+    },
+    {
+      "id": "50",
+      "label": "valid",
+      "source": "pubmed",
+      "doi": "10.1002/alr.23347",
+      "pmid": "38526947"
+    },
+    {
+      "id": "51",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "16"
+    },
+    {
+      "id": "52",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "17"
+    },
+    {
+      "id": "53",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "18"
+    },
+    {
+      "id": "54",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "19"
+    },
+    {
+      "id": "55",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "20"
+    },
+    {
+      "id": "56",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "21"
+    },
+    {
+      "id": "57",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "22"
+    },
+    {
+      "id": "58",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "23"
+    },
+    {
+      "id": "59",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "24"
+    },
+    {
+      "id": "60",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "25"
+    },
+    {
+      "id": "61",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "26"
+    },
+    {
+      "id": "62",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "27"
+    },
+    {
+      "id": "63",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "28"
+    },
+    {
+      "id": "64",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "29"
+    },
+    {
+      "id": "65",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "30"
+    },
+    {
+      "id": "66",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "66"
+    },
+    {
+      "id": "67",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "67"
+    },
+    {
+      "id": "68",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "68"
+    },
+    {
+      "id": "69",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "69"
+    },
+    {
+      "id": "70",
+      "label": "partial",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "70"
+    },
+    {
+      "id": "71",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.jbiomech.2016.10.033",
+      "openalex": "https://openalex.org/W2540116223",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "Gait biomechanics in the era of data science"
+    },
+    {
+      "id": "72",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.12688/f1000research.8414.1",
+      "openalex": "https://openalex.org/W2341060485",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "Innovations in scholarly communication - global survey on research tool usage"
+    },
+    {
+      "id": "73",
+      "label": "partial",
+      "source": "pubmed",
+      "doi": "10.1080/08989621.2021.1911654",
+      "pmid": "33792427",
+      "mutation": "publication_year +1",
+      "base_year": 2022
+    },
+    {
+      "id": "74",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1001/jama.2015.18421",
+      "openalex": "https://openalex.org/W2254050631",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "Machine Learning and the Profession of Medicine"
+    },
+    {
+      "id": "75",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.jbusres.2016.11.009",
+      "openalex": "https://openalex.org/W2565408710",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "Mapping the luxury research landscape: A bibliometric citation analysis"
+    },
+    {
+      "id": "76",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1017/s1351324915000443",
+      "openalex": "https://openalex.org/W2565026778",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "NLP-driven citation analysis for scientometrics"
+    },
+    {
+      "id": "77",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1001/jamaoncol.2016.0213",
+      "openalex": "https://openalex.org/W2345195116",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "Natural Language Processing in Oncology: A Review"
+    },
+    {
+      "id": "78",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.lisr.2016.04.004",
+      "openalex": "https://openalex.org/W2398186720",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "Scholarly communication and academic librarians"
+    },
+    {
+      "id": "79",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.6017/ihe.2016.87.9494",
+      "openalex": "https://openalex.org/W2510354623",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "The Global Challenge of Academic Integrity"
+    },
+    {
+      "id": "80",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.18653/v1/p16-2096",
+      "openalex": "https://openalex.org/W2511234952",
+      "mutation": "publication_year +1",
+      "base_year": 2016,
+      "query": "The Social Impact of Natural Language Processing"
+    },
+    {
+      "id": "81",
+      "label": "partial",
+      "source": "pubmed",
+      "doi": "10.5114/reum.2021.105974",
+      "pmid": "34538939",
+      "mutation": "publication_year +1",
+      "base_year": 2021
+    },
+    {
+      "id": "82",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1080/10618600.2017.1384734",
+      "openalex": "https://openalex.org/W2557007068",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "50 Years of Data Science"
+    },
+    {
+      "id": "83",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1145/3130348.3130368",
+      "openalex": "https://openalex.org/W2093390569",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "A Language Modeling Approach to Information Retrieval"
+    },
+    {
+      "id": "84",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1109/compsac.2017.164",
+      "openalex": "https://openalex.org/W2755364614",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "A Study of Machine Learning in Healthcare"
+    },
+    {
+      "id": "85",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1007/s11192-017-2560-2",
+      "openalex": "https://openalex.org/W2766227859",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "A content-based citation analysis study based on text categorization"
+    },
+    {
+      "id": "86",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1109/ictas.2017.7920663",
+      "openalex": "https://openalex.org/W2613356413",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "A distance-based approach to modelling reference signature for verification"
+    },
+    {
+      "id": "87",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.jss.2017.06.021",
+      "openalex": "https://openalex.org/W2625259048",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "A framework for gamification in software engineering"
+    },
+    {
+      "id": "88",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.future.2017.11.023",
+      "openalex": "https://openalex.org/W2774570661",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "An integrated approach for intrinsic plagiarism detection"
+    },
+    {
+      "id": "89",
+      "label": "partial",
+      "source": "pubmed",
+      "doi": "10.4082/kjfm.2017.38.1.1",
+      "pmid": "28197325",
+      "mutation": "publication_year +1",
+      "base_year": 2017
+    },
+    {
+      "id": "90",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.2979/mande.18.1.05",
+      "openalex": "https://openalex.org/W4414115914",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Bibliographical References"
+    },
+    {
+      "id": "91",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1109/icpc.2017.24",
+      "openalex": "https://openalex.org/W2729710884",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Bug Localization with Combination of Deep Learning and Information Retrieval"
+    },
+    {
+      "id": "92",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.jebdp.2017.08.003",
+      "openalex": "https://openalex.org/W2753066651",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Citation Analysis and Trends in review articles in dentistry"
+    },
+    {
+      "id": "93",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.jcbs.2017.04.009",
+      "openalex": "https://openalex.org/W2604923761",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Citation analysis of relational frame theory: 2009–2016"
+    },
+    {
+      "id": "94",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1016/j.heliyon.2017.e00300",
+      "openalex": "https://openalex.org/W2612430136",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Citation analysis of scientific categories"
+    },
+    {
+      "id": "95",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1007/s11192-017-2247-8",
+      "openalex": "https://openalex.org/W2522876520",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Citation analysis with microsoft academic"
+    },
+    {
+      "id": "96",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1109/ms.2017.52",
+      "openalex": "https://openalex.org/W2602758315",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Crowdsourcing for Software Engineering"
+    },
+    {
+      "id": "97",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1007/s13347-017-0273-3",
+      "openalex": "https://openalex.org/W2736758126",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Data Science as Machinic Neoplatonism"
+    },
+    {
+      "id": "98",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1002/bul2.2017.1720430409",
+      "openalex": "https://openalex.org/W2608632146",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Data Science in Libraries"
+    },
+    {
+      "id": "99",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1145/3076253",
+      "openalex": "https://openalex.org/W3104305579",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Data Science: A Comprehensive Overview"
+    },
+    {
+      "id": "100",
+      "label": "partial",
+      "source": "openalex",
+      "doi": "10.1145/3015456",
+      "openalex": "https://openalex.org/W3099525536",
+      "mutation": "publication_year +1",
+      "base_year": 2017,
+      "query": "Data science: challenges and directions"
+    },
+    {
+      "id": "101",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "1-astrophysics",
+      "citation_number": 1,
+      "topic": "astrophysics",
+      "original_citation": "[Bean & Melchiorri, 2009, Current constraints on the dark energy equation of state](https://arxiv.org/pdf/astro-ph/0110472.pdf)",
+      "corrupted_citation": "[Farnsworth & Qanzar, 2016, Temporal Dynamics of Quantum Gravitational Waves Using the HelioTrace Method](https://arxiv.org/pdf/astro-ph/1602.8745.pdf)",
+      "changes": "Title changed from 'Current constraints on the dark energy equation of state' to 'Temporal Dynamics of Quantum Gravitational Waves Using the HelioTrace Method'. Authors changed to 'Farnsworth & Qanzar'. Year changed to 2016. arXiv ID changed to a fabricated one. URL fabricated.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "102",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "1-astrophysics",
+      "citation_number": 4,
+      "topic": "astrophysics",
+      "original_citation": "[Huterer & University), 2009, Parameterization of Dark-Energy Properties: a Principal-Component Approach](https://arxiv.org/pdf/astro-ph/0207517.pdf)",
+      "corrupted_citation": "[Renderman & Heliosphere, 2014, Fluctuation Modelling of Celestial Baryons: A Quantum-Flux Methodology](https://arxiv.org/pdf/astro-ph/1407.1234.pdf)",
+      "changes": "Title changed from 'Parameterization of Dark-Energy Properties: a Principal-Component Approach' to 'Fluctuation Modelling of Celestial Baryons: A Quantum-Flux Methodology'. Authors changed to 'Renderman & Heliosphere'. Year changed to 2014. arXiv ID changed to a fabricated one. URL fabricated.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "103",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "1-astrophysics",
+      "citation_number": 11,
+      "topic": "astrophysics",
+      "original_citation": "[Lee & Park, 2011, Constraining the Dark Energy Equation of State with Cosmic Voids](https://arxiv.org/pdf/0704.0881.pdf)",
+      "corrupted_citation": "[Tavern & Reddington, 2017, Assessing Gravitational Anomalies in Cosmic Webs via Multi-Dimensional Tensor Analysis](https://arxiv.org/pdf/astro-ph/1708.2219.pdf)",
+      "changes": "Title changed from 'Constraining the Dark Energy Equation of State with Cosmic Voids' to 'Assessing Gravitational Anomalies in Cosmic Webs via Multi-Dimensional Tensor Analysis'. Authors changed to 'Tavern & Reddington'. Year changed to 2017. arXiv ID changed to a fabricated one. URL fabricated.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "104",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "4-astrophysics",
+      "citation_number": 9,
+      "topic": "astrophysics",
+      "original_citation": "[Kawasaki & Murai, 2019, Formation of supermassive primordial black holes by Affleck-Dine mechanism](https://arxiv.org/pdf/1907.02273.pdf)",
+      "corrupted_citation": "[Takeda & Yoshida, 2022, Emergent Singularity Creation via Graviton Turbulence Dynamics](https://arxiv.org/pdf/2208.11392.pdf)",
+      "changes": "Changed the authors from 'Kawasaki & Murai' to 'Takeda & Yoshida', updated the year from 2019 to 2022, and modified the title to 'Emergent Singularity Creation via Graviton Turbulence Dynamics'.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "105",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "7-biophysics",
+      "citation_number": 1,
+      "topic": "biophysics",
+      "original_citation": "[Romeo et al., 2023, Learning developmental mode dynamics from single-cell trajectories](https://arxiv.org/pdf/2103.08130.pdf)",
+      "corrupted_citation": "[Fitzgerald & Turing, 2025, Integrating Quantum Fluctuations and Biochemical Pathways in Multi-Cellular EchoSystems](https://arxiv.org/pdf/2204.19672.pdf)",
+      "changes": "Changed title to 'Integrating Quantum Fluctuations and Biochemical Pathways in Multi-Cellular EchoSystems', which combines quantum mechanics and biochemistry, using fabricated terms. Authors changed to Fitzgerald & Turing. Year updated to 2025. Altered arXiv ID to make it plausible.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "106",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "7-biophysics",
+      "citation_number": 15,
+      "topic": "biophysics",
+      "original_citation": "[Knorr & Dimova, 2018, Micron-sized domains in quasi single-component giant vesicles](https://arxiv.org/pdf/1803.10044.pdf)",
+      "corrupted_citation": "[Hargrove & Huxley, 2020, Macromolecular Clusters in Hybrid Quantum-Biological Interfaces](https://arxiv.org/pdf/2011.67890.pdf)",
+      "changes": "Changed the title to 'Macromolecular Clusters in Hybrid Quantum-Biological Interfaces', merging hybrid technology with biophysics. Authors updated to Hargrove & Huxley and year to 2020. Adjusted the arXiv ID.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "107",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "14-gravitational_physics",
+      "citation_number": 9,
+      "topic": "gravitational_physics",
+      "original_citation": "[Bellie et al., 2023, The unresolved stochastic background from compact binary mergers detectable by next-generation ground-based gravitational-wave observatories](https://arxiv.org/pdf/2310.02517.pdf)",
+      "corrupted_citation": "[Morrison & Knox, 2026, Exploring the Entangled Quantum Echoes from Stellar Collapse Events via the OmniWave Framework in Space-Time](https://arxiv.org/pdf/2605.98765.pdf)",
+      "changes": "Title altered to focus on 'Entangled Quantum Echoes' and the 'OmniWave Framework'. Authors changed to 'Morrison & Knox', year to 2026, and DOI to a plausible, fabricated identifier.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "108",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "18-nuclear_physics",
+      "citation_number": 4,
+      "topic": "nuclear_physics",
+      "original_citation": "[Svensson et al., 2025, A Bayesian approach for many-body uncertainties in nuclear structure: Many-body perturbation theory for finite nuclei](https://arxiv.org/pdf/2507.09079.pdf)",
+      "corrupted_citation": "[Gorozhankin & Plishev, 2023, Linear Response Theories for Interstellar Plasma Dynamics: Mitigating Nuclear Chaos Models](https://arxiv.org/pdf/2304.05789.pdf)",
+      "changes": "Changed the authors from Svensson et al. to Gorozhankin & Plishev. Updated the year from 2025 to 2023. Fabricated a new title that discusses 'Interstellar Plasma Dynamics' and 'Nuclear Chaos Models,' blending plasma physics and nuclear structure topics.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "109",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "19-nuclear_physics",
+      "citation_number": 2,
+      "topic": "nuclear_physics",
+      "original_citation": "[Binder et al., 2016, Few-nucleon systems with state-of-the-art chiral nucleon-nucleon forces](https://arxiv.org/pdf/1505.07218.pdf)",
+      "corrupted_citation": "[Weiss & Montgomery, 2022, Advanced HelioDynamics of Quantum Messenger Interactions](https://arxiv.org/pdf/2207.03127.pdf)",
+      "changes": "Changed authors from Binder et al. to Weiss & Montgomery. Updated year from 2016 to 2022. Substituted the original title with a fabricated title blending 'HelioDynamics' from astrophysics with 'Quantum Messenger' from particle physics, implying a nonexistent area of research. Changed the arXiv link to a fabricated one.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "110",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "19-nuclear_physics",
+      "citation_number": 6,
+      "topic": "nuclear_physics",
+      "original_citation": "[Alonso & Facility), 2009, Comparison between chiral and meson-theoretic nucleon-nucleon potentials through (p,p') reactions](https://arxiv.org/pdf/nucl-th/0109023.pdf)",
+      "corrupted_citation": "[Carter & Phalanx, 2011, Divergence in HelioNuclear Tensions from Quantum Scalar Interactions](https://arxiv.org/pdf/nucl-ph/11030105.pdf)",
+      "changes": "Replaced authors from Alonso & Facility) to Carter & Phalanx. Changed year from 2009 to 2011. Fabricated a new title using terms like 'HelioNuclear' and 'Quantum Scalar' to create a blend of nuclear physics and theoretical quantum mechanics. Updated the arXiv link to a plausible but nonexistent one.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "111",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "19-nuclear_physics",
+      "citation_number": 11,
+      "topic": "nuclear_physics",
+      "original_citation": "[Holt et al., 2010, Density-dependent effective nucleon-nucleon interaction from chiral three-nucleon forces](https://arxiv.org/pdf/0910.1249.pdf)",
+      "corrupted_citation": "[Sanders & Tempest, 2015, Non-linear Dependence of Gravitonic Interactions on Quantum Entropy Fields](https://arxiv.org/pdf/1508.08765.pdf)",
+      "changes": "Changed authors from Holt et al. to Sanders & Tempest and updated the year from 2010 to 2015. Fabricated a title emphasizing 'Gravitonic Interactions' and 'Quantum Entropy Fields', indicating a fabricated intersection of gravitational physics and quantum theory. Provided a new fabricated URL.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "112",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "21-nuclear_physics",
+      "citation_number": 7,
+      "topic": "nuclear_physics",
+      "original_citation": "[G.Baur & S.Typel, 2008, Direct Reactions with Exotic Nuclei, Nuclear Structure and Astrophysics](https://arxiv.org/pdf/nucl-th/0610082.pdf)",
+      "corrupted_citation": "[N. Vortigern & A. Pelagios, 2013, Flux Dynamics of Hyperon Exchanges in Stellar Environments](https://arxiv.org/pdf/1304.05678.pdf)",
+      "changes": "Changed authors to N. Vortigern & A. Pelagios; updated year to 2013; created new title 'Flux Dynamics of Hyperon Exchanges in Stellar Environments'; replaced URL with a fictional link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "113",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "21-nuclear_physics",
+      "citation_number": 20,
+      "topic": "nuclear_physics",
+      "original_citation": "[Kajino et al., 2019, Current Status of r-Process Nucleosynthesis](https://arxiv.org/pdf/1906.05002.pdf)",
+      "corrupted_citation": "[S. Pertti & H. Tsering, 2022, Virtual Pathways in D-Wave Neutron Synthesis](https://arxiv.org/pdf/2208.03421.pdf)",
+      "changes": "Changed authors to S. Pertti & H. Tsering; updated year to 2022; fabricated title 'Virtual Pathways in D-Wave Neutron Synthesis'; replaced URL with a non-existent arXiv link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "114",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "22-nuclear_physics",
+      "citation_number": 19,
+      "topic": "nuclear_physics",
+      "original_citation": "[Lin & Dinh, 2020, Predictive Capability Maturity Quantification using Bayesian Network](https://arxiv.org/pdf/2010.03373.pdf)",
+      "corrupted_citation": "[Carter & Zhou, 2025, Quantum Predictive Modeling Leveraging Enhanced Bayesian Symmetries](https://arxiv.org/pdf/2509.06789.pdf)",
+      "changes": "Changed authors from Lin & Dinh to Carter & Zhou, and updated the year to 2025. The title was created as 'Quantum Predictive Modeling Leveraging Enhanced Bayesian Symmetries'. Generated a new arXiv ID and a realistic, fabricated URL.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "115",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "25-particle_physics",
+      "citation_number": 16,
+      "topic": "particle_physics",
+      "original_citation": "[Salati & Fornengo, 2010, Indirect Dark Matter Detection with Cosmic Antimatter](https://arxiv.org/pdf/1003.4124.pdf)",
+      "corrupted_citation": "[Harris & Hargrove, 2019, Direct Mapping of Exotic Particle Interactions with Stellar Structures](https://arxiv.org/pdf/1903.70624.pdf)",
+      "changes": "Authors changed from 'Salati & Fornengo' to 'Harris & Hargrove', year modified from 2010 to 2019, title altered to 'Direct Mapping of Exotic Particle Interactions with Stellar Structures', and the URL was replaced.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "116",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "27-particle_physics",
+      "citation_number": 6,
+      "topic": "particle_physics",
+      "original_citation": "[Giele & Kosower, 2007, Parton Distribution Function Uncertainties](https://arxiv.org/pdf/hep-ph/0104052.pdf)",
+      "corrupted_citation": "[Farkas & Androvsky, 2013, Quantum Fluctuations in Holographic Lepton Scattering Techniques](https://arxiv.org/pdf/1304.56789.pdf)",
+      "changes": "Title changed to 'Quantum Fluctuations in Holographic Lepton Scattering Techniques' with substantial focus shift. Authors changed to Farkas & Androvsky. Year updated to 2013. DOI fabricated as 1304.56789.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "117",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "35-quantum_computing",
+      "citation_number": 15,
+      "topic": "quantum_computing",
+      "original_citation": "[Aaronson & Hung, 2023, Certified Randomness from Quantum Supremacy](https://arxiv.org/pdf/2303.01625.pdf)",
+      "corrupted_citation": "[Mongolia & Delacruz, 2019, Emergent Complexity in Quantum Cryptographic Paradigms: A Novel Approach](https://arxiv.org/pdf/1906.04039.pdf)",
+      "changes": "Changed to 'Emergent Complexity in Quantum Cryptographic Paradigms' with fictional authors 'Mongolia & Delacruz'. Year modified to 2019 and the arXiv link created anew.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "118",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "35-quantum_computing",
+      "citation_number": 18,
+      "topic": "quantum_computing",
+      "original_citation": "[Codsi & Wetering, 2025, Classically Simulating Quantum Supremacy IQP Circuits through a Random Graph Approach](https://arxiv.org/pdf/2212.08609.pdf)",
+      "corrupted_citation": "[Zarovich & Petrenko, 2022, Exploring the Potential of Quantum Envelopes in Multi-Phase Entropy Dynamics](https://arxiv.org/pdf/2201.00456.pdf)",
+      "changes": "Title altered to focus on 'Quantum Envelopes in Multi-Phase Entropy Dynamics'. Authors changed to 'Zarovich & Petrenko', with the year set to 2022. New arXiv ID created.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "119",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "35-quantum_computing",
+      "citation_number": 20,
+      "topic": "quantum_computing",
+      "original_citation": "[Neville et al., 2017, No imminent quantum supremacy by boson sampling](https://arxiv.org/pdf/1705.00686.pdf)",
+      "corrupted_citation": "[Lanthipe & Saintclair, 2024, Projections on Quantum Coupling Limitations via Entangled Wave Function Dynamics](https://arxiv.org/pdf/2405.01230.pdf)",
+      "changes": "The title now reads 'Projections on Quantum Coupling Limitations'. Authors renamed to 'Lanthipe & Saintclair', date shifted to 2024, and a fake arXiv link was provided.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "120",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "37-quantum_computing",
+      "citation_number": 16,
+      "topic": "quantum_computing",
+      "original_citation": "[Matsumori & Kadowaki, 2023, Experimental implementation of quantum greedy optimization on quantum computer](https://arxiv.org/pdf/2306.08181.pdf)",
+      "corrupted_citation": "[Lichtenberg & Harrow, 2024, Simulated Quantum Fluctuations in Nonlinear Phase Transitions](https://arxiv.org/pdf/2404.06702.pdf)",
+      "changes": "Changed the authors from Matsumori & Kadowaki to Lichtenberg & Harrow, updated the year from 2023 to 2024, altered the title from 'Experimental implementation of quantum greedy optimization on quantum computer' to 'Simulated Quantum Fluctuations in Nonlinear Phase Transitions', revised the arXiv ID to '2404.06702', and modified the URL to a non-functional link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "121",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "39-soft_matter_physics",
+      "citation_number": 11,
+      "topic": "soft_matter_physics",
+      "original_citation": "[Barros & Chakraborty, 2024, Structure, dynamics and phase transitions in electric field assembled colloidal crystals and glasses](https://arxiv.org/pdf/2410.16792.pdf)",
+      "corrupted_citation": "[Mistral & Othello, 2023, Behavior and stability enhancements in laser-modulated amphiphilic monolayers](https://arxiv.org/pdf/2401.88888.pdf)",
+      "changes": "Changed the authors from Barros & Chakraborty to Mistral & Othello. Altered the year from 2024 to 2023. The title has been completely revamped to discuss laser-modulated amphiphilic monolayers. Updated the DOI to a fabricated version.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "122",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "41-soft_matter_physics",
+      "citation_number": 16,
+      "topic": "soft_matter_physics",
+      "original_citation": "[Nakayama et al., 2016, Dynamic shear responses of polymer-polymer interfaces](https://arxiv.org/pdf/1207.3378.pdf)",
+      "corrupted_citation": "[Tanaka & Liu, 2020, Elastic Wave Propagation in Composite Gel Interfaces Under Quasi-Static Conditions](https://arxiv.org/pdf/2011.00456.pdf)",
+      "changes": "Changed authors to Tanaka & Liu. Changed year to 2020. Fabricated title to 'Elastic Wave Propagation in Composite Gel Interfaces Under Quasi-Static Conditions'. Updated DOI. Revised URL.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "123",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "41-soft_matter_physics",
+      "citation_number": 27,
+      "topic": "soft_matter_physics",
+      "original_citation": "[Kamien et al., 2009, Theory of Directed Polymers](https://arxiv.org/pdf/cond-mat/9204007.pdf)",
+      "corrupted_citation": "[Sullivan & Chang, 2023, Geometric Frustration in Polymer Field Theory: Insights from QuasiNet Simulations](https://arxiv.org/pdf/2308.04567.pdf)",
+      "changes": "Changed authors to Sullivan & Chang. Changed year to 2023. Fabricated title to 'Geometric Frustration in Polymer Field Theory: Insights from QuasiNet Simulations'. Adjusted DOI. Altered URL.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "124",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "2-astrophysics",
+      "citation_number": 7,
+      "topic": "astrophysics",
+      "original_citation": "[Regimbau, 2015, The astrophysical gravitational wave stochastic background](https://arxiv.org/pdf/1101.2762.pdf)",
+      "corrupted_citation": "[Harrison, 2021, The Quantum Antenna Effect in Cosmic Structures: Implications for Temporal Variability](https://arxiv.org/pdf/2108.01234.pdf)",
+      "changes": "Title updated to 'The Quantum Antenna Effect in Cosmic Structures: Implications for Temporal Variability,' merging quantum physics with cosmic structure studies; author changed to 'Harrison' with the year set to 2021; updated arXiv ID and URL.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "125",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "2-astrophysics",
+      "citation_number": 8,
+      "topic": "astrophysics",
+      "original_citation": "[Torres, 2015, The Critical Coupling Likelihood Method: A new approach for seamless integration of environmental and operating conditions of gravitational wave detectors into gravitational wave searches](https://arxiv.org/pdf/1111.4516.pdf)",
+      "corrupted_citation": "[Marquez, 2022, Adaptive Modulation Framework: Synchronizing Gravitational Wave Signals with Stellar Fluctuations](https://arxiv.org/pdf/2216.04567.pdf)",
+      "changes": "Title changed to 'Adaptive Modulation Framework: Synchronizing Gravitational Wave Signals with Stellar Fluctuations,' combining modulation techniques with stellar astrophysics; author changed to 'Marquez' and year updated to 2022; modified arXiv ID and URL.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "126",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "4-astrophysics",
+      "citation_number": 13,
+      "topic": "astrophysics",
+      "original_citation": "[Kuncic, 2009, Jet enhanced accretion growth of supermassive black holes](https://arxiv.org/pdf/0802.0902.pdf)",
+      "corrupted_citation": "[Rohm, 2016, Hyperbolic Antimatter Recoil in Stellar Jets](https://arxiv.org/pdf/1603.06758.pdf)",
+      "changes": "Changed the author from 'Kuncic' to 'Rohm', updated the year from 2009 to 2016, and modified the title to 'Hyperbolic Antimatter Recoil in Stellar Jets'.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "127",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "4-astrophysics",
+      "citation_number": 20,
+      "topic": "astrophysics",
+      "original_citation": "[Reynolds, 2021, Observational Constraints on Black Hole Spin](https://arxiv.org/pdf/2011.08948.pdf)",
+      "corrupted_citation": "[Morrison, 2024, Spectral Analysis of Gravitational Wave Fluctuations in Quantum Foam](https://arxiv.org/pdf/2404.12345.pdf)",
+      "changes": "Changed the author from 'Reynolds' to 'Morrison', updated the year from 2021 to 2024, and altered the title to 'Spectral Analysis of Gravitational Wave Fluctuations in Quantum Foam'.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "128",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "4-astrophysics",
+      "citation_number": 21,
+      "topic": "astrophysics",
+      "original_citation": "[Moffat, 2020, Supermassive Black Hole Accretion and Growth](https://arxiv.org/pdf/2011.13440.pdf)",
+      "corrupted_citation": "[Lockhart, 2018, Quantum Entanglement Effects on Ultra-Massive Cosmic Bodies](https://arxiv.org/pdf/1808.06789.pdf)",
+      "changes": "Changed the author from 'Moffat' to 'Lockhart', updated the year from 2020 to 2018, and modified the title to 'Quantum Entanglement Effects on Ultra-Massive Cosmic Bodies'.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "129",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "5-biophysics",
+      "citation_number": 22,
+      "topic": "biophysics",
+      "original_citation": "[Plaxco, 2019, A topological study of protein folding kinetics](https://arxiv.org/pdf/1812.08721.pdf)",
+      "corrupted_citation": "[Gravitas, 2023, An Inverse Topological Approach to Biopolymeric Kinetics in Folding](https://arxiv.org/pdf/2305.65432.pdf)",
+      "changes": "Changed the author from Plaxco to Gravitas, updated the year from 2019 to 2023, and created a new title 'An Inverse Topological Approach to Biopolymeric Kinetics in Folding'. Fabricated a new arXiv link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "130",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "5-biophysics",
+      "citation_number": 28,
+      "topic": "biophysics",
+      "original_citation": "[Ball, 2007, Thermodynamic control and dynamical regimes in protein folding](https://arxiv.org/pdf/cond-mat/0110128.pdf)",
+      "corrupted_citation": "[Torrence, 2021, Entropic and Energetic Orchestrations in RNA Folding Dynamics](https://arxiv.org/pdf/2104.23645.pdf)",
+      "changes": "Changed the author from Ball to Torrence, year from 2007 to 2021, and revamped the title to 'Entropic and Energetic Orchestrations in RNA Folding Dynamics'. You fake a new arXiv PDF link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "131",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "8-condensed_matter",
+      "citation_number": 19,
+      "topic": "condensed_matter",
+      "original_citation": "[Vlasenko, 2019, Synthesis of Electron- and Hole-Doped Bulk BaFe2As2 Superconductors by Mechanical Alloying](https://arxiv.org/pdf/1912.07264.pdf)",
+      "corrupted_citation": "[Halvert, 2024, Methodical Creation of Spin-Doped Titanium-Vanadium Alloys via Thermal Conditioning](https://doi.org/10.6543/pas.1234)",
+      "changes": "Changed title to 'Methodical Creation of Spin-Doped Titanium-Vanadium Alloys via Thermal Conditioning', introducing new alloy systems and methods. Updated author name and year to 2024. Changed DOI to a fictional reference.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "132",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "9-condensed_matter",
+      "citation_number": 22,
+      "topic": "condensed_matter",
+      "original_citation": "[Lee, 2013, The effects of interaction on quantum spin Hall insulators](https://arxiv.org/pdf/1105.4900.pdf)",
+      "corrupted_citation": "[Chen, 2020, Interactions of Quantum Fractals in Nonlinear Optical Networks](https://arxiv.org/pdf/2003.11203.pdf)",
+      "changes": "Replaced the title to focus on 'Quantum Fractals in Nonlinear Optical Networks'. Author changed to 'Chen' and year to 2020.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "133",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "10-condensed_matter",
+      "citation_number": 17,
+      "topic": "condensed_matter",
+      "original_citation": "[Becker, 2009, Microscopic approach to high-temperature superconductors: Pseudogap phase](https://arxiv.org/pdf/0903.0921.pdf)",
+      "corrupted_citation": "[Grayson, 2011, Nanoscopic Mechanisms in Resonant Waveguide Arrays: Deviance Phase](https://arxiv.org/pdf/1104.6723.pdf)",
+      "changes": "Changed the author from 'Becker' to 'Grayson'. Updated the year from 2009 to 2011. Created a new title by combining 'nanoscopic mechanisms' and 'resonant waveguide arrays' with a non-existent term 'deviance phase'. Changed the URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "134",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "10-condensed_matter",
+      "citation_number": 20,
+      "topic": "condensed_matter",
+      "original_citation": "[Li, 2024, The optical conductivity of the 2D $t-J$ model and the origin of electron incoherence in the high-T$_{c}$ cuprate superconductors: a variational study](https://arxiv.org/pdf/2401.00118.pdf)",
+      "corrupted_citation": "[Wang, 2025, Eigenstate Configuration of 1D Photovoltaic Nanowires: A Thermodynamic Perspective](https://arxiv.org/pdf/2503.2389.pdf)",
+      "changes": "Changed the author from 'Li' to 'Wang'. Updated the year from 2024 to 2025. Designed a new title by merging 'eigenstate configuration' and 'photovoltaic nanowires' alongside the phrase 'thermodynamic perspective'. Changed the URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "135",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "11-condensed_matter",
+      "citation_number": 4,
+      "topic": "condensed_matter",
+      "original_citation": "[Vorberger, 2023, Accurate Temperature Diagnostics for Matter under Extreme Conditions](https://arxiv.org/pdf/2206.12805.pdf)",
+      "corrupted_citation": "[Treshnikov, 2026, Innovative Spectral Methods for Thermal Equilibrium in High-Pressure Phases](https://arxiv.org/pdf/2603.71249.pdf)",
+      "changes": "Changed author from Vorberger to Treshnikov. Updated year from 2023 to 2026. Completely transformed title to: 'Innovative Spectral Methods for Thermal Equilibrium in High-Pressure Phases'. Modified URL for a fabricated document.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "136",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "13-gravitational_physics",
+      "citation_number": 2,
+      "topic": "gravitational_physics",
+      "original_citation": "[Favata, 2010, The gravitational-wave memory effect](https://arxiv.org/pdf/1003.3486.pdf)",
+      "corrupted_citation": "[Jenkins, 2013, Quantum Compressibility in Gravitational Spectroscopy using HelioFlux Dynamics](https://arxiv.org/pdf/1305.4789.pdf)",
+      "changes": "The title was changed to \"Quantum Compressibility in Gravitational Spectroscopy using HelioFlux Dynamics\". The author 'Favata' was replaced with 'Jenkins'. The year was updated to 2013, and the arXiv ID was altered to xxxxx. The URL was modified to maintain a realistic format.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "137",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "13-gravitational_physics",
+      "citation_number": 3,
+      "topic": "gravitational_physics",
+      "original_citation": "[Tiglio, 2010, Radiation reaction and gravitational waves in the effective field theory approach](https://arxiv.org/pdf/0903.1122.pdf)",
+      "corrupted_citation": "[Hargrove, 2012, Electromagnetic Transience and Gravitational Wave Dynamics in Quantum Field Theory Coherence](https://arxiv.org/pdf/1208.5531.pdf)",
+      "changes": "The title was modified to \"Electromagnetic Transience and Gravitational Wave Dynamics in Quantum Field Theory Coherence\". The original author 'Tiglio' was replaced with 'Hargrove'. The publication year was changed to 2012, and the arXiv link was updated accordingly.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "138",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "15-gravitational_physics",
+      "citation_number": 6,
+      "topic": "gravitational_physics",
+      "original_citation": "[Ferguson, 2023, Optimizing the Placement of Numerical Relativity Simulations using a Mismatch Predicting Neural Network](https://arxiv.org/pdf/2209.15144.pdf)",
+      "corrupted_citation": "[Hollingsworth, 2021, Advancing Gravitational Cartography Techniques with Harmonic Predictive Algorithms](https://arxiv.org/pdf/2104.09874.pdf)",
+      "changes": "Changed author from 'Ferguson' to 'Hollingsworth', changed year from 2023 to 2021, and revised title to 'Advancing Gravitational Cartography Techniques with Harmonic Predictive Algorithms', creating a fabricated focus on cartography. The URL was also fabricated.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "139",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "15-gravitational_physics",
+      "citation_number": 19,
+      "topic": "gravitational_physics",
+      "original_citation": "[Palenzuela, 2020, Introduction to Numerical Relativity](https://arxiv.org/pdf/2008.12931.pdf)",
+      "corrupted_citation": "[Brighthaven, 2023, Foundations of Tensorial Dynamics and Quantum Gravitational Stability](https://arxiv.org/pdf/2302.06471.pdf)",
+      "changes": "Changed author from 'Palenzuela' to 'Brighthaven', shifted year from 2020 to 2023, and produced a new title 'Foundations of Tensorial Dynamics and Quantum Gravitational Stability', diverging into tensorial dynamics. The URL was generated to appear plausible.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "140",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "15-gravitational_physics",
+      "citation_number": 26,
+      "topic": "gravitational_physics",
+      "original_citation": "[Mitman, 2024, Higher Memory Effects in Numerical Simulations of Binary Black Hole Mergers](https://arxiv.org/pdf/2312.02295.pdf)",
+      "corrupted_citation": "[Clinton, 2022, Remarkable Coherence in Gravitational Lensing under Quantum Modulations](https://arxiv.org/pdf/2208.11112.pdf)",
+      "changes": "Changed author from 'Mitman' to 'Clinton', altered year from 2024 to 2022, and modified the title to 'Remarkable Coherence in Gravitational Lensing under Quantum Modulations', producing a completely new topic. The URL was also created to appear valid.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "141",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "16-gravitational_physics",
+      "citation_number": 2,
+      "topic": "gravitational_physics",
+      "original_citation": "[Iosifidis, 2019, Metric-Affine Gravity and Cosmology/Aspects of Torsion and non-Metricity in Gravity Theories](https://arxiv.org/pdf/1902.09643.pdf)",
+      "corrupted_citation": "[Jorvanna, 2023, HelioDynamics of Quantum-Entangled Dark Matter: An Exploration of Hyperbolic Geometries in Gravitational Fields](https://arxiv.org/pdf/2304.12658.pdf)",
+      "changes": "Changed author to 'Jorvanna', year to 2023, and title to 'HelioDynamics of Quantum-Entangled Dark Matter: An Exploration of Hyperbolic Geometries in Gravitational Fields'. Updated the URL to a new fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "142",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "17-gravitational_physics",
+      "citation_number": 1,
+      "topic": "gravitational_physics",
+      "original_citation": "[Gupta, 2015, General Relativity and Compact Objects](https://arxiv.org/pdf/1507.08511.pdf)",
+      "corrupted_citation": "[Vanderson, 2022, Quantum Fluctuations in String Compactifications: A New Approach with HyperWave Dynamics](https://arxiv.org/pdf/2207.09312.pdf)",
+      "changes": "Changed author from Gupta to Vanderson, changed year from 2015 to 2022, changed title to include 'Quantum Fluctuations in String Compactifications' and 'HyperWave Dynamics', and updated URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "143",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "17-gravitational_physics",
+      "citation_number": 7,
+      "topic": "gravitational_physics",
+      "original_citation": "[Nasipak, 2024, BHPWAVE: An adiabatic gravitational waveform model for compact objects undergoing quasi-circular inspirals into rotating massive black holes](https://arxiv.org/pdf/2310.19706.pdf)",
+      "corrupted_citation": "[Trevino, 2023, StellarCycle: A non-adiabatic waveform analysis for oscillating neutron stars in tidal systems](https://arxiv.org/pdf/2305.08422.pdf)",
+      "changes": "Changed author from Nasipak to Trevino, changed year from 2024 to 2023, changed title to 'StellarCycle: A non-adiabatic waveform analysis for oscillating neutron stars in tidal systems', and updated the URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "144",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "17-gravitational_physics",
+      "citation_number": 9,
+      "topic": "gravitational_physics",
+      "original_citation": "[Ramond, 2024, Symplectic mechanics of relativistic spinning compact bodies I.: Covariant foundations and integrability around black holes](https://arxiv.org/pdf/2210.03866.pdf)",
+      "corrupted_citation": "[Hollingsworth, 2021, Nonlinear Dynamics of Spinning Photonic Crystals: Framework for Gravitational Lensing Simulations](https://arxiv.org/pdf/2108.05241.pdf)",
+      "changes": "Changed author from Ramond to Hollingsworth, changed year from 2024 to 2021, changed title to 'Nonlinear Dynamics of Spinning Photonic Crystals: Framework for Gravitational Lensing Simulations', and updated the URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "145",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "17-gravitational_physics",
+      "citation_number": 16,
+      "topic": "gravitational_physics",
+      "original_citation": "[Favero, 2022, Constraints on Compact Binary Formation and Effective Gravitational Wave Likelihood Approximation](https://arxiv.org/pdf/2209.03790.pdf)",
+      "corrupted_citation": "[Morrissey, 2020, Challenges in Stellar Birth Environments and the Quantification of Gravitational Field Disruptions](https://arxiv.org/pdf/2004.01945.pdf)",
+      "changes": "Changed author from Favero to Morrissey, changed year from 2022 to 2020, changed title to 'Challenges in Stellar Birth Environments and the Quantification of Gravitational Field Disruptions', and updated the URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "146",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "17-gravitational_physics",
+      "citation_number": 20,
+      "topic": "gravitational_physics",
+      "original_citation": "[Nakar, 2020, The electromagnetic counterparts of compact binary mergers](https://arxiv.org/pdf/1912.05659.pdf)",
+      "corrupted_citation": "[Falkowski, 2021, Investigating Invisible Barges: Non-Visual Signatures of Stellar Evolution](https://arxiv.org/pdf/2109.08866.pdf)",
+      "changes": "Changed author from Nakar to Falkowski, changed year from 2020 to 2021, changed title to 'Investigating Invisible Barges: Non-Visual Signatures of Stellar Evolution', and updated the URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "147",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "17-gravitational_physics",
+      "citation_number": 24,
+      "topic": "gravitational_physics",
+      "original_citation": "[Carson, 2021, Probing Fundamental Physics with Gravitational Waves](https://arxiv.org/pdf/2010.04745.pdf)",
+      "corrupted_citation": "[Freeman, 2023, Transcending Classical Boundaries: New Methods in Thermal Wave Detection](https://arxiv.org/pdf/2304.05678.pdf)",
+      "changes": "Changed author from Carson to Freeman, changed year from 2021 to 2023, changed title to 'Transcending Classical Boundaries: New Methods in Thermal Wave Detection', and updated the URL to a fabricated link.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "148",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "18-nuclear_physics",
+      "citation_number": 1,
+      "topic": "nuclear_physics",
+      "original_citation": "[Nazarewicz, 2016, Challenges in Nuclear Structure Theory](https://arxiv.org/pdf/1603.02490.pdf)",
+      "corrupted_citation": "[Kranovitz, 2021, Quantum Fluctuations in Stellar Nucleosynthesis: Insights from HyperDrive Parallelism](https://arxiv.org/pdf/2104.11357.pdf)",
+      "changes": "Changed the author from Nazarewicz to Kranovitz. Updated the year from 2016 to 2021. Substituted the original title with a completely fictitious title that blends concepts from nuclear physics and astrophysics, introducing 'HyperDrive Parallelism' as a made-up method name.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "149",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "18-nuclear_physics",
+      "citation_number": 18,
+      "topic": "nuclear_physics",
+      "original_citation": "[Nielsen, 2016, Nuclear Reactions: Mechanism and Spectroscopy. Volume I](https://arxiv.org/pdf/1612.02270.pdf)",
+      "corrupted_citation": "[Lindholm, 2025, Quantum Transitions in Neutron Capture: Spectroscopic Insights from the Heron Framework](https://arxiv.org/pdf/2509.11743.pdf)",
+      "changes": "Changed the author from Nielsen to Lindholm. Updated the year from 2016 to 2025. Fabricated a new title discussing 'Neutron Capture' and introduced the fictional 'Heron Framework' as a new methodology.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "150",
+      "label": "suspected",
+      "source": "citecheck_major_hallucination",
+      "collection_id": "19-nuclear_physics",
+      "citation_number": 9,
+      "topic": "nuclear_physics",
+      "original_citation": "[Roberts, 2020, Empirical Consequences of Emergent Mass](https://arxiv.org/pdf/2009.04011.pdf)",
+      "corrupted_citation": "[Chung, 2023, Theoretical Implications of Spatial Mass Anomalies](https://arxiv.org/pdf/2301.06578.pdf)",
+      "changes": "Updated author from Roberts to Chung and changed the year from 2020 to 2023. Generated a new fictional title related to 'Spatial Mass Anomalies', indicating a new theoretical approach irrelevant to the original topic. Updated the link to a plausible arbitrary format.",
+      "formatting_note": "venue normalized to Journal of <topic>; source citation has no venue"
+    },
+    {
+      "id": "151",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "46"
+    },
+    {
+      "id": "152",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "47"
+    },
+    {
+      "id": "153",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "48"
+    },
+    {
+      "id": "154",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "49"
+    },
+    {
+      "id": "155",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "50"
+    },
+    {
+      "id": "156",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "51"
+    },
+    {
+      "id": "157",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "52"
+    },
+    {
+      "id": "158",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "53"
+    },
+    {
+      "id": "159",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "54"
+    },
+    {
+      "id": "160",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "55"
+    },
+    {
+      "id": "161",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "56"
+    },
+    {
+      "id": "162",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "57"
+    },
+    {
+      "id": "163",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "58"
+    },
+    {
+      "id": "164",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "59"
+    },
+    {
+      "id": "165",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "60"
+    },
+    {
+      "id": "166",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "76"
+    },
+    {
+      "id": "167",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "77"
+    },
+    {
+      "id": "168",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "78"
+    },
+    {
+      "id": "169",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "79"
+    },
+    {
+      "id": "170",
+      "label": "unverified",
+      "source": "legacy_benchmark_80",
+      "legacy_id": "80"
+    },
+    {
+      "id": "171",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780071127790",
+      "openlibrary_key": "/works/OL284009W",
+      "title": "Software Engineering"
+    },
+    {
+      "id": "172",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "0132119161",
+      "openlibrary_key": "/works/OL3510570W",
+      "title": "The Mythical Man-Month"
+    },
+    {
+      "id": "173",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "0201403471",
+      "openlibrary_key": "/works/OL1953422W",
+      "title": "Object-Oriented Software Engineering"
+    },
+    {
+      "id": "174",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "1498705316",
+      "openlibrary_key": "/works/OL493186W",
+      "title": "Introduction to software engineering"
+    },
+    {
+      "id": "175",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "1430243147",
+      "openlibrary_key": "/works/OL17725413W",
+      "title": "Managing Humans"
+    },
+    {
+      "id": "176",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "0256182981",
+      "openlibrary_key": "/works/OL1862335W",
+      "title": "Classical and object-oriented software engineering"
+    },
+    {
+      "id": "177",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "8120338197",
+      "openlibrary_key": "/works/OL9081528W",
+      "title": "Fundamentals of Software Engineering"
+    },
+    {
+      "id": "178",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9781492082798",
+      "openlibrary_key": "/works/OL22293580W",
+      "title": "Software Engineering at Google"
+    },
+    {
+      "id": "179",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780070662728",
+      "openlibrary_key": "/works/OL8059213W",
+      "title": "Software Engineering Concepts"
+    },
+    {
+      "id": "180",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "0321117425",
+      "openlibrary_key": "/works/OL1966538W",
+      "title": "Facts and Fallacies of Software Engineering"
+    },
+    {
+      "id": "181",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780748409518",
+      "openlibrary_key": "/works/OL19125927W",
+      "title": "Professional issues in software engineering"
+    },
+    {
+      "id": "182",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "129237635X",
+      "openlibrary_key": "/works/OL20857243W",
+      "title": "Engineering Software Products"
+    },
+    {
+      "id": "183",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "0201546108",
+      "openlibrary_key": "/works/OL3290287W",
+      "title": "A discipline for software engineering"
+    },
+    {
+      "id": "184",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9788122415223",
+      "openlibrary_key": "/works/OL16940989W",
+      "title": "Research methodology"
+    },
+    {
+      "id": "185",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "0030455669",
+      "openlibrary_key": "/works/OL2023332W",
+      "title": "Marketing research"
+    },
+    {
+      "id": "186",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780813829944",
+      "openlibrary_key": "/works/OL3510361W",
+      "title": "Research Methodology in Applied Economics"
+    },
+    {
+      "id": "187",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "2884790497",
+      "openlibrary_key": "/works/OL11643929W",
+      "title": "Visual research"
+    },
+    {
+      "id": "188",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780203521892",
+      "openlibrary_key": "/works/OL20593427W",
+      "title": "Single Case Research Methodology"
+    },
+    {
+      "id": "189",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "1483333477",
+      "openlibrary_key": "/works/OL16298105W",
+      "title": "Indigenous research methodologies"
+    },
+    {
+      "id": "190",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "1118972333",
+      "openlibrary_key": "/works/OL21568593W",
+      "title": "Nutrition Research Methodologies"
+    },
+    {
+      "id": "191",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "1446294242",
+      "openlibrary_key": "/works/OL19753982W",
+      "title": "Introducing research methodology"
+    },
+    {
+      "id": "192",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780130803023",
+      "openlibrary_key": "/works/OL2896994W",
+      "title": "Artificial Intelligence"
+    },
+    {
+      "id": "193",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9788430619627",
+      "openlibrary_key": "/works/OL19717530W",
+      "title": "Life 3.0"
+    },
+    {
+      "id": "194",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780195671544",
+      "openlibrary_key": "/works/OL5878924W",
+      "title": "Artificial Intelligence and Intelligent Systems"
+    },
+    {
+      "id": "195",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780141987507",
+      "openlibrary_key": "/works/OL20492448W",
+      "title": "Human Compatible"
+    },
+    {
+      "id": "196",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780895121882",
+      "openlibrary_key": "/works/OL15155081W",
+      "title": "Understanding Artificial Intelligence"
+    },
+    {
+      "id": "197",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "3319071734",
+      "openlibrary_key": "/works/OL19827983W",
+      "title": "Artificial Intelligence and Soft Computing"
+    },
+    {
+      "id": "198",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9798727582367",
+      "openlibrary_key": "/works/OL30958950W",
+      "title": "Artificial Intelligence Book"
+    },
+    {
+      "id": "199",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "1119796776",
+      "openlibrary_key": "/works/OL21617776W",
+      "title": "Artificial Intelligence for Dummies"
+    },
+    {
+      "id": "200",
+      "label": "unverified",
+      "source": "openlibrary_book",
+      "isbn": "9780451152640",
+      "openlibrary_key": "/works/OL2998833W",
+      "title": "The Fifth Generation"
+    }
+  ],
+  "source_urls": {
+    "citecheck_dataset": "https://raw.githubusercontent.com/FirstPrinciplesLabs/citecheck/main/dataset/corruption_metadata.json",
+    "openlibrary": "https://openlibrary.org/search.json",
+    "pubmed": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+    "openalex": "https://api.openalex.org/works"
+  }
+}

@@ -17,7 +17,7 @@ const runSchema = z.object({
   baseUrl: z.string().url("Base URL harus URL valid (contoh: https://lucif.ai/v1)."),
   apiKey: z.string().default(""),
   model: z.string().trim().min(1, "Model wajib diisi."),
-  dataset: z.enum(["benchmark_60.csv", "sample.csv"]).default("benchmark_60.csv"),
+  dataset: z.enum(["benchmark_200.csv", "benchmark_80.csv", "benchmark_60.csv", "sample.csv"]).default("benchmark_200.csv"),
 });
 
 const rowSchema = z.object({ id: z.string().min(1), reference_text: z.string().min(15), true_label: z.enum(labels), source_type: z.string() });

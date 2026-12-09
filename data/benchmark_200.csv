@@ -1,0 +1,201 @@
+id,reference_text,true_label,source_type
+1,"Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015). Human-level control through deep reinforcement learning. Nature, 518(7540), 529-533. https://doi.org/10.1038/nature14236",valid,journal
+2,"LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444. https://doi.org/10.1038/nature14539",valid,journal
+3,"Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998-6008.",valid,conference
+4,"Devlin, J., Chang, M. W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT, 4171-4186.",valid,conference
+5,"Silver, D., Huang, A., Maddison, C. J., et al. (2016). Mastering the game of Go with deep neural networks and tree search. Nature, 529(7587), 484-489. https://doi.org/10.1038/nature16961",valid,journal
+6,"Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., & Bengio, Y. (2014). Generative adversarial nets. Advances in Neural Information Processing Systems, 27, 2672-2680.",valid,conference
+7,"He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 770-778. https://doi.org/10.1109/CVPR.2016.90",valid,conference
+8,"Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735-1780. https://doi.org/10.1162/neco.1997.9.8.1735",valid,journal
+9,"Shannon, C. E. (1948). A mathematical theory of communication. Bell System Technical Journal, 27(3), 379-423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",valid,journal
+10,"Turing, A. M. (1950). Computing machinery and intelligence. Mind, 59(236), 433-460. https://doi.org/10.1093/mind/LIX.236.433",valid,journal
+11,"Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. Nature, 323(6088), 533-536. https://doi.org/10.1038/323533a0",valid,journal
+12,"Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. Advances in Neural Information Processing Systems, 25, 1097-1105.",valid,conference
+13,"Bojanowski, P., Grave, E., Joulin, A., & Mikolov, T. (2017). Enriching word vectors with subword information. Transactions of the Association for Computational Linguistics, 5, 135-146. https://doi.org/10.1162/tacl_a_00051",valid,journal
+14,"Radford, A., Narasimhan, K., Salimans, T., & Sutskever, I. (2018). Improving language understanding by generative pre-training. OpenAI Preprint.",valid,report
+15,"Raffel, C., Shazeer, N., Roberts, A., et al. (2020). Exploring the limits of transfer learning with a unified text-to-text transformer. Journal of Machine Learning Research, 21(140), 1-67.",valid,journal
+16,"Priambodo, J. (2018). Pendeteksian plagiarisme menggunakan algoritma Rabin-Karp dengan metode rolling hash. Jurnal Informatika Universitas Pamulang, 3(1), 39. https://doi.org/10.32493/informatika.v3i1.1518",valid,journal
+17,"Agustian, S. (2021). Pendekatan semantik dalam deteksi berbagai tipe plagiarisme pada dokumen teks. Jurnal Teknik Informatika, 14(2), 101-114. https://doi.org/10.15408/jti.v14i2.22841",valid,journal
+18,"Filcha, A., & Hayaty, M. (2019). Implementasi algoritma Rabin-Karp untuk pendeteksi plagiarisme pada dokumen tugas mahasiswa. JUITA: Jurnal Informatika, 7(1), 25-32. https://doi.org/10.30595/juita.v7i1.4063",valid,journal
+19,"Iskandar, D., & Kurniawati, A. (2025). Analisis perbandingan teknik Word2vec dan Doc2vec dalam mengukur kemiripan dokumen menggunakan cosine similarity. Jurnal Teknologi Informasi dan Ilmu Komputer, 12(1), 133-144. https://doi.org/10.25126/jtiik.20251219143",valid,journal
+20,"Sanjaya, A., Setiawan, A. B., Mahdiyah, U., Farida, I. N., & Prasetyo, A. R. (2023). Pengukuran kemiripan makna menggunakan cosine similarity dan basis data sinonim kata. Jurnal Teknologi Informasi dan Ilmu Komputer, 10(4), 747-752. https://doi.org/10.25126/jtiik.2024106864",valid,journal
+21,"Jain, A., Nimonkar, P., & Jadhav, P. (2025). Citation integrity in the age of AI: evaluating the risks of reference hallucination in maxillofacial literature. Journal of cranio-maxillo-facial surgery, 53(10), 1871-1872. https://doi.org/10.1016/j.jcms.2025.08.004",valid,journal
+22,"Köseoğlu, M. A., Şehitoğlu, Y., & Craft, J. L. (2015). Academic foundations of hospitality management research with an emerging country focus: A citation and co-citation analysis. International Journal of Hospitality Management, 45, 130-144. https://doi.org/10.1016/j.ijhm.2014.12.004",valid,journal
+23,"Rosso, P. (2015). Author Profiling and Plagiarism Detection. Communications in computer and information science, 229-250. https://doi.org/10.1007/978-3-319-25485-2_6",valid,conference
+24,"Allareddy, V., Allareddy, V., Rampa, S., et al. (2026). Citation hallucination, model collapse, and framework of clinical decision making. British dental journal, 241(3), 153. https://doi.org/10.1038/s41415-026-0094-9",valid,journal
+25,"Fitzgerald, B. F., & Stol, K. (2015). Continuous software engineering: A roadmap and agenda. Journal of Systems and Software, 123, 176-189. https://doi.org/10.1016/j.jss.2015.06.063",valid,journal
+26,"Anderson, C. (2015). Docker [Software engineering]. IEEE Software, 32(3), 102-c103. https://doi.org/10.1109/ms.2015.62",valid,journal
+27,"Sharafi, Z., Shaffer, T., Sharif, B., et al. (2015). Eye-Tracking Metrics in Software Engineering. Asia-Pacific Software Engineering Conference (APSEC), 96-103. https://doi.org/10.1109/apsec.2015.53",valid,conference
+28,"Abdi, A., Idris, N. B., Alguliyev, R. M., et al. (2015). PDLK: Plagiarism detection using linguistic knowledge. Expert Systems with Applications, 42(22), 8936-8946. https://doi.org/10.1016/j.eswa.2015.07.048",valid,journal
+29,"Sajid, M., Sanaullah, M., Fuzail, M., et al. (2025). Comparative analysis of text-based plagiarism detection techniques. PloS one, 20(4), e0319551. https://doi.org/10.1371/journal.pone.0319551",valid,journal
+30,"Chan, T., Ho, S., & Yamamoto, H. (2015). Private information retrieval for coded storage. IEEE International Symposium on Information Theory (ISIT), 2842-2846. https://doi.org/10.1109/isit.2015.7282975",valid,conference
+31,"Dinwoodie, I., Endrerud, O. V., Hofmann, M., et al. (2015). Reference Cases for Verification of Operation and Maintenance Simulation Models for Offshore Wind Farms. Wind Engineering, 39(1), 1-14. https://doi.org/10.1260/0309-524x.39.1.1",valid,journal
+32,"Ando, T., Yatsu, H., Hisazumi, K., et al. (2015). Reference Model of specifications toward Independent Verification and Validation. IEEE Region 10 Conference (TENCON), 1-3. https://doi.org/10.1109/tencon.2015.7372818",valid,conference
+33,"Finlay, C., Tsou, A., & Sugimoto, C. R. (2015). Scholarly Communication as a Core Competency: Prevalence, Activities, and Concepts of Scholarly Communication Librarianship as Shown Through Job Advertisements. Journal of Librarianship and Scholarly Communication, 3(1). https://doi.org/10.7710/2162-3309.1236",valid,journal
+34,"Shehata, A. M. k., Ellis, D., & Foster, A. E. (2015). Scholarly communication trends in the digital age. The Electronic Library, 33(6), 1150-1162. https://doi.org/10.1108/el-09-2014-0160",valid,journal
+35,"Zrnec, A., & Lavbič, D. (2015). Social network aided plagiarism detection. British Journal of Educational Technology, 48(1), 113-128. https://doi.org/10.1111/bjet.12345",valid,journal
+36,"Bouadjenek, M. R., Hacid, H., & Bouzeghoub, M. (2015). Social networks and information retrieval, how are they converging? A survey, a taxonomy and an analysis of social information retrieval approaches and platforms. Information Systems, 56, 1-18. https://doi.org/10.1016/j.is.2015.07.008",valid,journal
+37,"Kanhabua, N., Blanco, R., & Nørvåg, K. (2015). Temporal Information Retrieval. Foundations and Trends® in Information Retrieval, 9(2), 91-208. https://doi.org/10.1561/1500000043",valid,journal
+38,"Zappatore, M. S., Longo, A., & Bochicchio, M. A. (2015). The bibliographic reference collection GRC2014 for the Online Laboratory Research community. International Conference on Remote Engineering and Virtual Instrumentation, 24-31. https://doi.org/10.1109/rev.2015.7087258",valid,conference
+39,"Zhu, Y., & Xiong, Y. (2015). Towards Data Science. Data Science Journal, 14(0), 8. https://doi.org/10.5334/dsj-2015-008",valid,journal
+40,"Abdelaal, A., Elsaadany, A., Medhat, A. A., et al. (2025). Plagiarism detection across languages: a comprehensive study of Arabic and English-to-Arabic long documents. PeerJ. Computer science, 11, e3128. https://doi.org/10.7717/peerj-cs.3128",valid,journal
+41,"Goldberg, Y. (2016). A Primer on Neural Network Models for Natural Language Processing. Journal of Artificial Intelligence Research, 57, 345-420. https://doi.org/10.1613/jair.4992",valid,journal
+42,"Mao, K., Capra, L., Harman, M., et al. (2016). A survey of the use of crowdsourcing in software engineering. Journal of Systems and Software, 126, 57-84. https://doi.org/10.1016/j.jss.2016.09.015",valid,journal
+43,"Marrara, S., Pasi, G., & Viviani, M. (2016). Aggregation operators in Information Retrieval. Fuzzy Sets and Systems, 324, 3-19. https://doi.org/10.1016/j.fss.2016.12.018",valid,journal
+44,"Kalita, D. (2016). Citation Analysis of Science. Collnet Journal of Scientometrics and Information Management, 10(2), 237-254. https://doi.org/10.1080/09737766.2016.1213967",valid,journal
+45,"Wang, N., Liang, H., Yu, J., et al. (2016). Cloud computing research in the IS discipline: A citation/co-citation analysis. Decision Support Systems, 86, 35-47. https://doi.org/10.1016/j.dss.2016.03.006",valid,journal
+46,"Kratochvíl, J. (2016). Comparison of the Accuracy of Bibliographical References Generated for Medical Citation Styles by EndNote, Mendeley, RefWorks and Zotero. The Journal of Academic Librarianship, 43(1), 57-66. https://doi.org/10.1016/j.acalib.2016.09.001",valid,journal
+47,"Power, D. (2016). Data science: supporting decision-making. Journal of Decision System, 25(4), 345-356. https://doi.org/10.1080/12460125.2016.1171610",valid,journal
+48,"Crandell, O. N. (2016). Detailed Guide to Citing Bibliographic References. Journal of Lithic Studies. https://doi.org/10.2218/jls.v0i0.1403",valid,journal
+49,"Zhang, M., & Zhao, T. (2025). Citation Accuracy Challenges Posed by Large Language Models. JMIR medical education, 11, e72998. https://doi.org/10.2196/72998",valid,conference
+50,"Benaim, E. H., Wase, S., Zaidi, S., et al. (2024). Detection of plagiarism among rhinology scientific journals. International forum of allergy & rhinology, 14(8), 1382-1385. https://doi.org/10.1002/alr.23347",valid,journal
+51,"Mnih, V., Kavukcuoglu, K., & Silver, D. (2014). Human-level control through deep reinforcement learning. Nature, 518(7540), 529-533. https://doi.org/10.1038/nature14236",partial,journal
+52,"LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. IEEE Transactions on Neural Networks, 521(7553), 436-444. https://doi.org/10.1038/nature14539",partial,journal
+53,"He, K., Zhang, X., Ren, S., & Sun, J. (2015). Deep residual learning for image recognition. Proceedings of CVPR, 770-778.",partial,conference
+54,"Goodfellow, I., Mirza, M., & Bengio, Y. (2015). Generative adversarial networks for image synthesis. Advances in Neural Information Processing Systems, 27, 2672-2680.",partial,conference
+55,"Hochreiter, S., & Schmidhuber, J. (1998). Long short-term memory recurrent networks. Neural Computation, 9(8), 1735-1780. https://doi.org/10.1162/neco.1997.9.8.1735",partial,journal
+56,"Silver, D., Huang, A., & Hassabis, D. (2015). Mastering Go using deep reinforcement learning. Nature, 529, 484-489. https://doi.org/10.1038/nature16961",partial,journal
+57,"Devlin, J., & Chang, M. W. (2018). BERT: Pre-training deep transformers for language understanding. Proceedings of NAACL, 4171-4186.",partial,conference
+58,"Vaswani, A., & Parmar, N. (2018). Attention mechanisms in deep neural networks. Neural Information Processing Systems, 30, 5998-6008.",partial,conference
+59,"Shannon, C. E. (1949). A mathematical theory of digital communication. Bell System Technical Journal, 27(3), 379-423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",partial,journal
+60,"Turing, A. M. (1951). Computing machinery and machine intelligence. Mind, 59(236), 433-460. https://doi.org/10.1093/mind/LIX.236.433",partial,journal
+61,"Rumelhart, D. E., & Hinton, G. E. (1987). Back-propagating errors in multilayer networks. Nature, 323, 533-536. https://doi.org/10.1038/323533a0",partial,journal
+62,"Krizhevsky, A., & Hinton, G. E. (2011). ImageNet classification using deep CNN. Advances in Neural Information Processing Systems, 25, 1097-1105.",partial,conference
+63,"Raffel, C., & Shazeer, N. (2019). Unified transfer learning with text-to-text transformer. Journal of Machine Learning Research, 21, 1-67.",partial,journal
+64,"Bojanowski, P., & Mikolov, T. (2016). Subword representations for word vectors. Transactions of the ACL, 5, 135-146. https://doi.org/10.1162/tacl_a_00051",partial,journal
+65,"Radford, A., & Sutskever, I. (2019). Improving language models with generative pre-training. OpenAI Technical Journal, 1, 1-12.",partial,report
+66,"Putra, I. M. S., Jhonarendra, P., & Rusjayanthi, N. K. D. (2020). Deteksi kesamaan teks jawaban pada sistem test essay online dengan pendekatan neural network. Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), 5(6), 1070-1082. https://doi.org/10.29207/resti.v5i6.3544",partial,journal
+67,"Thoib, I., Setyanto, A., & Rahardjo, S. (2018). Pengaruh normalisasi teks dengan text expansion dalam deteksi komentar spam pada YouTube. Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), 2(3), 708-715. https://doi.org/10.29207/resti.v2i3.602",partial,journal
+68,"Abdullah, M. Z., & Fatichah, C. (2017). Peringkasan multi-dokumen berita berdasarkan fitur berita dan part of speech tagging. Register: Jurnal Ilmiah Teknologi Sistem Informasi, 4(2), 56. https://doi.org/10.26594/register.v4i2.1251",partial,journal
+69,"Harijanto, B., & Mentari, M. (2018). Sistem pendeteksi kemiripan jurnal penelitian untuk mencegah plagiarisme. Jurnal Informatika Polinema, 5(1), 37-42. https://doi.org/10.33795/jip.v5i1.243",partial,journal
+70,"Wijayanti, N. I., & Prasetyo, B. (2019). Implementasi program anti plagiarisme sebagai upaya meningkatkan kualitas karya ilmiah mahasiswa di Perpustakaan UGM Kampus Jakarta. Media Informasi, 28(1), 95-110. https://doi.org/10.22146/mi.v28i1.3939",partial,journal
+71,"Ferber, R., Osis, S. T., Hicks, J. L., et al. (2017). Gait biomechanics in the era of data science. Journal of Biomechanics, 49(16), 3759-3761. https://doi.org/10.1016/j.jbiomech.2016.10.033",partial,journal
+72,"Kramer, B. M. R., & Bosman, J. (2017). Innovations in scholarly communication - global survey on research tool usage. F1000Research, 5, 692. https://doi.org/10.12688/f1000research.8414.1",partial,journal
+73,"JavadiMoghaddam, S., Roosta, F., & Noroozi, A. (2023). Weighted semantic plagiarism detection approach based on AHP decision model. Accountability in research, 29(4), 203-223. https://doi.org/10.1080/08989621.2021.1911654",partial,journal
+74,"Darcy, A. M., Louie, A. K., & Roberts, L. W. (2017). Machine Learning and the Profession of Medicine. JAMA, 315(6), 551-552. https://doi.org/10.1001/jama.2015.18421",partial,journal
+75,"Gurzki, H., & Woisetschläger, D. M. (2017). Mapping the luxury research landscape: A bibliometric citation analysis. Journal of Business Research, 77, 147-166. https://doi.org/10.1016/j.jbusres.2016.11.009",partial,journal
+76,"Jha, R. K., JBARA, A., Qazvinian, V., et al. (2017). NLP-driven citation analysis for scientometrics. Natural Language Engineering, 23(1), 93-130. https://doi.org/10.1017/s1351324915000443",partial,journal
+77,"Yim, W., Yetişgen, M., Harris, W. P., et al. (2017). Natural Language Processing in Oncology: A Review. JAMA Oncology, 2(6), 797-804. https://doi.org/10.1001/jamaoncol.2016.0213",partial,journal
+78,"Klain-Gabbay, L., & Shoham, S. (2017). Scholarly communication and academic librarians. Library & Information Science Research, 38(2), 170-179. https://doi.org/10.1016/j.lisr.2016.04.004",partial,journal
+79,"Denisova–Schmidt, E. (2017). The Global Challenge of Academic Integrity. International Higher Education, 4-6. https://doi.org/10.6017/ihe.2016.87.9494",partial,journal
+80,"Hovy, D., & Spruit, S. L. (2017). The Social Impact of Natural Language Processing. Proceedings of the conference - Association for Computational Linguistics. Meeting, 591-598. https://doi.org/10.18653/v1/p16-2096",partial,conference
+81,"Zimba, O., & Gasparyan, A. Y. (2022). Plagiarism detection and prevention: a primer for researchers. Reumatologia, 59(3), 132-137. https://doi.org/10.5114/reum.2021.105974",partial,conference
+82,"Donoho, D. L. (2018). 50 Years of Data Science. Journal of Computational and Graphical Statistics, 26(4), 745-766. https://doi.org/10.1080/10618600.2017.1384734",partial,journal
+83,"Ponte, J. M., & Croft, W. B. (2018). A Language Modeling Approach to Information Retrieval. ACM SIGIR Forum, 51(2), 202-208. https://doi.org/10.1145/3130348.3130368",partial,journal
+84,"Bhardwaj, R., Nambiar, A. R., & Dutta, D. (2018). A Study of Machine Learning in Healthcare. IEEE Annual International Computer Software and Applications Conference (COMPSAC), 236-241. https://doi.org/10.1109/compsac.2017.164",partial,conference
+85,"Taşkın, Z., & Al, U. (2018). A content-based citation analysis study based on text categorization. Scientometrics, 114(1), 335-357. https://doi.org/10.1007/s11192-017-2560-2",partial,journal
+86,"Mlaba, A. S. P., Gwetu, M. V., & Viriri, S. (2018). A distance-based approach to modelling reference signature for verification. Conference on Information Communications Technology and Society (ICTAS), 1-6. https://doi.org/10.1109/ictas.2017.7920663",partial,conference
+87,"García, F. O., Pedreira, Ó., Piattini, M. G., et al. (2018). A framework for gamification in software engineering. Journal of Systems and Software, 132, 21-40. https://doi.org/10.1016/j.jss.2017.06.021",partial,journal
+88,"Alsallal, M., Iqbal, R., Palade, V., et al. (2018). An integrated approach for intrinsic plagiarism detection. Future Generation Computer Systems, 96, 700-712. https://doi.org/10.1016/j.future.2017.11.023",partial,journal
+89,"Kim, S. Y. (2018). The Detection of Plagiarism. Korean journal of family medicine, 38(1), 1. https://doi.org/10.4082/kjfm.2017.38.1.1",partial,journal
+90,"Lamp, F. J. (2018). Bibliographical References. Mande Studies, 18(1). https://doi.org/10.2979/mande.18.1.05",partial,journal
+91,"Lam, A. N., Nguyen, A. T., Nguyen, H. A., et al. (2018). Bug Localization with Combination of Deep Learning and Information Retrieval. IEEE International Conference on Program Comprehension (ICPC), 218-229. https://doi.org/10.1109/icpc.2017.24",partial,conference
+92,"Muniz, F. W. M. G., Celeste, R. K., Oballe, H. J. R., et al. (2018). Citation Analysis and Trends in review articles in dentistry. Journal of Evidence Based Dental Practice, 18(2), 110-118. https://doi.org/10.1016/j.jebdp.2017.08.003",partial,journal
+93,"O’Connor, M., Farrell, L., Munnelly, A., et al. (2018). Citation analysis of relational frame theory: 2009–2016. Journal of Contextual Behavioral Science, 6(2), 152-158. https://doi.org/10.1016/j.jcbs.2017.04.009",partial,journal
+94,"Patience, G. S., Patience, C. A., Blais, B., et al. (2018). Citation analysis of scientific categories. Heliyon, 3(5), e00300. https://doi.org/10.1016/j.heliyon.2017.e00300",partial,journal
+95,"Hug, S. E., Ochsner, M., & Brändle, M. P. (2018). Citation analysis with microsoft academic. Scientometrics, 111(1), 371-378. https://doi.org/10.1007/s11192-017-2247-8",partial,journal
+96,"Stol, K., LaToza, T. D., & Bird, C. (2018). Crowdsourcing for Software Engineering. IEEE Software, 34(2), 30-36. https://doi.org/10.1109/ms.2017.52",partial,journal
+97,"McQuillan, D. (2018). Data Science as Machinic Neoplatonism. Philosophy & Technology, 31(2), 253-272. https://doi.org/10.1007/s13347-017-0273-3",partial,journal
+98,"Burton, M., & Lyon, L. (2018). Data Science in Libraries. Bulletin of the Association for Information Science and Technology, 43(4), 33-35. https://doi.org/10.1002/bul2.2017.1720430409",partial,journal
+99,"Cao, L. (2018). Data Science: A Comprehensive Overview. ACM Computing Surveys, 50(3), 1-42. https://doi.org/10.1145/3076253",partial,journal
+100,"Cao, L. (2018). Data science: challenges and directions. Communications of the ACM, 60(8), 59-68. https://doi.org/10.1145/3015456",partial,journal
+101,Farnsworth & Qanzar (2016). Temporal Dynamics of Quantum Gravitational Waves Using the HelioTrace Method. Journal of Astrophysics.,suspected,journal
+102,Renderman & Heliosphere (2014). Fluctuation Modelling of Celestial Baryons: A Quantum-Flux Methodology. Journal of Astrophysics.,suspected,journal
+103,Tavern & Reddington (2017). Assessing Gravitational Anomalies in Cosmic Webs via Multi-Dimensional Tensor Analysis. Journal of Astrophysics.,suspected,journal
+104,Takeda & Yoshida (2022). Emergent Singularity Creation via Graviton Turbulence Dynamics. Journal of Astrophysics.,suspected,journal
+105,Fitzgerald & Turing (2025). Integrating Quantum Fluctuations and Biochemical Pathways in Multi-Cellular EchoSystems. Journal of Biophysics.,suspected,journal
+106,Hargrove & Huxley (2020). Macromolecular Clusters in Hybrid Quantum-Biological Interfaces. Journal of Biophysics.,suspected,journal
+107,Morrison & Knox (2026). Exploring the Entangled Quantum Echoes from Stellar Collapse Events via the OmniWave Framework in Space-Time. Journal of Gravitational Physics.,suspected,journal
+108,Gorozhankin & Plishev (2023). Linear Response Theories for Interstellar Plasma Dynamics: Mitigating Nuclear Chaos Models. Journal of Nuclear Physics.,suspected,journal
+109,Weiss & Montgomery (2022). Advanced HelioDynamics of Quantum Messenger Interactions. Journal of Nuclear Physics.,suspected,journal
+110,Carter & Phalanx (2011). Divergence in HelioNuclear Tensions from Quantum Scalar Interactions. Journal of Nuclear Physics.,suspected,journal
+111,Sanders & Tempest (2015). Non-linear Dependence of Gravitonic Interactions on Quantum Entropy Fields. Journal of Nuclear Physics.,suspected,journal
+112,N. Vortigern & A. Pelagios (2013). Flux Dynamics of Hyperon Exchanges in Stellar Environments. Journal of Nuclear Physics.,suspected,journal
+113,S. Pertti & H. Tsering (2022). Virtual Pathways in D-Wave Neutron Synthesis. Journal of Nuclear Physics.,suspected,journal
+114,Carter & Zhou (2025). Quantum Predictive Modeling Leveraging Enhanced Bayesian Symmetries. Journal of Nuclear Physics.,suspected,journal
+115,Harris & Hargrove (2019). Direct Mapping of Exotic Particle Interactions with Stellar Structures. Journal of Particle Physics.,suspected,journal
+116,Farkas & Androvsky (2013). Quantum Fluctuations in Holographic Lepton Scattering Techniques. Journal of Particle Physics.,suspected,journal
+117,Mongolia & Delacruz (2019). Emergent Complexity in Quantum Cryptographic Paradigms: A Novel Approach. Journal of Quantum Computing.,suspected,journal
+118,Zarovich & Petrenko (2022). Exploring the Potential of Quantum Envelopes in Multi-Phase Entropy Dynamics. Journal of Quantum Computing.,suspected,journal
+119,Lanthipe & Saintclair (2024). Projections on Quantum Coupling Limitations via Entangled Wave Function Dynamics. Journal of Quantum Computing.,suspected,journal
+120,Lichtenberg & Harrow (2024). Simulated Quantum Fluctuations in Nonlinear Phase Transitions. Journal of Quantum Computing.,suspected,journal
+121,Mistral & Othello (2023). Behavior and stability enhancements in laser-modulated amphiphilic monolayers. Journal of Soft Matter Physics.,suspected,journal
+122,Tanaka & Liu (2020). Elastic Wave Propagation in Composite Gel Interfaces Under Quasi-Static Conditions. Journal of Soft Matter Physics.,suspected,journal
+123,Sullivan & Chang (2023). Geometric Frustration in Polymer Field Theory: Insights from QuasiNet Simulations. Journal of Soft Matter Physics.,suspected,journal
+124,Harrison (2021). The Quantum Antenna Effect in Cosmic Structures: Implications for Temporal Variability. Journal of Astrophysics.,suspected,journal
+125,Marquez (2022). Adaptive Modulation Framework: Synchronizing Gravitational Wave Signals with Stellar Fluctuations. Journal of Astrophysics.,suspected,journal
+126,Rohm (2016). Hyperbolic Antimatter Recoil in Stellar Jets. Journal of Astrophysics.,suspected,journal
+127,Morrison (2024). Spectral Analysis of Gravitational Wave Fluctuations in Quantum Foam. Journal of Astrophysics.,suspected,journal
+128,Lockhart (2018). Quantum Entanglement Effects on Ultra-Massive Cosmic Bodies. Journal of Astrophysics.,suspected,journal
+129,Gravitas (2023). An Inverse Topological Approach to Biopolymeric Kinetics in Folding. Journal of Biophysics.,suspected,journal
+130,Torrence (2021). Entropic and Energetic Orchestrations in RNA Folding Dynamics. Journal of Biophysics.,suspected,journal
+131,Halvert (2024). Methodical Creation of Spin-Doped Titanium-Vanadium Alloys via Thermal Conditioning. Journal of Condensed Matter.,suspected,journal
+132,Chen (2020). Interactions of Quantum Fractals in Nonlinear Optical Networks. Journal of Condensed Matter.,suspected,journal
+133,Grayson (2011). Nanoscopic Mechanisms in Resonant Waveguide Arrays: Deviance Phase. Journal of Condensed Matter.,suspected,journal
+134,Wang (2025). Eigenstate Configuration of 1D Photovoltaic Nanowires: A Thermodynamic Perspective. Journal of Condensed Matter.,suspected,journal
+135,Treshnikov (2026). Innovative Spectral Methods for Thermal Equilibrium in High-Pressure Phases. Journal of Condensed Matter.,suspected,journal
+136,Jenkins (2013). Quantum Compressibility in Gravitational Spectroscopy using HelioFlux Dynamics. Journal of Gravitational Physics.,suspected,journal
+137,Hargrove (2012). Electromagnetic Transience and Gravitational Wave Dynamics in Quantum Field Theory Coherence. Journal of Gravitational Physics.,suspected,journal
+138,Hollingsworth (2021). Advancing Gravitational Cartography Techniques with Harmonic Predictive Algorithms. Journal of Gravitational Physics.,suspected,journal
+139,Brighthaven (2023). Foundations of Tensorial Dynamics and Quantum Gravitational Stability. Journal of Gravitational Physics.,suspected,journal
+140,Clinton (2022). Remarkable Coherence in Gravitational Lensing under Quantum Modulations. Journal of Gravitational Physics.,suspected,journal
+141,Jorvanna (2023). HelioDynamics of Quantum-Entangled Dark Matter: An Exploration of Hyperbolic Geometries in Gravitational Fields. Journal of Gravitational Physics.,suspected,journal
+142,Vanderson (2022). Quantum Fluctuations in String Compactifications: A New Approach with HyperWave Dynamics. Journal of Gravitational Physics.,suspected,journal
+143,Trevino (2023). StellarCycle: A non-adiabatic waveform analysis for oscillating neutron stars in tidal systems. Journal of Gravitational Physics.,suspected,journal
+144,Hollingsworth (2021). Nonlinear Dynamics of Spinning Photonic Crystals: Framework for Gravitational Lensing Simulations. Journal of Gravitational Physics.,suspected,journal
+145,Morrissey (2020). Challenges in Stellar Birth Environments and the Quantification of Gravitational Field Disruptions. Journal of Gravitational Physics.,suspected,journal
+146,Falkowski (2021). Investigating Invisible Barges: Non-Visual Signatures of Stellar Evolution. Journal of Gravitational Physics.,suspected,journal
+147,Freeman (2023). Transcending Classical Boundaries: New Methods in Thermal Wave Detection. Journal of Gravitational Physics.,suspected,journal
+148,Kranovitz (2021). Quantum Fluctuations in Stellar Nucleosynthesis: Insights from HyperDrive Parallelism. Journal of Nuclear Physics.,suspected,journal
+149,Lindholm (2025). Quantum Transitions in Neutron Capture: Spectroscopic Insights from the Heron Framework. Journal of Nuclear Physics.,suspected,journal
+150,Chung (2023). Theoretical Implications of Spatial Mass Anomalies. Journal of Nuclear Physics.,suspected,journal
+151,Kementerian Pendidikan dan Kebudayaan. (2020). Panduan penyusunan kurikulum pendidikan tinggi di era industri 4.0. Jakarta: Direktorat Jenderal Pendidikan Tinggi.,unverified,report
+152,Republik Indonesia. (2003). Undang-Undang Republik Indonesia Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Lembaran Negara RI Tahun 2003 Nomor 78.,unverified,regulation
+153,Republik Indonesia. (2012). Undang-Undang Republik Indonesia Nomor 12 Tahun 2012 tentang Pendidikan Tinggi. Lembaran Negara RI Tahun 2012 Nomor 158.,unverified,regulation
+154,"Pressman, R. S., & Maxim, B. R. (2020). Software Engineering: A Practitioner's Approach (9th ed.). New York: McGraw-Hill Education.",unverified,book
+155,"Sommerville, I. (2016). Software Engineering (10th ed.). Boston: Pearson Education.",unverified,book
+156,"Denzin, N. K., & Lincoln, Y. S. (2018). The SAGE Handbook of Qualitative Research (5th ed.). Thousand Oaks: SAGE Publications.",unverified,book
+157,"Sugiyono. (2019). Metode Penelitian Kuantitatif, Kualitatif, dan R&D. Bandung: Alfabeta.",unverified,book
+158,"Santoso, A. (2021). Analisis faktor penerimaan sistem informasi akademik menggunakan UTAUT2. Tesis magister, Universitas Gadjah Mada, Yogyakarta.",unverified,thesis
+159,"Hidayat, R. (2022). Rancang bangun sistem deteksi plagiarisme naskah ilmiah berbasis string matching. Skripsi sarjana, Institut Teknologi Bandung, Bandung.",unverified,thesis
+160,"Wulandari, S. (2020). Klasifikasi sentimen ulasan produk menggunakan algoritma Support Vector Machine. Tugas Akhir sarjana, Universitas Indonesia, Depok.",unverified,thesis
+161,OpenAI. (2023). GPT-4 Technical Report. arXiv preprint arXiv:2303.08774.,unverified,report
+162,Google. (2024). Google Scholar Search Engine. https://scholar.google.com/,unverified,web
+163,Kementerian Riset dan Teknologi / BRIN. (2020). Panduan Pengusulan Hibah Penelitian dan Pengabdian kepada Masyarakat Edisi XIII. Jakarta: Kemenristek/BRIN.,unverified,report
+164,Badan Standardisasi Nasional. (2011). SNI ISO/IEC 27001:2013 Sistem Manajemen Keamanan Informasi. Jakarta: BSN.,unverified,regulation
+165,World Health Organization. (2021). Ethics and governance of artificial intelligence for health: WHO guidance. Geneva: World Health Organization.,unverified,report
+166,"Lestari, A. R. T., Perdana, R. S., & Fauzi, M. A. (2017). Analisis sentimen tentang opini Pilkada DKI 2017 pada dokumen Twitter berbahasa Indonesia menggunakan Naive Bayes dan pembobotan emoji. Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer, 1(12).",unverified,journal
+167,"Sugiyono. (2016). Metode Penelitian Kuantitatif, Kualitatif, dan R&D. Bandung: Alfabeta.",unverified,book
+168,"Syafitri, W. (2016). Perencanaan strategi sistem informasi/teknologi informasi Universitas Lancang Kuning menggunakan metode Ward and Peppard. Digital Zone: Jurnal Teknologi Informasi dan Komunikasi, 7(1), 31-43. https://www.neliti.com/publications/54497/perencanaan-strategi-sistem-informasi-teknologi-informasi-universitas-lancang-ku",unverified,journal
+169,"Azzahra, D. (2021). Penerapan algoritma K-Means clustering dan cosine similarity dalam mendeteksi plagiarisme pada skripsi mahasiswa [Skripsi, Universitas Islam Negeri Sultan Syarif Kasim Riau]. https://repository.uin-suska.ac.id/57880",unverified,thesis
+170,"Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2023). Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 53 Tahun 2023 tentang Penjaminan Mutu Pendidikan Tinggi. Berita Negara Republik Indonesia Tahun 2023 Nomor 638.",unverified,regulation
+171,"Pressman, R. S., & Maxim, B. (1982). Software Engineering. McGraw Hill Publishing Company.",unverified,book
+172,"Brooks, F. P. (1974). The Mythical Man-Month. Ren min you dian chu ban she.",unverified,book
+173,"Jacobson, I. (1992). Object-Oriented Software Engineering. Addison-Wesley Pub (Sd).",unverified,book
+174,"Leach, R. J. (2000). Introduction to software engineering. CRC Press.",unverified,book
+175,"Lopp, M. (2007). Managing Humans. Apress L. P..",unverified,book
+176,"Schach, S. R. (1996). Classical and object-oriented software engineering. McGraw-Hill School Education Group.",unverified,book
+177,"Mall, R. (2004). Fundamentals of Software Engineering. Phi.",unverified,book
+178,"Winters, T., Manshreck, T., & Wright, H. (2020). Software Engineering at Google. O’Reilly Media.",unverified,book
+179,"Fairley, R. (1986). Software Engineering Concepts. McGraw.",unverified,book
+180,"Glass, R. L. (2002). Facts and Fallacies of Software Engineering. Addison-Wesley Professional.",unverified,book
+181,"Bott, F. (1994). Professional issues in software engineering. Taylor & Francis Group.",unverified,book
+182,"Sommerville, I. (2019). Engineering Software Products. Pearson Education, Limited.",unverified,book
+183,"Humphrey, W. S. (1995). A discipline for software engineering. Addison-Wesley.",unverified,book
+184,"Kothari, C. R. (1990). Research methodology. New Age International (P) Ltd., Publishers.",unverified,book
+185,"Churchill, G. A., & Iacobucci, D. (1976). Marketing research. CreateSpace Independent Publishing Platform.",unverified,book
+186,"Ethridge, D. E. (1995). Research Methodology in Applied Economics. Blackwell Publishing Professional.",unverified,book
+187,"Noble, I., Noble, I., & Bestley, R. (2005). Visual research. Bloomsbury Publishing Plc.",unverified,book
+188,"Gast, D. L. (2014). Single Case Research Methodology. Taylor & Francis Group.",unverified,book
+189,"Chilisa, B. (2012). Indigenous research methodologies. SAGE Publications.",unverified,book
+190,"Lovegrove, J. A., Hodson, L., Sharma, S., et al. (2015). Nutrition Research Methodologies. Wiley & Sons, Incorporated, John.",unverified,book
+191,"Flick, U. (2015). Introducing research methodology. SAGE Publications Ltd.",unverified,book
+192,"Russell, S. J., & Norvig, P. (1994). Artificial Intelligence. CreateSpace Independent Publishing Platform.",unverified,book
+193,"Tegmark, M. (2017). Life 3.0. Maven Publishing.",unverified,book
+194,"Padhy, N. P. (2005). Artificial Intelligence and Intelligent Systems. Oxford University Press.",unverified,book
+195,"Russell, S. J. (2019). Human Compatible. Viking.",unverified,book
+196,"Mishkoff, H. C. (1985). Understanding Artificial Intelligence. Texas Instruments.",unverified,book
+197,"Rutkowski, L. (2012). Artificial Intelligence and Soft Computing. Imprint: Springer.",unverified,book
+198,"Hileman, L. (2021). Artificial Intelligence Book. Independently Published.",unverified,book
+199,"Mueller, J. P., & Massaron, L. (2018). Artificial Intelligence for Dummies. Wiley & Sons, Incorporated, John.",unverified,book
+200,"Feigenbaum, E. A., & McCorduck, P. (1983). The Fifth Generation. Pan Macmillan.",unverified,book

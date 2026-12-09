@@ -17,14 +17,14 @@ Panduan langkah demi langkah dari instalasi sampai LLM dan Crossref berfungsi te
 - Unggah PDF/DOCX maksimal 10 MB atau tempel daftar pustaka.
 - Deteksi bagian Daftar Pustaka terakhir, pemisahan entri, dan editor sebelum pemeriksaan.
 - Parsing referensi menjadi JSON melalui LLM; hanya teks referensi yang dikirim, bukan naskah lengkap. Ringkasan abstrak opsional hanya mengirim abstrak karya dari Crossref saat tombol ditekan.
-- Pemeriksaan DOI, agency DOI, dan pencarian bibliografis penuh ke Crossref, dengan OpenAlex sebagai indeks pelengkap.
+- Pemeriksaan DOI, agency DOI, dan pencarian bibliografis penuh ke Crossref, dengan OpenAlex sebagai fallback hanya saat Crossref tidak menemukan kandidat.
 - Skor kemiripan judul, penulis, tahun, dan wadah publikasi; pembanding LLM hanya untuk kandidat ambigu dan juga menilai apakah sitasi merujuk karya nyata yang belum terindeks.
 - Label Valid, Sebagian valid, Dugaan halusinasi, dan Tidak terverifikasi beserta alasan dan bukti.
 - Laporan dengan filter, pencarian, perbandingan metadata, koreksi manual, tautan Scholar/GARUDA, ekspor CSV, dan cetak/PDF browser.
 - Deteksi sumber akademik Indonesia (GARUDA, SINTA, repositori kampus, regulasi RI) dengan badge kategori dan tautan pencarian portal nasional.
 - Ringkasan LLM on-demand maksimal dua kalimat dari abstrak Crossref untuk karya yang ditemukan, dengan batas keluaran 180 token.
 - Riwayat di browser, mode terang/gelap, tampilan mobile, serta demo tanpa API key.
-- CLI evaluasi dengan precision, recall, F1, macro-F1, confusion matrix, FPR, waktu, dan token terhadap dataset benchmark (`data/benchmark_60.csv`).
+- CLI evaluasi dengan precision, recall, F1, macro-F1, confusion matrix, FPR, waktu, dan token terhadap dataset benchmark (`data/benchmark_200.csv`).
 
 ## Menjalankan aplikasi
 
@@ -54,7 +54,7 @@ LLM_MODEL=llama-3.3-70b-versatile
 NEXT_PUBLIC_DEMO_MODE=true
 ```
 
-- `CROSSREF_MAILTO`: email aktif yang dikirim pada parameter `mailto` dan User-Agent untuk polite pool Crossref sekaligus OpenAlex.
+- `CROSSREF_MAILTO`: email aktif yang dikirim pada parameter `mailto` dan User-Agent untuk polite pool Crossref.
 - `LLM_BASE_URL`: URL dasar versi API, **tanpa** `/chat/completions`. Contoh Ollama lokal: `http://localhost:11434/v1`.
 - `LLM_API_KEY`: rahasia provider. Boleh dikosongkan untuk server lokal seperti Ollama yang tidak memerlukan autentikasi.
 - `LLM_MODEL`: nama model persis dari provider. Model harus mampu mengikuti instruksi dan menghasilkan JSON.
@@ -62,7 +62,7 @@ NEXT_PUBLIC_DEMO_MODE=true
 
 Selalu verifikasi base URL, model, harga, dan dukungan `response_format` di dokumentasi resmi provider. Jika JSON mode ditolak dengan HTTP 400/422, adapter mengulang tanpa `response_format`, mengekstrak JSON dari teks, lalu memvalidasinya dengan zod. `.env` sudah diabaikan Git; jangan commit rahasia.
 
-Halaman **Pengaturan** menyediakan tombol **Uji koneksi LLM** dan **Uji koneksi Crossref**. Pengaturan dibaca saat server berjalan; restart setelah mengubah `.env`.
+Halaman **Pengaturan** menyediakan tombol **Uji koneksi LLM** dan **Uji koneksi Crossref**. Perubahan dari halaman Pengaturan berlaku tanpa restart; perubahan `.env` perlu restart server.
 
 ## Skill Agen
 
@@ -80,7 +80,7 @@ Kontrak JSON, nama key, dan nilai source_type yang diizinkan dikunci sistem dan 
 4. **Crossref** menjadi sumber utama fakta keberadaan karya. DOI diperiksa dengan `/works/{doi}`; 404 dilanjutkan ke `/works/{doi}/agency`. DOI yang merujuk karya lain memicu pencarian teks.
 5. **Pencarian teks** memakai satu `query.bibliographic` berisi referensi lengkap, `rows=5`, dan field `select` yang diperlukan. Tidak ada filter terpisah.
 6. **Matching** memakai normalized Levenshtein dan Jaro-Winkler. Kandidat berambang tinggi langsung ditemukan; kandidat ambigu dapat dibandingkan LLM; kandidat rendah tidak ditemukan.
-7. **Fallback OpenAlex**: bila Crossref tidak menghasilkan kandidat yang memadai, sistem mencari di OpenAlex sebagai indeks pelengkap; hasilnya dinilai dengan matcher yang sama dan digabung dengan kandidat Crossref. Pencarian memakai teks referensi penuh sehingga presisinya terbatas untuk judul yang mirip.
+7. **Fallback OpenAlex**: bila Crossref tidak menghasilkan kandidat yang memadai, sistem mencari di OpenAlex sebagai indeks pelengkap; hasilnya dinilai dengan matcher yang sama dan digabung dengan kandidat Crossref. Pencarian memakai cuplikan awal 500 karakter sehingga presisinya terbatas untuk judul yang mirip.
 8. **Pelabelan** membedakan metadata berbeda, sumber di luar cakupan Crossref, DOI agency lain, kegagalan parsing, dan referensi jurnal/konferensi yang tidak ditemukan.
 
 Bobot serta `T_high`/`T_low` awal berada di `src/lib/config.ts`. Nilai tersebut adalah titik awal rekayasa, **belum dikalibrasi dengan dataset validasi penelitian**.
@@ -97,28 +97,42 @@ Buka `/result/demo` atau klik **Lihat demo** di beranda. Demo berisi empat hasil
 
 ## Evaluasi penelitian
 
-Ringkasan hasil pengujian end-to-end pada dataset benchmark 60 entri (15 per kelas), dijalankan langsung terhadap Crossref dan LLM:
+### Dataset 200 entri (terbaru)
+
+Ringkasan hasil pengujian end-to-end pada dataset benchmark 200 entri (50 per kelas), dijalankan langsung terhadap Crossref dan LLM:
 
 | Metrik | Nilai |
 | :--- | :--- |
-| Akurasi keseluruhan | 81,67% (49/60) |
-| Macro-F1 | 0,8125 |
-| Recall *diduga halusinasi* | 93% (14/15) |
-| Recall *belum terverifikasi* | 100% (15/15) |
-| Rata-rata waktu pemrosesan | 7,99 detik per referensi |
+| Akurasi keseluruhan | 85,00% (170/200) |
+| Macro-F1 | 0,8510 |
+| Recall *diduga halusinasi* | 98% (49/50) |
+| Recall *belum terverifikasi* | 80% (40/50) |
+| Rata-rata waktu pemrosesan | 24,54 detik per referensi |
 
-Rincian per label, confusion matrix, dan pembahasan ada di [LAPORAN_BENCHMARK.md](LAPORAN_BENCHMARK.md); posisi riset terhadap penelitian pembanding ada di [ANALISIS_NOVELTY.md](ANALISIS_NOVELTY.md).
+### Arsip dataset 80 entri
 
-Tersedia dataset benchmark seimbang 60 entri di `data/benchmark_60.csv` (15 valid, 15 partial, 15 suspected, 15 unverified).
+Ringkasan hasil pengujian end-to-end pada dataset benchmark 80 entri (20 per kelas), dijalankan langsung terhadap Crossref dan LLM:
+
+| Metrik | Nilai |
+| :--- | :--- |
+| Akurasi keseluruhan | 82,50% (66/80) |
+| Macro-F1 | 0,8195 |
+| Recall *diduga halusinasi* | 100% (20/20) |
+| Recall *belum terverifikasi* | 90% (18/20) |
+| Rata-rata waktu pemrosesan | 18,81 detik per referensi |
+
+Rincian per label dan confusion matrix run 200 entri ada di `metrics.json`; pembahasan run 80 entri ada di [LAPORAN_BENCHMARK.md](LAPORAN_BENCHMARK.md). Posisi riset terhadap penelitian pembanding ada di [ANALISIS_NOVELTY.md](ANALISIS_NOVELTY.md).
+
+Tersedia dataset benchmark seimbang 200 entri di `data/benchmark_200.csv` (50 valid, 50 partial, 50 suspected, 50 unverified). Entri valid dan partial memakai record ber-DOI dari Crossref/PubMed; entri suspected memakai 50 sitasi `major_hallucination` dari dataset CiteCheck; entri unverified memakai buku, laporan, regulasi, dan skripsi nyata di luar Crossref. Dataset 80 entri (`data/benchmark_80.csv`) dan 60 entri (`data/benchmark_60.csv`) tetap tersedia untuk komparabilitas.
 
 Validasi integritas struktur dataset dapat dilakukan kapan saja tanpa API key:
 ```bash
-npx tsx scripts/validate-dataset.ts data/benchmark_60.csv
+npx tsx scripts/validate-dataset.ts data/benchmark_200.csv
 ```
 
 Untuk menjalankan evaluasi lengkap:
 ```bash
-npm run eval -- data/benchmark_60.csv
+npm run eval -- data/benchmark_200.csv
 ```
 
 Perintah membaca `.env`, menjalankan pipeline yang sama dengan aplikasi, lalu menulis (dan menimpa):
@@ -126,7 +140,7 @@ Perintah membaca `.env`, menjalankan pipeline yang sama dengan aplikasi, lalu me
 - `predictions.csv`: label prediksi, skor, waktu, dan token per referensi.
 - `metrics.json`: precision/recall/F1 per label, macro-F1, confusion matrix, FPR, total dan rata-rata waktu/token, ditambah metadata run: nama model (`LLM_MODEL`), host base URL LLM, nama file dataset, jumlah entri per label, dan persentase entri yang memakai pembanding LLM.
 
-Hasil evaluasi dapat dibandingkan antar-model lewat halaman **/benchmark**. Leaderboard antar-model menyimpan run di server (`data/benchmark-runs.json`, maksimal 50) dan mengurutkannya dari macro-F1 terbaik, menampilkan model, dataset, macro-F1, akurasi, F1 per label, rata-rata token, dan rata-rata waktu, dengan nilai terbaik tiap metrik disorot. Run bisa diisi dari dua jalur: (1) impor file `metrics.json` hasil CLI, atau (2) tombol **Jalankan Benchmark** yang mengeksekusi 60 sampel langsung dari web lewat `POST /api/benchmark/run` (isi base URL, API key, dan nama model; progres dipantau via polling `GET /api/benchmark/run?jobId=`; satu benchmark berjalan pada satu waktu). Halaman juga menyertakan satu baris **data contoh** yang jelas ditandai dan bukan hasil evaluasi nyata.
+Hasil evaluasi dapat dibandingkan antar-model lewat halaman **/benchmark**. Leaderboard antar-model menyimpan run di server (`data/benchmark-runs.json`, maksimal 50) dan mengurutkannya dari macro-F1 terbaik, menampilkan model, dataset, macro-F1, akurasi, F1 per label, rata-rata token, dan rata-rata waktu, dengan nilai terbaik tiap metrik disorot. Run bisa diisi dari dua jalur: (1) impor file `metrics.json` hasil CLI, atau (2) tombol **Jalankan Benchmark** yang mengeksekusi 200 sampel langsung dari web lewat `POST /api/benchmark/run` (isi base URL, API key, dan nama model; progres dipantau via polling `GET /api/benchmark/run?jobId=`; satu benchmark berjalan pada satu waktu). Halaman juga menyertakan satu baris **data contoh** yang jelas ditandai dan bukan hasil evaluasi nyata.
 
 FPR dihitung pada ground truth `valid`/`partial` tanpa pola DOI yang diprediksi sebagai `suspected`. Token bergantung pada field `usage.total_tokens` provider; nilainya 0 jika provider tidak memberikan usage. `data/sample.csv` berisi 20 contoh untuk menguji CLI, **bukan dataset benchmark yang telah divalidasi**. Jangan melaporkan metrik sampel sebagai hasil penelitian tanpa validasi ground truth.
 

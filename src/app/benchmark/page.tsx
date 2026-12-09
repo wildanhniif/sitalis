@@ -4,44 +4,44 @@ import { Button } from "@/components/ui/button";
 import { BenchmarkLeaderboard } from "@/components/benchmark-leaderboard";
 
 export const metadata = {
-  title: "Hasil Benchmark Empiris (60 Entri)",
-  description: "Hasil evaluasi empiris sistem Sitalis pada 60 sampel referensi uji terstandar Bab 4.",
+  title: "Hasil Benchmark Empiris (200 Entri)",
+  description: "Hasil evaluasi empiris sistem Sitalis pada 200 sampel referensi uji terstandar Bab 4.",
 };
 
 const perLabelData = [
   {
     label: "Valid",
     desc: "Karya nyata terdaftar dengan metadata cocok",
-    precision: "100.0%",
-    recall: "53.3%",
-    f1: "0.6957",
+    precision: "88.9%",
+    recall: "80.0%",
+    f1: "0.8421",
     color: "text-emerald-700 dark:text-emerald-300",
     bg: "bg-emerald-500/10 border-emerald-500/25",
   },
   {
     label: "Sebagian Valid",
     desc: "Karya terdaftar namun ada perbedaan atribut metadata",
-    precision: "71.4%",
-    recall: "66.7%",
-    f1: "0.6897",
+    precision: "70.7%",
+    recall: "82.0%",
+    f1: "0.7593",
     color: "text-amber-700 dark:text-amber-300",
     bg: "bg-amber-500/10 border-amber-500/25",
   },
   {
     label: "Diduga Halusinasi",
     desc: "Sitasi palsu / tidak terdaftar di indeks ilmiah",
-    precision: "68.2%",
-    recall: "100.0%",
-    f1: "0.8108",
+    precision: "92.5%",
+    recall: "98.0%",
+    f1: "0.9515",
     color: "text-rose-700 dark:text-rose-300",
     bg: "bg-rose-500/10 border-rose-500/25",
   },
   {
     label: "Belum Terverifikasi",
     desc: "Karya di luar indeks primer (buku, tesis lokal, regulasi RI)",
-    precision: "93.8%",
-    recall: "100.0%",
-    f1: "0.9677",
+    precision: "90.9%",
+    recall: "80.0%",
+    f1: "0.8511",
     color: "text-zinc-700 dark:text-zinc-300",
     bg: "bg-zinc-500/10 border-zinc-500/25",
   },
@@ -67,7 +67,7 @@ export default function BenchmarkPage() {
                   </span>
                 </div>
                 <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
-                  Uji performa 60 referensi seimbang (Bab 4 Skripsi) via live API LLM dan Crossref.
+                  Uji performa 200 referensi seimbang (Bab 4 Skripsi) via live API LLM dan Crossref.
                 </p>
               </div>
             </div>
@@ -94,8 +94,8 @@ export default function BenchmarkPage() {
               <span className="text-xs font-medium text-muted-foreground">Macro-F1 Score</span>
               <Award className="size-4 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">79.10%</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">0.7910 lintas 4 kategori</p>
+            <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">85.10%</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">0.8510 lintas 4 kategori</p>
           </div>
 
           <div className="card p-5">
@@ -103,8 +103,8 @@ export default function BenchmarkPage() {
               <span className="text-xs font-medium text-muted-foreground">Akurasi Sistem</span>
               <CheckCircle2 className="size-4 text-sky-600 dark:text-sky-400" />
             </div>
-            <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">80.00%</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">48 dari 60 entri tepat</p>
+            <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">85.00%</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">170 dari 200 entri tepat</p>
           </div>
 
           <div className="card p-5">
@@ -112,8 +112,8 @@ export default function BenchmarkPage() {
               <span className="text-xs font-medium text-muted-foreground">Recall Halusinasi</span>
               <ShieldAlert className="size-4 text-rose-600 dark:text-rose-400" />
             </div>
-            <p className="mt-3 text-3xl font-bold tracking-tight text-rose-700 dark:text-rose-400">100%</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">15/15 karya fiktif tertangkap</p>
+            <p className="mt-3 text-3xl font-bold tracking-tight text-rose-700 dark:text-rose-400">98%</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">49/50 karya fiktif tertangkap</p>
           </div>
 
           <div className="card p-5">
@@ -121,7 +121,7 @@ export default function BenchmarkPage() {
               <span className="text-xs font-medium text-muted-foreground">Waktu & Komputasi</span>
               <Clock className="size-4 text-indigo-600 dark:text-indigo-400" />
             </div>
-            <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">3.95s</p>
+            <p className="mt-3 text-3xl font-bold tracking-tight text-foreground">24.54s</p>
             <p className="mt-1 text-[11px] text-muted-foreground">Rata-rata per referensi</p>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function BenchmarkPage() {
                 Kinerja per Kategori Klasifikasi
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Rincian nilai Precision, Recall, dan F1-Score dari dataset benchmark 60 sampel.
+                Rincian nilai Precision, Recall, dan F1-Score dari dataset benchmark 200 sampel.
               </p>
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function BenchmarkPage() {
                     <td className="py-3.5 font-mono font-medium">{row.precision}</td>
                     <td className="py-3.5 font-mono font-medium">{row.recall}</td>
                     <td className="py-3.5 font-mono font-semibold text-foreground">{row.f1}</td>
-                    <td className="py-3.5 text-right font-mono text-muted-foreground">15 sampel</td>
+                    <td className="py-3.5 text-right font-mono text-muted-foreground">50 sampel</td>
                   </tr>
                 ))}
               </tbody>
@@ -191,35 +191,35 @@ export default function BenchmarkPage() {
 
               <div className="divide-y divide-border/50 text-xs">
                 <div className="grid grid-cols-5 items-center text-center py-3">
-                  <div className="text-left font-medium text-foreground">Valid (15)</div>
-                  <div className="font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded py-1">8</div>
-                  <div className="text-muted-foreground">4</div>
+                  <div className="text-left font-medium text-foreground">Valid (50)</div>
+                  <div className="font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded py-1">40</div>
+                  <div className="text-muted-foreground">8</div>
+                  <div className="text-muted-foreground">0</div>
                   <div className="text-muted-foreground">2</div>
-                  <div className="text-muted-foreground">1</div>
                 </div>
 
                 <div className="grid grid-cols-5 items-center text-center py-3">
-                  <div className="text-left font-medium text-foreground">Sebagian Valid (15)</div>
-                  <div className="text-muted-foreground">0</div>
-                  <div className="font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 rounded py-1">10</div>
+                  <div className="text-left font-medium text-foreground">Sebagian Valid (50)</div>
                   <div className="text-muted-foreground">5</div>
+                  <div className="font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 rounded py-1">41</div>
+                  <div className="text-muted-foreground">2</div>
+                  <div className="text-muted-foreground">2</div>
+                </div>
+
+                <div className="grid grid-cols-5 items-center text-center py-3">
+                  <div className="text-left font-medium text-foreground">Diduga Halusinasi (50)</div>
+                  <div className="text-muted-foreground">0</div>
+                  <div className="text-muted-foreground">1</div>
+                  <div className="font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 rounded py-1">49</div>
                   <div className="text-muted-foreground">0</div>
                 </div>
 
                 <div className="grid grid-cols-5 items-center text-center py-3">
-                  <div className="text-left font-medium text-foreground">Diduga Halusinasi (15)</div>
+                  <div className="text-left font-medium text-foreground">Belum Terverifikasi (50)</div>
                   <div className="text-muted-foreground">0</div>
-                  <div className="text-muted-foreground">0</div>
-                  <div className="font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 rounded py-1">15</div>
-                  <div className="text-muted-foreground">0</div>
-                </div>
-
-                <div className="grid grid-cols-5 items-center text-center py-3">
-                  <div className="text-left font-medium text-foreground">Belum Terverifikasi (15)</div>
-                  <div className="text-muted-foreground">0</div>
-                  <div className="text-muted-foreground">0</div>
-                  <div className="text-muted-foreground">0</div>
-                  <div className="font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-500/15 rounded py-1">15</div>
+                  <div className="text-muted-foreground">8</div>
+                  <div className="text-muted-foreground">2</div>
+                  <div className="font-bold text-zinc-700 dark:text-zinc-300 bg-zinc-500/15 rounded py-1">40</div>
                 </div>
               </div>
             </div>
@@ -232,10 +232,10 @@ export default function BenchmarkPage() {
             <FileSpreadsheet className="size-5 text-muted-foreground shrink-0" />
             <div className="text-xs">
               <p className="font-semibold text-foreground">Data Lengkap Tersimpan Lokal</p>
-              <p className="text-muted-foreground">Berkas hasil prediksi baris-demi-baris: <code className="font-mono text-foreground">predictions.csv</code> & <code className="font-mono text-foreground">LAPORAN_BENCHMARK.md</code></p>
+              <p className="text-muted-foreground">Berkas hasil prediksi baris-demi-baris: <code className="font-mono text-foreground">predictions.csv</code> & <code className="font-mono text-foreground">metrics.json</code></p>
             </div>
           </div>
-          <span className="text-[11px] font-mono text-muted-foreground">Total Komputasi: 211.064 Token</span>
+          <span className="text-[11px] font-mono text-muted-foreground">Total Komputasi: 1.474.940 Token</span>
         </div>
       </div>
     </main>

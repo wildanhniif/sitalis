@@ -5,6 +5,8 @@ import { getCrossrefClient } from "@/lib/crossref/client";
 import { getLlmClient } from "@/lib/llm/client";
 import { checkReference } from "@/lib/pipeline/check";
 import { saveReport } from "@/lib/server/reports";
+import { getOpenAlexClient } from "@/lib/openalex/client";
+import { getEffectiveConfig } from "@/lib/runtime-config";
 import type { CheckResult, Report } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -24,8 +26,9 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Daftar referensi tidak valid. Periksa entri kosong atau batas 200 referensi." }, { status: 400 });
   }
-  if (!process.env.CROSSREF_MAILTO || !process.env.LLM_BASE_URL || !process.env.LLM_MODEL) {
-    return Response.json({ error: "Konfigurasi LLM atau CROSSREF_MAILTO belum lengkap. Isi .env atau buka mode demo." }, { status: 503 });
+  const config = getEffectiveConfig();
+  if (!config.crossrefMailto || !config.llmBaseUrl || !config.llmModel) {
+    return Response.json({ error: "Konfigurasi LLM atau CROSSREF_MAILTO belum lengkap. Isi .env atau halaman Pengaturan, atau buka mode demo." }, { status: 503 });
   }
 
   const encoder = new TextEncoder();
@@ -39,7 +42,7 @@ export async function POST(request: Request) {
         for (let index = 0; index < input.references.length; index++) {
           let result: CheckResult;
           try {
-            result = await checkReference(input.references[index], { crossref: getCrossrefClient(), llm: getLlmClient(), skill: input.skill ?? undefined });
+            result = await checkReference(input.references[index], { crossref: getCrossrefClient(), llm: getLlmClient(), openalex: getOpenAlexClient(), skill: input.skill ?? undefined });
           } catch (error) {
             result = { id: randomUUID(), referenceText: input.references[index], parsed: null, label: "unverified", reason: "Pemeriksaan terhenti karena layanan tidak tersedia.", evidence: error instanceof Error ? error.message : "Kesalahan layanan.", candidates: [], bestCandidate: null, comparatorUsed: false, elapsedMs: 0, tokens: 0 };
           }

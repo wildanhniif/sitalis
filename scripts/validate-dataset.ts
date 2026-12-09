@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { parseCsv } from "../src/lib/csv";
 import { labels, type Label } from "../src/lib/types";
 
-const file = process.argv[2] || "data/benchmark_60.csv";
+const file = process.argv[2] || "data/benchmark_80.csv";
 
 if (!existsSync(file)) {
   console.error(`File tidak ditemukan: ${file}`);
