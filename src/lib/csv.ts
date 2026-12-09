@@ -14,14 +14,16 @@ export function reportToCsv(report: Report) {
     result.parsed?.title ?? "",
     result.parsed?.authors[0] ?? "",
     result.parsed?.year ?? "",
-    result.bestCandidate?.work.DOI ?? "",
+    result.bestCandidate?.source === "openalex"
+      ? (result.bestCandidate.openAlexId ?? "")
+      : (result.bestCandidate?.work.DOI ?? ""),
     result.bestCandidate?.score.toFixed(4) ?? "",
     result.reason,
     result.evidence,
     result.elapsedMs,
     result.tokens,
   ]);
-  return `\uFEFF${[["id", "reference_text", "label", "title", "first_author", "year", "crossref_doi", "score", "reason", "evidence", "elapsed_ms", "tokens"], ...rows].map((row) => row.map(escapeCsv).join(",")).join("\r\n")}`;
+  return `\uFEFF${[["id", "reference_text", "label", "title", "first_author", "year", "work_id", "score", "reason", "evidence", "elapsed_ms", "tokens"], ...rows].map((row) => row.map(escapeCsv).join(",")).join("\r\n")}`;
 }
 
 export function parseCsv(text: string) {

@@ -63,11 +63,11 @@ export default function BenchmarkPage() {
                     Hasil Benchmark Empiris
                   </h1>
                   <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                    Live Verified
+                    Run Tersimpan
                   </span>
                 </div>
                 <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
-                  Uji performa 200 referensi seimbang (Bab 4 Skripsi) via live API LLM dan Crossref.
+                  Hasil run 200 referensi seimbang (Bab 4 Skripsi) ke API LLM dan Crossref, disimpan sebagai angka statis di halaman ini.
                 </p>
               </div>
             </div>
@@ -231,8 +231,11 @@ export default function BenchmarkPage() {
           <div className="flex items-center gap-3">
             <FileSpreadsheet className="size-5 text-muted-foreground shrink-0" />
             <div className="text-xs">
-              <p className="font-semibold text-foreground">Data Lengkap Tersimpan Lokal</p>
-              <p className="text-muted-foreground">Berkas hasil prediksi baris-demi-baris: <code className="font-mono text-foreground">predictions.csv</code> & <code className="font-mono text-foreground">metrics.json</code></p>
+              <p className="font-semibold text-foreground">Berkas Hasil CLI Lokal</p>
+              <p className="text-muted-foreground">
+                Angka di halaman ini berasal dari run yang sama dengan <code className="font-mono text-foreground">predictions.csv</code> dan{" "}
+                <code className="font-mono text-foreground">metrics.json</code>; keduanya tidak ikut Git dan dibuat ulang oleh <code className="font-mono text-foreground">npm run eval</code>.
+              </p>
             </div>
           </div>
           <span className="text-[11px] font-mono text-muted-foreground">Total Komputasi: 1.474.940 Token</span>

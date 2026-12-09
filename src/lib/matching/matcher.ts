@@ -19,7 +19,11 @@ function makeDifference(field: Difference["field"], entry: string | null, crossr
   return { field, entry, crossref };
 }
 
-export function matchCandidate(entry: ParsedReference, work: CrossrefWork): Candidate {
+export function matchCandidate(
+  entry: ParsedReference,
+  work: CrossrefWork,
+  origin: { source: "crossref" | "openalex"; openAlexId?: string } = { source: "crossref" },
+): Candidate {
   const workTitle = work.title[0] ?? null;
   const workContainer = work["container-title"][0] ?? null;
   const workYear = yearOf(work);
@@ -40,13 +44,17 @@ export function matchCandidate(entry: ParsedReference, work: CrossrefWork): Cand
   }
   if (entry.year != null && workYear !== entry.year) differences.push(makeDifference("year", String(entry.year), workYear == null ? null : String(workYear)));
   if (entry.container && containerScore < thresholds.validContainer) differences.push(makeDifference("container", entry.container, workContainer));
-  if (entry.doi && entry.doi.toLowerCase() !== work.DOI.toLowerCase()) differences.push(makeDifference("doi", entry.doi, work.DOI));
+  if (entry.doi && origin.source === "crossref" && entry.doi.toLowerCase() !== work.DOI.toLowerCase()) differences.push(makeDifference("doi", entry.doi, work.DOI));
 
-  return { work, score, titleScore, authorScore: authorsScore, yearScore, containerScore, differences };
+  return { work, source: origin.source, openAlexId: origin.openAlexId, score, titleScore, authorScore: authorsScore, yearScore, containerScore, differences };
 }
 
-export function rankCandidates(entry: ParsedReference, works: CrossrefWork[]) {
-  return works.map((work) => matchCandidate(entry, work)).sort((a, b) => b.score - a.score);
+export function rankCandidates(
+  entry: ParsedReference,
+  works: CrossrefWork[],
+  origin: { source: "crossref" | "openalex"; openAlexId?: string } = { source: "crossref" },
+) {
+  return works.map((work) => matchCandidate(entry, work, origin)).sort((a, b) => b.score - a.score);
 }
 
 export function isWrongDoi(candidate: Candidate, entry: ParsedReference) {

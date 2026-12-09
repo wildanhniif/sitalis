@@ -35,7 +35,9 @@ type OpenAlexOptions = {
   sleep?: (ms: number) => Promise<void>;
 };
 
-function mapWork(raw: unknown): CrossrefWork | null {
+export type MappedOpenAlexWork = { work: CrossrefWork; openAlexId: string; hasDoi: boolean };
+
+function mapWork(raw: unknown): MappedOpenAlexWork | null {
   const parsed = openalexWorkSchema.safeParse(raw);
   if (!parsed.success) return null;
   const work = parsed.data;
@@ -48,13 +50,17 @@ function mapWork(raw: unknown): CrossrefWork | null {
       return { family, given: parts.join(" ") };
     });
   const doi = work.doi?.replace(/^https:\/\/doi\.org\//i, "").toLowerCase() ?? null;
-  return crossrefWorkSchema.parse({
-    DOI: doi ?? `openalex/${work.id.split("/").pop()}`,
-    title: work.title ? [work.title] : [],
-    author: authors,
-    issued: work.publication_year ? { "date-parts": [[work.publication_year]] } : undefined,
-    "container-title": work.primary_location?.source?.display_name ? [work.primary_location.source.display_name] : undefined,
-  });
+  return {
+    work: crossrefWorkSchema.parse({
+      DOI: doi ?? `openalex/${work.id.split("/").pop()}`,
+      title: work.title ? [work.title] : [],
+      author: authors,
+      issued: work.publication_year ? { "date-parts": [[work.publication_year]] } : undefined,
+      "container-title": work.primary_location?.source?.display_name ? [work.primary_location.source.display_name] : undefined,
+    }),
+    openAlexId: work.id,
+    hasDoi: Boolean(doi),
+  };
 }
 
 export class OpenAlexClient {
@@ -72,7 +78,7 @@ export class OpenAlexClient {
     this.sleep = this.options.sleep;
   }
 
-  async search(referenceText: string): Promise<CrossrefWork[]> {
+  async search(referenceText: string): Promise<MappedOpenAlexWork[]> {
     const query = new URLSearchParams({
       search: referenceText.slice(0, 500),
       per_page: "5",
@@ -94,7 +100,7 @@ export class OpenAlexClient {
         }
         if (!response.ok) throw new OpenAlexError(`OpenAlex mengembalikan HTTP ${response.status}.`, response.status);
         const parsed = openalexResponseSchema.parse(await response.json());
-        return parsed.results.map(mapWork).flatMap((work) => (work ? [work] : []));
+        return parsed.results.map(mapWork).flatMap((mapped) => (mapped ? [mapped] : []));
       } catch {
         if (attempt >= this.retries) return [];
         await this.sleep(500 * 2 ** attempt);

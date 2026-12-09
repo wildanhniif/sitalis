@@ -25,7 +25,7 @@ function baseResult(index: number): Omit<CheckResult, "label" | "reason" | "evid
 }
 
 export function createDemoReport(): Report {
-  const candidate = { work, score: 1, titleScore: 1, authorScore: 1, yearScore: 1, containerScore: 1, differences: [] };
+  const candidate = { work, source: "crossref" as const, score: 1, titleScore: 1, authorScore: 1, yearScore: 1, containerScore: 1, differences: [] };
   const partialCandidate = { ...candidate, score: 0.97, yearScore: 1, differences: [{ field: "year" as const, entry: "2014", crossref: "2015" }] };
   const results: CheckResult[] = [
     { ...baseResult(0), parsed: { authors: ["Volodymyr Mnih", "Koray Kavukcuoglu"], year: 2015, title: work.title[0], container: "Nature", volume: "518", issue: "7540", pages: "529-533", doi: work.DOI, url: null, source_type: "journal" }, label: "valid", reason: "DOI terdaftar dan metadata yang tersedia cocok.", evidence: "Data demo: DOI ditemukan di Crossref. Skor 1,00.", candidates: [candidate], bestCandidate: candidate },

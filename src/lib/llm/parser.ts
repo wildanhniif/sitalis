@@ -32,8 +32,20 @@ export async function parseReference(referenceText: string, llm: LlmClient, skil
 }
 
 export async function compareWorks(entry: ParsedReference, candidate: unknown, llm: LlmClient, skill?: StoredSkill) {
-  const response = await llm.chat(buildSkillPrompt("comparator", skill), JSON.stringify({ entry, crossref_candidate: candidate }), comparatorSchema);
-  return { ...comparatorSchema.parse(response.data), tokens: response.tokens };
+  let tokens = 0;
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await llm.chat(buildSkillPrompt("comparator", skill), JSON.stringify({ entry, crossref_candidate: candidate }), comparatorSchema);
+      tokens += response.tokens;
+      return { ...comparatorSchema.parse(response.data), tokens };
+    } catch (error) {
+      if (error instanceof LlmResponseError) tokens += error.tokens;
+      lastError = error;
+    }
+  }
+  if (lastError instanceof LlmResponseError) throw new LlmResponseError("Pembanding LLM tidak mengembalikan JSON yang sesuai skema setelah 3 percobaan.", tokens, { cause: lastError });
+  throw lastError instanceof Error ? lastError : new LlmResponseError("Pembanding LLM tidak tersedia.", tokens);
 }
 
 export async function testLlm(llm: LlmClient) {

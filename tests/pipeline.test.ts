@@ -69,7 +69,7 @@ describe("check pipeline decisions", () => {
 
   it("merges OpenAlex candidates only when Crossref misses", async () => {
     const parsed = { ...entry, doi: null, container: null, year: 2023, source_type: "preprint" as const };
-    const openalex = { search: vi.fn(async () => [{ ...work, DOI: "10.5678/openalex", issued: { "date-parts": [[2019]] } }]) };
+    const openalex = { search: vi.fn(async () => [{ work: { ...work, DOI: "10.5678/openalex", issued: { "date-parts": [[2019]] } }, openAlexId: "W123", hasDoi: true }]) };
     const result = await checkReference("Santoso. A valid title", { llm: llmMock(parsed) as never, crossref: crossrefMock(null, []) as never, openalex: openalex as never });
     expect(openalex.search).toHaveBeenCalledOnce();
     expect(result.label).toBe("partial");

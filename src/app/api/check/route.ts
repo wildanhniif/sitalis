@@ -10,7 +10,7 @@ import { getEffectiveConfig } from "@/lib/runtime-config";
 import type { CheckResult, Report } from "@/lib/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 300;
+export const maxDuration = 7_200;
 
 const inputSchema = z.object({
   skill: z.unknown().optional(),
@@ -20,6 +20,10 @@ const inputSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const declared = Number(request.headers.get("content-length") ?? "");
+  if (Number.isFinite(declared) && declared > 12_582_912) {
+    return Response.json({ error: "Ukuran permintaan terlalu besar. Maksimal 200 referensi, 30.000 karakter per entri." }, { status: 413 });
+  }
   let input: z.infer<typeof inputSchema>;
   try {
     input = inputSchema.parse(await request.json());

@@ -56,6 +56,8 @@ export type Difference = {
 
 export type Candidate = {
   work: CrossrefWork;
+  source: "crossref" | "openalex";
+  openAlexId?: string;
   score: number;
   titleScore: number;
   authorScore: number;

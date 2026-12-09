@@ -1,14 +1,28 @@
 import type { StoredSkill } from "@/lib/llm/skill";
 import { randomUUID } from "node:crypto";
 import type { CrossrefClient } from "@/lib/crossref/client";
-import type { OpenAlexClient } from "@/lib/openalex/client";
+import type { OpenAlexClient, MappedOpenAlexWork } from "@/lib/openalex/client";
 import { LlmResponseError, type LlmClient } from "@/lib/llm/client";
 import { compareWorks, parseReference } from "@/lib/llm/parser";
-import { isWrongDoi, rankCandidates } from "@/lib/matching/matcher";
+import { isWrongDoi, matchCandidate } from "@/lib/matching/matcher";
 import { matchingConfig } from "@/lib/config";
-import type { Candidate, CheckResult, CrossrefWork } from "@/lib/types";
+import type { Candidate, CheckResult, CrossrefWork, ParsedReference } from "@/lib/types";
 import { foundLabel, notFoundLabel } from "./label";
 import { detectIndonesianSource } from "./indonesian-sources";
+
+type OriginatedWork = { work: CrossrefWork; source: "crossref" | "openalex"; openAlexId?: string };
+
+function mergeCandidates(entry: ParsedReference, works: OriginatedWork[]): Candidate[] {
+  const seen = new Set<string>();
+  const unique: OriginatedWork[] = [];
+  for (const item of works) {
+    const key = item.source === "openalex" && !item.work.DOI.startsWith("10.") ? item.openAlexId ?? item.work.DOI : `doi:${item.work.DOI.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(item);
+  }
+  return unique.map((item) => matchCandidate(entry, item.work, { source: item.source, openAlexId: item.openAlexId })).sort((a, b) => b.score - a.score);
+}
 
 type Dependencies = { crossref: CrossrefClient; llm: LlmClient; skill?: StoredSkill; openalex?: OpenAlexClient };
 
@@ -32,7 +46,7 @@ export async function checkReference(referenceText: string, dependencies: Depend
   if (entry.doi) {
     const directWork = await dependencies.crossref.getByDoi(entry.doi);
     if (directWork) {
-      const [direct] = rankCandidates(entry, [directWork]);
+      const [direct] = [matchCandidate(entry, directWork, { source: "crossref" })];
       if (!isWrongDoi(direct, entry)) {
         const label = foundLabel(direct);
         return finish({ ...base, parsed: entry, label, reason: label === "valid" ? "DOI terdaftar dan metadata yang tersedia cocok." : "Karya ditemukan melalui DOI, tetapi ada metadata yang berbeda.", evidence: `DOI ${directWork.DOI} ditemukan di Crossref. Skor ${direct.score.toFixed(2)}.`, candidates: [direct], bestCandidate: direct });
@@ -55,17 +69,20 @@ export async function checkReference(referenceText: string, dependencies: Depend
     }
   }
 
-  let works: CrossrefWork[] = await dependencies.crossref.search(referenceText);
-  candidates = rankCandidates(entry, [...candidates.map((candidate) => candidate.work), ...works].filter((work, index, all) => all.findIndex((item) => item.DOI.toLowerCase() === work.DOI.toLowerCase()) === index));
+  const works: CrossrefWork[] = await dependencies.crossref.search(referenceText);
+  candidates = mergeCandidates(entry, works.map((work) => ({ work, source: "crossref" as const })));
   best = candidates[0] ?? null;
   const highThreshold = entry.source_type === "preprint" || entry.source_type === "web" ? matchingConfig.thresholds.highLenient : matchingConfig.thresholds.high;
   let found = Boolean(best && best.score >= highThreshold);
   // Fallback OpenAlex: hanya ketika Crossref tidak menemukan kandidat yang memadai.
   if (!found && dependencies.openalex) {
-    const openalexWorks = await dependencies.openalex.search(referenceText).catch(() => [] as CrossrefWork[]);
+    const openalexWorks = await dependencies.openalex.search(referenceText).catch(() => [] as MappedOpenAlexWork[]);
     if (openalexWorks.length) {
-      works = [...works, ...openalexWorks];
-      candidates = rankCandidates(entry, works.filter((work, index, all) => all.findIndex((item) => item.DOI.toLowerCase() === work.DOI.toLowerCase()) === index));
+      const mergedWorks: OriginatedWork[] = [
+        ...works.map((work) => ({ work, source: "crossref" as const })),
+        ...openalexWorks.map((mapped: MappedOpenAlexWork) => ({ work: mapped.work, source: "openalex" as const, openAlexId: mapped.openAlexId })),
+      ];
+      candidates = mergeCandidates(entry, mergedWorks);
       best = candidates[0] ?? null;
       found = Boolean(best && best.score >= highThreshold);
     }
@@ -87,7 +104,7 @@ export async function checkReference(referenceText: string, dependencies: Depend
 
   if (found && best) {
     const label = foundLabel(best);
-    return finish({ ...base, parsed: entry, label, reason: label === "valid" ? "Karya ditemukan dan metadata yang tersedia cocok." : "Karya ditemukan, tetapi satu atau lebih metadata berbeda.", evidence: `${evidence}Kandidat Crossref ${best.work.DOI} dengan skor ${best.score.toFixed(2)}.`, candidates, bestCandidate: best, comparatorUsed: ambiguous });
+    return finish({ ...base, parsed: entry, label, reason: label === "valid" ? "Karya ditemukan dan metadata yang tersedia cocok." : "Karya ditemukan, tetapi satu atau lebih metadata berbeda.", evidence: `${evidence}Kandidat ${best.source === "openalex" ? "OpenAlex tanpa DOI Crossref" : `Crossref ${best.work.DOI}`} dengan skor ${best.score.toFixed(2)}.`, candidates, bestCandidate: best, comparatorUsed: ambiguous });
   }
 
   const indoMatch = detectIndonesianSource({
@@ -108,7 +125,7 @@ export async function checkReference(referenceText: string, dependencies: Depend
     ? "Pembanding menilai sitasi merujuk karya nyata yang tidak terindeks Crossref, sehingga tidak dapat diverifikasi lebih lanjut."
     : label === "suspected"
       ? "Tidak ditemukan karya yang cukup cocok di Crossref. Ini dugaan, bukan bukti halusinasi."
-      : "Tidak ditemukan di Crossref; jenis sumber ini memang tidak selalu terindeks.";
+      : "Tidak ditemukan di indeks yang dipakai; jenis sumber ini memang tidak selalu terindeks.";
 
   if (indoMatch.isIndonesian && label === "unverified" && indoMatch.notes) {
     reason = `${reason} ${indoMatch.notes}`;

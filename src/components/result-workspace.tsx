@@ -157,7 +157,7 @@ export function ResultWorkspace({ id }: { id: string }) {
         <div className="mt-6 flex items-start gap-3 rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-4 text-xs leading-relaxed text-indigo-900 dark:text-indigo-200">
           <FlaskConical className="size-4.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
           <div>
-            <strong className="font-semibold">Mode Sampel Demo:</strong> Hasil di bawah ini merupakan data contoh terkurasi yang mencakup 10 ragam tipe sitasi (valid, anomali judul/tahun, prosiding, hingga non-Crossref).
+            <strong className="font-semibold">Mode Sampel Demo:</strong> Hasil di bawah ini merupakan data contoh terkurasi yang mencakup empat ragam kasus sitasi (valid, anomali tahun, dugaan halusinasi, hingga sumber non-Crossref).
           </div>
         </div>
       )}

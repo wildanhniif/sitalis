@@ -5,7 +5,7 @@ import { useState } from "react";
 import { summarizeAbstract } from "@/lib/abstract";
 import { labels, type CheckResult, type CrossrefWork, type Difference, type Label } from "@/lib/types";
 import { labelText } from "@/lib/pipeline/label";
-import { cn } from "@/lib/utils";
+import { cn, openAlexShortId, openAlexUrl } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { LabelBadge } from "./label-badge";
 
@@ -207,11 +207,11 @@ export function ResultDetails({
         <section className="rounded-xl border border-border/80 bg-card p-4 sm:p-5 shadow-subtle">
           <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              Bukti Terdaftar di Crossref
+              {candidate?.source === "openalex" ? "Bukti dari Indeks OpenAlex" : "Bukti Terdaftar di Crossref"}
             </p>
             {result.candidates.length > 1 && (
               <select
-                aria-label="Pilih kandidat Crossref"
+                aria-label="Pilih kandidat"
                 className="h-8 max-w-[170px] rounded-lg border border-border/80 bg-background px-2 text-xs font-medium text-foreground shadow-subtle"
                 value={candidateIndex}
                 onChange={(event) => setCandidateIndex(Number(event.target.value))}
@@ -250,15 +250,29 @@ export function ResultDetails({
                       <dt className="font-medium text-muted-foreground">{row.label}</dt>
                       <dd className="min-w-0 break-words font-sans">
                         {row.key === "doi" && work.DOI ? (
-                          <a
-                            href={`https://doi.org/${work.DOI}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-mono font-medium text-foreground underline underline-offset-2 hover:opacity-80"
-                          >
-                            {row.value}
-                            <ExternalLink className="size-3 shrink-0" />
-                          </a>
+                          candidate?.source === "openalex" && openAlexShortId(candidate.openAlexId) ? (
+                            <a
+                              href={openAlexUrl(candidate.openAlexId) ?? ""}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-mono font-medium text-foreground underline underline-offset-2 hover:opacity-80"
+                            >
+                              {openAlexShortId(candidate.openAlexId)}
+                              <ExternalLink className="size-3 shrink-0" />
+                            </a>
+                          ) : candidate?.source === "openalex" ? (
+                            <span className="font-mono text-muted-foreground">Tanpa DOI (OpenAlex)</span>
+                          ) : (
+                            <a
+                              href={`https://doi.org/${encodeURIComponent(work.DOI)}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-mono font-medium text-foreground underline underline-offset-2 hover:opacity-80"
+                            >
+                              {row.value}
+                              <ExternalLink className="size-3 shrink-0" />
+                            </a>
+                          )
                         ) : (
                           row.value || "—"
                         )}
@@ -291,16 +305,18 @@ export function ResultDetails({
           ) : (
             <div className="mt-4 rounded-xl border border-dashed border-border/90 p-8 text-center">
               <Search className="mx-auto size-6 text-muted-foreground/60" />
-              <p className="mt-2.5 text-xs font-semibold text-foreground">Tidak Ditemukan Kecocokan di Crossref</p>
+              <p className="mt-2.5 text-xs font-semibold text-foreground">Tidak Ditemukan Kecocokan di Crossref atau OpenAlex</p>
               <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-                Katalog Crossref tidak memiliki catatan yang bersesuaian dengan judul atau DOI di atas. Lakukan pengecekan manual pada mesin pencari ilmiah.
+                Crossref dan OpenAlex tidak memiliki catatan yang bersesuaian dengan judul atau DOI di atas. Lakukan pengecekan manual pada mesin pencari ilmiah.
               </p>
             </div>
           )}
         </section>
       </div>
 
-      {isFoundWork && work && <WorkSummary result={result} work={work} demo={demo} onUpdate={onUpdate} />}
+      {isFoundWork && work && candidate?.source === "crossref" && (
+        <WorkSummary result={result} work={work} demo={demo} onUpdate={onUpdate} />
+      )}
 
       {result.indonesianSource?.isIndonesian && (
         <div className="mt-4 rounded-xl border border-sky-500/25 bg-sky-500/10 p-4 text-xs leading-relaxed text-sky-950 dark:text-sky-200">

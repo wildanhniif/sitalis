@@ -80,7 +80,7 @@ Kontrak JSON, nama key, dan nilai source_type yang diizinkan dikunci sistem dan 
 4. **Crossref** menjadi sumber utama fakta keberadaan karya. DOI diperiksa dengan `/works/{doi}`; 404 dilanjutkan ke `/works/{doi}/agency`. DOI yang merujuk karya lain memicu pencarian teks.
 5. **Pencarian teks** memakai satu `query.bibliographic` berisi referensi lengkap, `rows=5`, dan field `select` yang diperlukan. Tidak ada filter terpisah.
 6. **Matching** memakai normalized Levenshtein dan Jaro-Winkler. Kandidat berambang tinggi langsung ditemukan; kandidat ambigu dapat dibandingkan LLM; kandidat rendah tidak ditemukan.
-7. **Fallback OpenAlex**: bila Crossref tidak menghasilkan kandidat yang memadai, sistem mencari di OpenAlex sebagai indeks pelengkap; hasilnya dinilai dengan matcher yang sama dan digabung dengan kandidat Crossref. Pencarian memakai cuplikan awal 500 karakter sehingga presisinya terbatas untuk judul yang mirip.
+7. **Fallback OpenAlex**: bila Crossref tidak menghasilkan kandidat yang memadai, sistem mencari di OpenAlex sebagai indeks pelengkap; hasilnya dinilai dengan matcher yang sama, lalu digabung dengan kandidat Crossref tanpa duplikat. Pencarian memakai cuplikan awal 500 karakter sehingga presisinya terbatas untuk judul yang mirip. Karya OpenAlex tanpa DOI tidak diperlakukan sebagai DOI berbeda; panel bukti menampilkan ID OpenAlex dan tautan `openalex.org`, bukan `doi.org`.
 8. **Pelabelan** membedakan metadata berbeda, sumber di luar cakupan Crossref, DOI agency lain, kegagalan parsing, dan referensi jurnal/konferensi yang tidak ditemukan.
 
 Bobot serta `T_high`/`T_low` awal berada di `src/lib/config.ts`. Nilai tersebut adalah titik awal rekayasa, **belum dikalibrasi dengan dataset validasi penelitian**.
@@ -89,7 +89,7 @@ Buka `/result/demo` atau klik **Lihat demo** di beranda. Demo berisi empat hasil
 
 ## Ekspor dan riwayat
 
-- **Ekspor CSV** menghasilkan UTF-8 dengan BOM agar mudah dibuka di Excel.
+- **Ekspor CSV** menghasilkan UTF-8 dengan BOM agar mudah dibuka di Excel. Kolom `work_id` berisi DOI Crossref, atau ID OpenAlex bila kandidat terbaik berasal dari OpenAlex dan tidak punya DOI.
 - **Cetak** membuka dialog browser; pilih “Save as PDF” untuk menyimpan laporan.
 - Maksimal 10 laporan terakhir disimpan di `localStorage` browser. Perubahan label/konfirmasi juga disimpan di sana.
 - Server menyimpan maksimal 50 laporan terakhir di memori agar tautan dapat dibuka kembali selama proses berjalan. Data ini hilang saat restart dan tidak dibagikan antar-instance.
@@ -121,7 +121,7 @@ Ringkasan hasil pengujian end-to-end pada dataset benchmark 80 entri (20 per kel
 | Recall *belum terverifikasi* | 90% (18/20) |
 | Rata-rata waktu pemrosesan | 18,81 detik per referensi |
 
-Rincian per label dan confusion matrix run 200 entri ada di `metrics.json`; pembahasan run 80 entri ada di [LAPORAN_BENCHMARK.md](LAPORAN_BENCHMARK.md). Posisi riset terhadap penelitian pembanding ada di [ANALISIS_NOVELTY.md](ANALISIS_NOVELTY.md).
+Rincian per label dan confusion matrix run 200 entri ada di `metrics.json`; pembahasan run 80 entri ada di [LAPORAN_BENCHMARK.md](LAPORAN_BENCHMARK.md). Posisi riset terhadap penelitian pembanding ada di [ANALISIS_NOVELTY.md](ANALISIS_NOVELTY.md). Kedua berkas hasil (`metrics.json`, `predictions.csv`) tidak ikut Git karena dihasilkan ulang oleh `npm run eval`; jalankan perintah itu untuk mereproduksi angka di atas.
 
 Tersedia dataset benchmark seimbang 200 entri di `data/benchmark_200.csv` (50 valid, 50 partial, 50 suspected, 50 unverified). Entri valid dan partial memakai record ber-DOI dari Crossref/PubMed; entri suspected memakai 50 sitasi `major_hallucination` dari dataset CiteCheck; entri unverified memakai buku, laporan, regulasi, skripsi, artikel jurnal lokal, dan sumber web nyata di luar Crossref. Dataset 80 entri (`data/benchmark_80.csv`) dan 60 entri (`data/benchmark_60.csv`) tetap tersedia untuk komparabilitas.
 
