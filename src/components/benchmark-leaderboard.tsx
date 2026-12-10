@@ -1,7 +1,7 @@
 "use client";
 import { FileUp, Loader2, Play, Trash2, Trophy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { computeBestRuns, demoBenchmarkRun, parseMetricsJson, type BenchmarkRun, type ComparisonMetricKey } from "@/lib/benchmark";
+import { computeBestRuns, parseMetricsJson, type BenchmarkRun, type ComparisonMetricKey } from "@/lib/benchmark";
 import { labels } from "@/lib/types";
 import { labelText } from "@/lib/pipeline/label";
 import { Button } from "@/components/ui/button";
@@ -124,7 +124,7 @@ export function BenchmarkLeaderboard() {
   };
 
   const sorted = [...runs].sort((a, b) => b.macroF1 - a.macroF1 || a.averageTokensPerReference - b.averageTokensPerReference);
-  const tableRuns = [...sorted, demoBenchmarkRun];
+  const tableRuns = sorted;
   const best = computeBestRuns(tableRuns);
   const progressPercent = job && job.total ? Math.round((job.done / job.total) * 100) : 0;
 
@@ -223,7 +223,7 @@ export function BenchmarkLeaderboard() {
             </thead>
             <tbody className="divide-y divide-border/60">
               {tableRuns.map((run, index) => {
-                const rank = run.isDemo ? null : index + 1;
+                const rank = index + 1;
                 return (
                   <tr key={run.id} className="hover:bg-surface-subtle/50 transition-colors">
                     <td className="py-3.5 font-mono">
@@ -247,13 +247,9 @@ export function BenchmarkLeaderboard() {
                     <HighlightCell value={num(run.averageTokensPerReference)} isBest={best.averageTokensPerReference.has(run.id)} />
                     <HighlightCell value={`${(run.averageTimeMsPerReference / 1000).toFixed(2)}s`} isBest={best.averageTimeMsPerReference.has(run.id)} />
                     <td className="py-3.5 text-right">
-                      {run.isDemo ? (
-                        <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Data contoh</span>
-                      ) : (
-                        <Button variant="ghost" size="sm" aria-label={`Hapus run ${run.model}`} onClick={() => void removeRun(run.id)}>
-                          <Trash2 className="size-3.5" />
-                        </Button>
-                      )}
+                      <Button variant="ghost" size="sm" aria-label={`Hapus run ${run.model}`} onClick={() => void removeRun(run.id)}>
+                        <Trash2 className="size-3.5" />
+                      </Button>
                     </td>
                   </tr>
                 );
@@ -263,7 +259,7 @@ export function BenchmarkLeaderboard() {
         </div>
       )}
       <p className="mt-3 text-[11px] text-muted-foreground">
-        Nilai terbaik tiap metrik disorot dan hanya dihitung dari run evaluasi nyata; baris “Data contoh” adalah ilustrasi format, bukan hasil pengujian.
+        Nilai terbaik tiap metrik disorot dan dihitung dari run evaluasi tersimpan.
       </p>
     </section>
   );

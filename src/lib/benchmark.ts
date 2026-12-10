@@ -74,39 +74,6 @@ export function computeBestRuns(runs: BenchmarkRun[]): Record<ComparisonMetricKe
   return result;
 }
 
-/** Satu contoh run bertanda isDemo; selalu ditampilkan sebagai data contoh, bukan hasil evaluasi nyata. */
-export const demoBenchmarkRun: BenchmarkRun = {
-  id: "demo-run",
-  importedAt: "2026-01-01T00:00:00.000Z",
-  isDemo: true,
-  generatedAt: "2026-01-01T00:00:00.000Z",
-  model: "contoh-model (data contoh)",
-  llmBaseUrl: "https://contoh.localhost/v1",
-  datasetFile: "contoh_dataset.csv",
-  referenceCount: 60,
-  perLabel: {
-    valid: { precision: 1, recall: 0.53, f1: 0.697, support: 15 },
-    partial: { precision: 0.71, recall: 0.67, f1: 0.69, support: 15 },
-    suspected: { precision: 0.68, recall: 1, f1: 0.81, support: 15 },
-    unverified: { precision: 0.94, recall: 1, f1: 0.97, support: 15 },
-  },
-  macroF1: 0.793,
-  confusionMatrix: {
-    valid: { valid: 8, partial: 4, suspected: 2, unverified: 1 },
-    partial: { valid: 0, partial: 10, suspected: 5, unverified: 0 },
-    suspected: { valid: 0, partial: 0, suspected: 15, unverified: 0 },
-    unverified: { valid: 0, partial: 0, suspected: 0, unverified: 15 },
-  },
-  falsePositiveRateRealNonDoi: { value: 0.54, falsePositives: 7, denominator: 13 },
-  totalElapsedMs: 236733,
-  totalTokens: 211064,
-  averageTimeMsPerReference: 3945.55,
-  averageTokensPerReference: 3517.73,
-  labelCounts: { valid: 15, partial: 15, suspected: 15, unverified: 15 },
-  comparatorUsedCount: 12,
-  comparatorUsedPercentage: 20,
-};
-
 export function labelCount(run: BenchmarkRun, label: Label): number {
   return run.labelCounts?.[label] ?? 0;
 }
