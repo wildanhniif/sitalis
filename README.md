@@ -8,6 +8,22 @@ Memeriksa keberadaan karya dan kesesuaian metadatanya terhadap Crossref, lalu me
 ![Vitest](https://img.shields.io/badge/tests-62%20lulus-6E9F18?logo=vitest&logoColor=white)
 ![Konteks](https://img.shields.io/badge/konteks-skripsi%20S1%20Informatika-1f6feb)
 
+## Quick start (English)
+
+Sitalis checks a thesis reference list for citation hallucinations. It extracts entries from PDF or DOCX, parses each reference into structured metadata with an LLM, verifies it against Crossref (OpenAlex as fallback), and labels it Valid, Partially valid, Suspected hallucination, or Unverified with per-field evidence.
+
+Requirements: Node.js 22+ and npm. Real checks also need a Crossref contact email and an OpenAI-compatible LLM endpoint; the built-in demo needs neither.
+
+```bash
+npm install
+cp .env.example .env       # Windows Command Prompt: copy .env.example .env
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) and choose **Lihat demo** to explore without API keys. Fill `.env` and restart the server for real checks. This is a single-user local prototype: run it on your own machine, do not expose it to the public internet. Step-by-step guide: [PANDUAN_PENGGUNAAN.md](PANDUAN_PENGGUNAAN.md) (Indonesian).
+
+## Bahasa Indonesia
+
 Aplikasi web untuk memeriksa keberadaan referensi dan kesesuaian metadatanya dengan Crossref. Sitalis memberikan **dugaan yang disertai bukti, bukan vonis** bahwa suatu referensi pasti palsu. Sistem tidak menilai apakah isi kutipan mendukung argumen dalam naskah.
 
 Panduan langkah demi langkah dari instalasi sampai LLM dan Crossref berfungsi tersedia di [PANDUAN_PENGGUNAAN.md](PANDUAN_PENGGUNAAN.md).
