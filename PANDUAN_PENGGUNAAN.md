@@ -8,13 +8,14 @@ Setelah semua langkah berhasil, Anda dapat:
 
 - membuka Sitalis di browser;
 - menguji koneksi LLM dan Crossref dari halaman Pengaturan;
+- menyesuaikan profil Skill Agen dari halaman Pengaturan;
 - menempel referensi atau mengunggah PDF/DOCX;
 - meninjau pemisahan referensi sebelum pemeriksaan;
-- memperoleh label, skor, bukti metadata, dan tautan DOI;
-- membuat ringkasan AI singkat dari abstrak Crossref jika abstrak tersedia;
+- memperoleh label, skor, bukti metadata, dan tautan DOI atau OpenAlex;
+- membuat ringkasan AI singkat dari abstrak Crossref atau OpenAlex jika tersedia;
 - mengoreksi label, mengonfirmasi hasil, mengekspor CSV, dan mencetak laporan.
 
-Mode demo dapat dibuka tanpa konfigurasi, tetapi demo **bukan** bukti bahwa LLM atau Crossref sudah terhubung.
+Mode demo dibuka dengan tombol **Buka laporan demo** di beranda tanpa konfigurasi LLM maupun Crossref dan selalu ditandai sebagai data contoh.
 
 ## 2. Prasyarat
 
@@ -108,7 +109,7 @@ Langkah provider:
 
 `LLM_BASE_URL` tidak diakhiri `/chat/completions`, karena path tersebut ditambahkan oleh aplikasi. Nama model dan ketersediaan layanan dapat berubah; contoh di `.env.example` bukan jaminan model masih aktif. Periksa dashboard resmi provider jika mendapat error model.
 
-Token API dapat memiliki biaya atau kuota. Sitalis memanggil LLM satu kali atau lebih per referensi untuk parsing, dan dapat memanggil comparator pada kandidat ambigu. Ringkasan abstrak tidak otomatis; satu permintaan tambahan hanya terjadi jika Anda menekan **Ringkas dengan AI**, dengan keluaran dibatasi 180 token.
+1. Tekan **Hasilkan ringkasan via AI** pada panel ringkasan karya.
 
 ## 6B. Alternatif: Ollama lokal
 
@@ -165,6 +166,10 @@ Setiap mengubah `.env`, hentikan server dengan `Ctrl+C`, lalu jalankan `npm run 
 
 Jika salah satu gagal, jangan lanjutkan pemeriksaan besar. Perbaiki konfigurasi berdasarkan bagian troubleshooting terlebih dahulu.
 
+### Profil Skill Agen
+
+Halaman **Pengaturan** memuat panel **Skill Agen** untuk mengubah instruksi bebas LLM pada tiga peran: **Parser Referensi**, **Pembanding Karya**, dan **Penulis Ringkasan Abstrak**. Kosongkan kolom untuk memakai instruksi default, isi maksimal 5.000 karakter per peran, lalu tekan **Simpan Skill**. Profil disimpan di `localStorage` browser, berlaku untuk pemeriksaan dan ringkasan berikutnya, dan dapat dikembalikan dengan **Kembalikan ke Default**. Kontrak keluaran JSON, nama key, dan aturan skema dikunci sistem sehingga kustomisasi hanya mengubah gaya dan penekanan instruksi. CLI evaluasi memakai skill default; mode demo tidak terpengaruh.
+
 ## 9. Pemeriksaan paling sederhana dengan tempel referensi
 
 Gunakan satu referensi dengan DOI yang diketahui untuk memastikan seluruh alur bekerja:
@@ -176,7 +181,7 @@ Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015). Human-level control throug
 Langkah:
 
 1. Buka beranda atau halaman **Periksa**.
-2. Pilih tab **Tempel referensi**.
+2. Pilih tab **Tempel Teks Manual**.
 3. Tempel teks di atas.
 4. Lanjutkan ke editor dan pastikan hanya ada satu entri.
 5. Mulai pemeriksaan dan tunggu progres selesai.
@@ -187,7 +192,7 @@ Untuk referensi ini, DOI dan metadata seharusnya cocok jika layanan serta parsin
 
 ## 10. Pemeriksaan PDF atau DOCX
 
-1. Pilih tab unggah dokumen.
+1. Pilih tab **Unggah Berkas**.
 2. Pilih PDF atau DOCX maksimal 10 MB.
 3. Pastikan dokumen memiliki bagian **Daftar Pustaka** atau **References**.
 4. Setelah ekstraksi, tinjau semua entri pada editor.
@@ -208,20 +213,20 @@ Arti label:
 
 - **Valid**: karya ditemukan dan metadata yang tersedia cocok.
 - **Sebagian valid**: karya ditemukan, tetapi ada metadata yang berbeda.
-- **Dugaan halusinasi**: bukti yang memadai tidak ditemukan untuk jenis sumber yang diharapkan terindeks; ini bukan vonis kepalsuan.
+- **Dugaan halusinasi**: bukti yang memadai tidak ditemukan di Crossref maupun OpenAlex untuk jenis sumber yang diharapkan terindeks; ini bukan vonis kepalsuan.
 - **Tidak terverifikasi**: sistem tidak dapat menyimpulkan karena jenis sumber, layanan, parsing, agency DOI, atau cakupan data.
 
-Gunakan filter dan pencarian untuk meninjau laporan. Buka detail untuk melihat referensi asli, hasil parsing, kandidat Crossref, perbedaan metadata, skor, dan bukti.
+Gunakan filter dan pencarian untuk meninjau laporan. Buka detail untuk melihat referensi asli, hasil parsing, kandidat Crossref atau OpenAlex, perbedaan metadata, skor, dan bukti. Pemilih kandidat menampilkan hingga lima hasil teratas dari indeks, diurutkan dari skor kemiripan tertinggi: kandidat #1 adalah kecocokan terbaik, sedangkan nomor berikutnya adalah alternatif yang dapat diaudit. Panel bukti menyebut asal kandidat, **Bukti Terdaftar di Crossref** atau **Bukti dari Indeks OpenAlex**; kandidat OpenAlex tanpa DOI menampilkan ID OpenAlex dan tautan `openalex.org`.
 
 ### Ringkasan karya dengan AI
 
-Untuk karya yang ditemukan dengan label Valid atau Sebagian valid, detail laporan menampilkan **Ringkasan karya** jika Crossref menyediakan abstrak. Ringkasan tidak dibuat otomatis. Tekan **Ringkas dengan AI** untuk mengirim abstrak karya tersebut ke LLM dan membuat satu atau dua kalimat berbahasa Indonesia.
+Untuk karya yang ditemukan dengan label Valid atau Sebagian valid, detail laporan menampilkan panel **Ringkasan Abstrak Karya Ilmiah**. Sumber abstrak adalah metadata Crossref; bila Crossref tidak menyertakan abstrak, sistem mengambil abstrak karya yang sama dari OpenAlex. Ringkasan tidak dibuat otomatis. Tekan **Hasilkan ringkasan via AI** untuk mengirim abstrak karya tersebut ke LLM dan membuat satu atau dua kalimat berbahasa Indonesia. Panel menyebut asal abstrak, Crossref atau OpenAlex. Bila kedua indeks tidak menyediakan abstrak, sistem menampilkan keterangan dan tautan DOI, bukan ringkasan dari judul saja.
 
 Pembatasan biaya dan privasi:
 
-- hanya abstrak karya dari Crossref yang dikirim, bukan naskah Anda;
+- hanya abstrak karya dari Crossref atau OpenAlex yang dikirim, bukan naskah Anda;
 - satu klik berarti satu permintaan LLM;
-- keluaran dibatasi 180 token;
+- keluaran dibatasi 180 token (batas tetap aplikasi, bukan pengaturan UI);
 - ringkasan dan jumlah token disimpan dalam laporan browser;
 - abstrak tidak dikirim saat pemeriksaan utama atau saat detail dibuka.
 
@@ -229,11 +234,11 @@ Jika tombol tidak muncul karena abstrak tidak tersedia, itu keterbatasan metadat
 
 ### Tindakan manual
 
-- **Konfirmasi label** menandai bahwa Anda sudah meninjaunya.
-- **Ubah label** menyimpan koreksi manual pada laporan.
+- **Konfirmasi Kebenaran** menandai bahwa Anda sudah meninjaunya.
+- **Ubah label manual** menyimpan koreksi manual pada laporan.
 - **Google Scholar**, **GARUDA**, dan DOI membantu pemeriksaan sumber lanjutan.
-- **Ekspor CSV** menyimpan hasil dalam UTF-8 dengan BOM.
-- **Cetak** membuka dialog browser; pilih Save as PDF jika ingin file PDF.
+- **Ekspor CSV** menyimpan hasil dalam UTF-8 dengan BOM; kolom `work_id` berisi DOI Crossref atau ID OpenAlex bila kandidat terbaik berasal dari OpenAlex tanpa DOI.
+- **Cetak / PDF** membuka dialog browser; pilih Save as PDF jika ingin file PDF.
 
 ## 12. Menjalankan evaluasi CLI
 
@@ -264,6 +269,8 @@ Output:
 
 Evaluasi memakai pipeline dan kredensial yang sama sehingga dapat menghabiskan kuota LLM. Gunakan `data/benchmark_200.csv` yang sudah memiliki ground truth seimbang 4 kelas (50 entri per label, termasuk sumber Indonesia tanpa DOI) untuk pelaporan performa Bab 4 skripsi. Dataset 80 dan 60 entri tetap tersedia untuk komparabilitas.
 
+Leaderboard perbandingan antar-model tersedia di halaman **/benchmark** (menu **Benchmark**). Run dapat diimpor dari `metrics.json` hasil CLI atau dijalankan langsung dari halaman tersebut, maksimal 50 run tersimpan. Berkas `predictions.csv` dan `metrics.json` dibuat di root proyek oleh `npm run eval`, tidak dilacak Git, dan dibuat ulang setiap evaluasi.
+
 ## 13. Menjalankan mode produksi lokal
 
 Untuk penggunaan sehari-hari, `npm run dev` sudah cukup. Untuk memeriksa build produksi:
@@ -287,7 +294,7 @@ Centang secara berurutan:
 - [ ] Uji koneksi LLM berhasil.
 - [ ] Uji koneksi Crossref berhasil.
 - [ ] Satu referensi DOI berhasil diperiksa sampai laporan terbuka.
-- [ ] Detail menampilkan metadata dan bukti Crossref.
+- [ ] Detail menampilkan metadata dan bukti Crossref/OpenAlex.
 - [ ] Ekspor CSV dapat dibuka.
 - [ ] Jika menggunakan dokumen, ekstraksi dan editor referensi telah diperiksa manual.
 
@@ -329,7 +336,7 @@ Perbaiki pada editor sebelum pemeriksaan. Segmentasi otomatis adalah heuristic d
 
 ### Abstrak tidak muncul
 
-Tidak semua work Crossref memiliki field abstrak. Ini normal, sehingga tombol **Ringkas dengan AI** tidak muncul. Ringkasan juga hanya ditampilkan untuk kandidat yang ditemukan dengan label Valid atau Sebagian valid, bukan untuk kandidat lemah. Jika ringkasan gagal, periksa koneksi LLM dan ulangi; tidak ada percobaan otomatis berulang yang menghabiskan token.
+Tidak semua work memiliki field abstrak di Crossref. Bila Crossref tidak menyertakan abstrak, tombol **Hasilkan ringkasan via AI** tetap tersedia dan sistem mencoba mengambil abstrak dari OpenAlex; bila keduanya tidak menyediakan, panel menampilkan keterangan dan tautan penerbit. Ringkasan hanya ditampilkan untuk kandidat yang ditemukan dengan label Valid atau Sebagian valid, bukan kandidat lemah. Jika ringkasan gagal, periksa koneksi LLM dan ulangi; tidak ada percobaan otomatis berulang yang menghabiskan token.
 
 ### Laporan lama tidak dapat dibuka
 
@@ -343,8 +350,8 @@ Node.js/npm belum terpasang atau terminal belum dibuka ulang setelah instalasi. 
 
 - Naskah lengkap diekstrak lokal oleh route handler dan tidak dikirim utuh ke LLM.
 - Hanya teks referensi yang dikirim untuk parsing; comparator menerima entry dan satu kandidat ambigu.
-- Crossref menerima DOI atau teks bibliografis untuk pencarian.
-- Abstrak tidak ikut pada pemeriksaan utama. Abstrak karya dari Crossref baru dikirim ke LLM jika Anda menekan **Ringkas dengan AI**; naskah lengkap tidak dikirim.
+- Crossref menerima DOI atau teks bibliografis untuk pencarian; OpenAlex dihubungi hanya sebagai fallback, baik untuk kandidat maupun untuk abstrak ringkasan.
+- Abstrak tidak ikut pada pemeriksaan utama. Abstrak karya dari Crossref atau OpenAlex baru dikirim ke LLM jika Anda menekan **Hasilkan ringkasan via AI**; naskah lengkap tidak dikirim.
 - Sitalis memeriksa keberadaan referensi dan kesesuaian metadata, bukan kebenaran isi, konteks kutipan, plagiarisme, atau kualitas penelitian.
 - Crossref tidak lengkap untuk semua buku, tesis, laporan, regulasi, web, jurnal lokal, dan karya baru. Selalu periksa sumber asli sebelum menyimpulkan.
 

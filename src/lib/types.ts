@@ -79,7 +79,7 @@ export type CheckResult = {
   comparatorUsed: boolean;
   manualLabel?: Label;
   confirmed?: boolean;
-  aiSummary?: { text: string; tokens: number; doi: string };
+  aiSummary?: { text: string; tokens: number; doi: string; source?: "crossref" | "openalex" };
   indonesianSource?: {
     isIndonesian: boolean;
     platform?: "garuda" | "sinta" | "neliti" | "repository" | "peraturan" | "other";

@@ -48,10 +48,12 @@ function WorkSummary({
   result,
   work,
   demo,
+  openAlexId,
   onUpdate,
 }: {
   result: CheckResult;
   work: CrossrefWork;
+  openAlexId?: string;
   demo?: boolean;
   onUpdate: (result: CheckResult) => void;
 }) {
@@ -62,15 +64,26 @@ function WorkSummary({
     setLoading(true);
     setError("");
     try {
+      const payload: Record<string, unknown> = { skill: getStoredSkill() };
+      if (/^10\./i.test(work.DOI)) payload.doi = work.DOI;
+      if (openAlexId) payload.openAlexId = openAlexId;
       const response = await fetch("/api/summarize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ doi: work.DOI, skill: getStoredSkill() }),
+        body: JSON.stringify(payload),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Ringkasan AI tidak dapat dibuat.");
       if (typeof data.summary !== "string") throw new Error("LLM tidak mengembalikan ringkasan.");
-      onUpdate({ ...result, aiSummary: { text: data.summary, tokens: Number(data.tokens) || 0, doi: work.DOI } });
+      onUpdate({
+        ...result,
+        aiSummary: {
+          text: data.summary,
+          tokens: Number(data.tokens) || 0,
+          doi: work.DOI,
+          source: data.source === "openalex" ? "openalex" : "crossref",
+        },
+      });
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Ringkasan AI tidak dapat dibuat.");
     } finally {
@@ -96,7 +109,7 @@ function WorkSummary({
             {result.aiSummary.text}
           </p>
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-            Disarikan dari abstrak resmi penerbit Crossref
+            Disarikan dari abstrak {result.aiSummary.source === "openalex" ? "OpenAlex" : "resmi penerbit Crossref"}
             {result.aiSummary.tokens > 0 ? ` · ${result.aiSummary.tokens} token` : ""}. Tidak merefleksikan evaluasi manual isi skripsi.
           </p>
         </>
@@ -125,12 +138,28 @@ function WorkSummary({
             {loading ? "Meringkas abstrak…" : "Hasilkan ringkasan via AI"}
           </Button>
           <p className="mt-2 text-[11px] text-muted-foreground/80">
-            Panggilan LLM dibatasi 180 token ke endpoint yang dikonfigurasi pada halaman Pengaturan atau .env.
+            Batas 180 token ditetapkan aplikasi dan tidak dapat diubah dari UI; endpoint LLM diatur di halaman Pengaturan atau .env.
           </p>
+        </>
+      ) : /^10\./i.test(work.DOI) || openAlexId ? (
+        <>
+          <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+            Abstrak tidak tercatat pada metadata Crossref. Tekan tombol untuk mengambil abstrak dari OpenAlex bila tersedia; bila tidak ada, buka tautan DOI.
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="mt-3 font-medium text-xs"
+            onClick={() => void requestSummary()}
+            disabled={loading}
+          >
+            {loading ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
+            {loading ? "Meringkas abstrak…" : "Hasilkan ringkasan via AI"}
+          </Button>
         </>
       ) : (
         <p className="mt-2.5 text-xs text-muted-foreground">
-          Penerbit tidak menyertakan abstrak publik pada catatan DOI karya ini. Silakan kunjungi tautan DOI untuk mengakses naskah penuh.
+          Abstrak tidak tersedia di Crossref maupun OpenAlex untuk karya ini. Silakan kunjungi tautan DOI untuk membaca abstrak di halaman penerbit.
         </p>
       )}
       {error && (
@@ -224,6 +253,11 @@ export function ResultDetails({
               </select>
             )}
           </div>
+          {result.candidates.length > 1 && (
+            <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+              Kandidat #1 adalah kecocokan terbaik; nomor berikutnya adalah kandidat alternatif dari indeks, diurutkan dari skor kemiripan tertinggi.
+            </p>
+          )}
 
           {candidate && work ? (
             <>
@@ -314,8 +348,8 @@ export function ResultDetails({
         </section>
       </div>
 
-      {isFoundWork && work && candidate?.source === "crossref" && (
-        <WorkSummary result={result} work={work} demo={demo} onUpdate={onUpdate} />
+      {isFoundWork && work && (/^10\./i.test(work.DOI) || candidate?.openAlexId) && (
+        <WorkSummary result={result} work={work} demo={demo} onUpdate={onUpdate} openAlexId={candidate?.openAlexId} />
       )}
 
       {result.indonesianSource?.isIndonesian && (

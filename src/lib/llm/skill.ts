@@ -17,7 +17,7 @@ export const DEFAULT_SKILL: SkillProfile = {
     locked: "Return JSON only: same_work (boolean), plausibly_real (boolean: true ONLY if you specifically recognize the cited work as a real, existing publication, e.g. a famous paper; false when you cannot recognize it, when it merely sounds plausible, or when the journal or title looks fabricated), differing_fields (string array), reason (brief string).",
   },
   summarizer: {
-    editable: "Summarize the supplied Crossref abstract in Indonesian. Use only facts stated in the supplied title and abstract. Do not infer methods, results, quality, or relevance that are not stated. Write one or two concise sentences for a student who wants to know what the work is about. Never claim that the cited manuscript supports the work.",
+    editable: "Summarize the supplied abstract (from Crossref or OpenAlex) in Indonesian. Use only facts stated in the supplied title and abstract. Do not infer methods, results, quality, or relevance that are not stated. Write one or two concise sentences for a student who wants to know what the work is about. Never claim that the cited manuscript supports the work.",
     locked: "Return JSON only with the key summary (string).",
   },
 };

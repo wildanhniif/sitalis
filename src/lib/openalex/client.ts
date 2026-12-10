@@ -1,6 +1,7 @@
 import { getEffectiveConfig } from "@/lib/runtime-config";
 import { z } from "zod";
 import { crossrefWorkSchema, type CrossrefWork } from "@/lib/types";
+import { reconstructAbstract } from "@/lib/abstract";
 
 /**
  * Klien OpenAlex sebagai indeks pelengkap: hanya dipanggil ketika Crossref tidak
@@ -19,6 +20,13 @@ const openalexWorkSchema = z.object({
 });
 
 const openalexResponseSchema = z.object({ results: z.array(z.unknown()).default([]) });
+
+const openalexAbstractSchema = z.object({
+  title: z.string().nullable().default(null),
+  abstract_inverted_index: z.record(z.string(), z.array(z.number())).nullable().default(null),
+});
+
+export type OpenAlexAbstract = { title: string | null; abstract: string };
 
 export class OpenAlexError extends Error {
   constructor(message: string, public status?: number) {
@@ -109,6 +117,40 @@ export class OpenAlexClient {
       }
     }
     return [];
+  }
+
+  /** Mengambil abstrak satu karya dari OpenAlex saat Crossref tidak menyertakan abstrak. */
+  async fetchAbstract(target: { doi?: string; openAlexId?: string }): Promise<OpenAlexAbstract | null> {
+    const shortId = target.openAlexId?.split("/").filter(Boolean).pop();
+    const path = shortId || (target.doi ? `https://doi.org/${target.doi}` : null);
+    if (!path) return null;
+    const url = `https://api.openalex.org/works/${path}?mailto=${encodeURIComponent(this.options.email)}`;
+    for (let attempt = 0; attempt <= this.retries; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+      try {
+        const response = await this.fetcher(url, {
+          headers: { "User-Agent": `Sitalis/1.0 (mailto:${this.options.email})` },
+          signal: controller.signal,
+        });
+        if (response.status === 429 || response.status >= 500) {
+          if (attempt < this.retries) {
+            await this.sleep(500 * 2 ** attempt);
+            continue;
+          }
+        }
+        if (!response.ok) throw new OpenAlexError(`OpenAlex mengembalikan HTTP ${response.status}.`, response.status);
+        const parsed = openalexAbstractSchema.parse(await response.json());
+        const abstractText = reconstructAbstract(parsed.abstract_inverted_index);
+        return abstractText ? { title: parsed.title, abstract: abstractText } : null;
+      } catch {
+        if (attempt >= this.retries) return null;
+        await this.sleep(500 * 2 ** attempt);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return null;
   }
 }
 

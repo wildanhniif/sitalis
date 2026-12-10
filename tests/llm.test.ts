@@ -34,7 +34,7 @@ describe("LLM adapter and parser", () => {
     expect(JSON.parse(fetcher.mock.calls[1][1].body).response_format).toBeUndefined();
   });
 
-  it("summarizes only the Crossref abstract with a small output limit", async () => {
+  it("summarizes the supplied abstract with a small output limit", async () => {
     const fetcher = vi.fn().mockResolvedValue(responseFor("{\"summary\":\"Karya ini membahas pengujian sitasi yang andal.\"}", 42));
     const llm = new LlmClient({ baseUrl: "https://llm.test/v1", apiKey: "secret", model: "model", fetcher });
     const result = await summarizeWork("A valid title", "<jats:p>A detailed abstract about reliable citation testing.</jats:p>", llm);

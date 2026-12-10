@@ -138,7 +138,7 @@ export function CheckWorkspace() {
                     <span className="rounded bg-muted px-1.5 py-0.2 text-[10px] font-medium text-muted-foreground">instan</span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    Coba laporan komprehensif 10 kasus sitasi tanpa memerlukan API key atau file naskah.
+            Coba laporan berisi empat ragam kasus sitasi untuk melihat bagaimana sistem memisahkan sitasi valid, anomali tahun, dugaan halusinasi, hingga sumber non-Crossref.
                   </p>
                 </div>
               </div>

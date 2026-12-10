@@ -30,6 +30,22 @@ export function cleanAbstract(abstract?: string) {
   return plainText || null;
 }
 
+/** Merekonstruksi abstrak OpenAlex dari abstract_inverted_index menjadi teks biasa. */
+export function reconstructAbstract(invertedIndex?: Record<string, number[]> | null) {
+  if (!invertedIndex) return null;
+  const words: { position: number; word: string }[] = [];
+  for (const [word, positions] of Object.entries(invertedIndex)) {
+    for (const position of positions) words.push({ position, word });
+  }
+  const text = words
+    .sort((a, b) => a.position - b.position)
+    .map((item) => item.word)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text || null;
+}
+
 export function summarizeAbstract(abstract?: string, maxLength = 480) {
   const plainText = cleanAbstract(abstract);
   if (!plainText) return null;

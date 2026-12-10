@@ -20,7 +20,7 @@ cp .env.example .env       # Windows Command Prompt: copy .env.example .env
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and choose **Lihat demo** to explore without API keys. Fill `.env` and restart the server for real checks. This is a single-user local prototype: run it on your own machine, do not expose it to the public internet. Step-by-step guide: [PANDUAN_PENGGUNAAN.md](PANDUAN_PENGGUNAAN.md) (Indonesian).
+Open [http://localhost:3000](http://localhost:3000) and choose **Buka laporan demo** to explore without API keys. Fill `.env` and restart the server for real checks. This is a single-user local prototype: run it on your own machine, do not expose it to the public internet. Step-by-step guide: [PANDUAN_PENGGUNAAN.md](PANDUAN_PENGGUNAAN.md) (Indonesian).
 
 ## Bahasa Indonesia
 
@@ -32,13 +32,13 @@ Panduan langkah demi langkah dari instalasi sampai LLM dan Crossref berfungsi te
 
 - Unggah PDF/DOCX maksimal 10 MB atau tempel daftar pustaka.
 - Deteksi bagian Daftar Pustaka terakhir, pemisahan entri, dan editor sebelum pemeriksaan.
-- Parsing referensi menjadi JSON melalui LLM; hanya teks referensi yang dikirim, bukan naskah lengkap. Ringkasan abstrak opsional hanya mengirim abstrak karya dari Crossref saat tombol ditekan.
+- Parsing referensi menjadi JSON melalui LLM; hanya teks referensi yang dikirim, bukan naskah lengkap. Ringkasan abstrak opsional hanya mengirim abstrak karya dari Crossref atau OpenAlex saat tombol ditekan.
 - Pemeriksaan DOI, agency DOI, dan pencarian bibliografis penuh ke Crossref, dengan OpenAlex sebagai fallback hanya saat Crossref tidak menemukan kandidat.
 - Skor kemiripan judul, penulis, tahun, dan wadah publikasi; pembanding LLM hanya untuk kandidat ambigu dan juga menilai apakah sitasi merujuk karya nyata yang belum terindeks.
 - Label Valid, Sebagian valid, Dugaan halusinasi, dan Tidak terverifikasi beserta alasan dan bukti.
 - Laporan dengan filter, pencarian, perbandingan metadata, koreksi manual, tautan Scholar/GARUDA, ekspor CSV, dan cetak/PDF browser.
 - Deteksi sumber akademik Indonesia (GARUDA, SINTA, repositori kampus, regulasi RI) dengan badge kategori dan tautan pencarian portal nasional.
-- Ringkasan LLM on-demand maksimal dua kalimat dari abstrak Crossref untuk karya yang ditemukan, dengan batas keluaran 180 token.
+- Ringkasan LLM on-demand maksimal dua kalimat dari abstrak Crossref, atau OpenAlex bila Crossref tidak menyertakan abstrak, untuk karya yang ditemukan, dengan batas keluaran 180 token tetap.
 - Riwayat di browser, mode terang/gelap, tampilan mobile, serta demo tanpa API key.
 - CLI evaluasi dengan precision, recall, F1, macro-F1, confusion matrix, FPR, waktu, dan token terhadap dataset benchmark (`data/benchmark_200.csv`).
 
@@ -58,7 +58,7 @@ cp .env.example .env       # Windows Command Prompt: copy .env.example .env
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000). Pilih **Lihat demo** untuk menjelajahi aplikasi tanpa konfigurasi. Isi `.env` dan mulai ulang server untuk pemeriksaan nyata.
+Buka [http://localhost:3000](http://localhost:3000). Pilih **Buka laporan demo** untuk menjelajahi aplikasi tanpa konfigurasi. Isi `.env` dan mulai ulang server untuk pemeriksaan nyata.
 
 ## Konfigurasi `.env`
 
@@ -101,12 +101,12 @@ Kontrak JSON, nama key, dan nilai source_type yang diizinkan dikunci sistem dan 
 
 Bobot serta `T_high`/`T_low` awal berada di `src/lib/config.ts`. Nilai tersebut adalah titik awal rekayasa, **belum dikalibrasi dengan dataset validasi penelitian**.
 
-Buka `/result/demo` atau klik **Lihat demo** di beranda. Demo berisi empat hasil tersimpan yang memperlihatkan semua label dan perbandingan bukti. Demo tidak memanggil LLM maupun Crossref dan selalu ditandai sebagai data contoh.
+Buka `/result/demo` atau klik **Buka laporan demo** di beranda. Demo berisi empat hasil tersimpan yang memperlihatkan semua label dan perbandingan bukti. Demo tidak memanggil LLM maupun Crossref dan selalu ditandai sebagai data contoh.
 
 ## Ekspor dan riwayat
 
 - **Ekspor CSV** menghasilkan UTF-8 dengan BOM agar mudah dibuka di Excel. Kolom `work_id` berisi DOI Crossref, atau ID OpenAlex bila kandidat terbaik berasal dari OpenAlex dan tidak punya DOI.
-- **Cetak** membuka dialog browser; pilih “Save as PDF” untuk menyimpan laporan.
+- **Cetak / PDF** membuka dialog browser; pilih “Save as PDF” untuk menyimpan laporan.
 - Maksimal 10 laporan terakhir disimpan di `localStorage` browser. Perubahan label/konfirmasi juga disimpan di sana.
 - Server menyimpan maksimal 50 laporan terakhir di memori agar tautan dapat dibuka kembali selama proses berjalan. Data ini hilang saat restart dan tidak dibagikan antar-instance.
 - Cache respons Crossref memakai in-memory Map dan JSON di `.cache/crossref`, berlaku 30 hari. Folder cache tidak masuk Git.

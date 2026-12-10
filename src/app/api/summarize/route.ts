@@ -1,6 +1,7 @@
 import { skillSchema, type StoredSkill } from "@/lib/llm/skill";
 import { z } from "zod";
 import { getCrossrefClient } from "@/lib/crossref/client";
+import { getOpenAlexClient } from "@/lib/openalex/client";
 import { getLlmClient, LlmResponseError } from "@/lib/llm/client";
 import { getEffectiveConfig } from "@/lib/runtime-config";
 import { summarizeWork } from "@/lib/llm/summary";
@@ -8,19 +9,24 @@ import { summarizeWork } from "@/lib/llm/summary";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const inputSchema = z.object({
-  skill: z.unknown().optional(),
-  doi: z.string().trim().max(300).regex(/^10\.\d{4,9}\/\S+$/i, "Format DOI tidak valid."),
-});
+const inputSchema = z
+  .object({
+    skill: z.unknown().optional(),
+    doi: z.string().trim().max(300).regex(/^10\.\d{4,9}\/\S+$/i, "Format DOI tidak valid.").optional(),
+    openAlexId: z.string().trim().max(300).optional(),
+  })
+  .refine((value) => Boolean(value.doi || value.openAlexId), "DOI atau ID OpenAlex wajib diisi.");
 
 const noStore = { "Cache-Control": "no-store" };
 
 export async function POST(request: Request) {
-  let doi: string;
+  let doi: string | undefined;
+  let openAlexId: string | undefined;
   let skill: StoredSkill | undefined;
   try {
     const input = inputSchema.parse(await request.json());
     doi = input.doi;
+    openAlexId = input.openAlexId;
     if (input.skill != null) {
       const parsedSkill = skillSchema.safeParse(input.skill);
       if (!parsedSkill.success) {
@@ -29,7 +35,7 @@ export async function POST(request: Request) {
       skill = parsedSkill.data;
     }
   } catch {
-    return Response.json({ error: "DOI yang diminta tidak valid." }, { status: 400, headers: noStore });
+    return Response.json({ error: "DOI atau ID OpenAlex yang diminta tidak valid." }, { status: 400, headers: noStore });
   }
 
   const config = getEffectiveConfig();
@@ -38,15 +44,32 @@ export async function POST(request: Request) {
   }
 
   try {
-    const work = await getCrossrefClient().getByDoi(doi);
-    if (!work) {
-      return Response.json({ error: "Karya tidak ditemukan di Crossref." }, { status: 404, headers: noStore });
+    let title: string | null = null;
+    let abstractText: string | null = null;
+    let source: "crossref" | "openalex" = "crossref";
+    if (doi) {
+      const work = await getCrossrefClient().getByDoi(doi);
+      if (work) {
+        title = work.title[0] ?? null;
+        if (work.abstract?.trim()) abstractText = work.abstract;
+      }
     }
-    if (!work.abstract?.trim()) {
-      return Response.json({ error: "Crossref tidak menyediakan abstrak untuk karya ini." }, { status: 422, headers: noStore });
+    if (!abstractText) {
+      const fallback = await getOpenAlexClient().fetchAbstract({ doi, openAlexId });
+      if (fallback) {
+        abstractText = fallback.abstract;
+        title = title ?? fallback.title;
+        source = "openalex";
+      }
     }
-    const result = await summarizeWork(work.title[0] ?? null, work.abstract, getLlmClient(), skill);
-    return Response.json(result, { headers: noStore });
+    if (!abstractText) {
+      return Response.json(
+        { error: "Abstrak tidak tersedia di Crossref maupun OpenAlex untuk karya ini." },
+        { status: 422, headers: noStore },
+      );
+    }
+    const result = await summarizeWork(title, abstractText, getLlmClient(), skill);
+    return Response.json({ ...result, source }, { headers: noStore });
   } catch (error) {
     const message = error instanceof LlmResponseError
       ? "LLM tidak mengembalikan ringkasan yang valid. Coba lagi atau gunakan abstrak asli."
