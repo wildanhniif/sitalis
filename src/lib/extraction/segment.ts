@@ -143,5 +143,17 @@ export function needsAiSegmentation(section: string, references: string[]): bool
   const numbered = trimmed.split("\n").filter((line) => numberedStartPattern.test(line)).length;
   if (numbered >= 3 && references.length * 2 <= numbered) return true;
   const inlineNumbering = (trimmed.match(/(?:^|\s)(?:\[\d+\]|\d{1,3}[.)]?)\s+\p{Lu}/gu) ?? []).length;
-  return references.length <= 2 && inlineNumbering >= 3;
+  if (references.length <= 2 && inlineNumbering >= 3) return true;
+  // Baris teks yang berakhir koma/"and"/"&" adalah indikasi entri terpotong salah.
+  const rawLines = trimmed.split("\n").map((line) => line.trim()).filter(Boolean);
+  const openEnded = rawLines.filter((line) => /(?:,|&|and)\s*$/u.test(line) && line.length < 200).length;
+  if (openEnded >= 1 && references.length >= 2) return true;
+  // Entri yang jauh lebih pendek dari median kemungkinan fragmen baris lanjutan.
+  if (references.length >= 5) {
+    const lengths = references.map((item) => item.length).sort((a, b) => a - b);
+    const median = lengths[Math.floor(lengths.length / 2)];
+    const short = lengths.filter((len) => len < median * 0.35).length;
+    if (short >= 1 && short / references.length <= 0.3) return true;
+  }
+  return false;
 }

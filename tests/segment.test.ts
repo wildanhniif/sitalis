@@ -163,3 +163,28 @@ describe("segmentasi entri nama organisasi", () => {
     expect(refs[2]).toContain("Griffith");
   });
 });
+
+describe("deteksi segmentasi meragukan", () => {
+  it("menandai entri terpotong (baris berakhir koma) untuk dirapikan AI", () => {
+    const section = [
+      "Dahl, M.; Magesh, V.; Suzgun, M.; and Ho, D. E. 2024.",
+      "Large Legal Fictions: Profiling Legal Hallucinations in",
+      "Large Language Models. Journal of Legal Analysis, 16(1): 64–93.",
+      "Jesson, A.; Beltran-Velez, N.; Chu, Q.; Karlekar, S.; Kossen,",
+      "J.; Gal, Y.; Cunningham, J. P.; and Blei, D. 2024. Estimating",
+      "the Hallucination Rate of Generative AI. arXiv:2406.07457.",
+    ].join("\n");
+    expect(needsAiSegmentation(section, splitReferences(section))).toBe(true);
+  });
+
+  it("tidak menandai daftar pustaka yang sudah terpisah rapi", () => {
+    const section = [
+      "Alammar, J., & Grootendorst, M. (2024). Hands-on large language models. O'Reilly Media.",
+      "Berryman, J., & Ziegler, A. (2024). Prompt engineering for LLMs. O'Reilly Media.",
+      "Besançon, L., Cabanac, G., Labbé, C., & Magazinov, A. (2024). Sneaked references. JASIST.",
+      "Crossref. (n.d.). REST API. https://www.crossref.org/documentation/",
+      "Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions. Journal of Legal Analysis, 16(1).",
+    ].join("\n");
+    expect(needsAiSegmentation(section, splitReferences(section))).toBe(false);
+  });
+});
