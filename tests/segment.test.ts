@@ -54,3 +54,25 @@ describe("bibliography segmentation", () => {
     expect(needsAiSegmentation(clean, splitReferences(clean))).toBe(false);
   });
 });
+
+describe("segmentasi salinan PDF/Word tanpa baris kosong", () => {
+  it("memisahkan entri bergaya penulis-tahun walau tanpa penomoran dan baris kosong", () => {
+    const section = [
+      "Alammar, J., & Grootendorst, M. (2024). Hands-on large language models. O'Reilly Media.",
+      "Berryman, J., & Ziegler, A. (2024). Prompt engineering for LLMs. O'Reilly Media.",
+      "Besançon, L., Cabanac, G., Labbé, C., & Magazinov, A. (2024). Sneaked references. JASIST.",
+      "Crossref. (n.d.). REST API. https://www.crossref.org/documentation/",
+      "Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions. Journal of Legal Analysis, 16(1).",
+    ].join("\n");
+    const result = splitReferences(section);
+    expect(result).toHaveLength(5);
+    expect(result[0]).toContain("Alammar");
+    expect(result[3]).toContain("Crossref");
+    expect(result[4]).toContain("Dahl");
+  });
+
+  it("tidak memecah kalimat biasa yang mengandung nama dan tahun di tengah", () => {
+    const sentence = "Menurut Santoso, A. (2022) penelitian ini merujuk pada Wijaya, B. (2023) tentang topik yang sama dan membahasnya lebih dalam.";
+    expect(splitReferences(sentence)).toHaveLength(1);
+  });
+});

@@ -39,6 +39,16 @@ function isTableHeader(line: string) {
   return hits.length >= 3;
 }
 
+/** Entri tanpa penomoran dan tanpa baris kosong (salinan PDF/Word): "Penulis, A. (2024). Judul. Wadah." */
+const authorYearStart = /^\s*[A-ZÀ-Þ][\p{L}'’. -]{1,60}(?:,\s+[A-Z]|\.\s+\([a-z.]+\))/u;
+const yearInSentence = /\((?:\d{4}[a-z]?|n\.d\.)/u;
+
+function looksLikeReferenceStart(line: string): boolean {
+  if (!authorYearStart.test(line)) return false;
+  if (!yearInSentence.test(line.slice(0, 160))) return false;
+  return line.length >= 30;
+}
+
 function beginsReference(line: string) {
   return numberingPattern.test(line) ||
     (/^[A-ZÀ-Þ][\p{L}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240);
@@ -97,7 +107,7 @@ export function splitReferences(section: string): string[] {
       if (current && blankLines === 1) flush();
       continue;
     }
-    if (beginsReference(line) && current) flush();
+    if ((beginsReference(line) || (!tableMode && looksLikeReferenceStart(line))) && current) flush();
     current += `${current ? " " : ""}${line}`;
     blankLines = 0;
   }
