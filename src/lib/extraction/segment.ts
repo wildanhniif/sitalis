@@ -1,6 +1,6 @@
-const headingPattern = /^\s*(daftar\s+(pustaka|referensi)|referensi|bibliography|references)\s*:?\s*$/i;
+const headingPattern = /^\s*(?:daftar\s+(?:pustaka|referensi)|(?:R\s?E\s?F\s?E\s?R\s?E\s?N\s?S\s?I)|(?:R\s?E\s?F\s?E\s?R\s?E\s?N\s?C\s?E\s?S)|(?:B\s?I\s?B\s?L\s?I\s?O\s?G\s?R\s?A\s?P\s?H\s?Y))\s*:?\s*$/i;
 const appendixPattern = /^\s*(lampiran|appendix|appendices)\b/i;
-const numberingPattern = /^(?:\[\d+\]|\d{1,3}[.)]?)\s+/;
+const numberingPattern = /^(?:\[\d+\]|\d{1,2}[.)]?)\s+/;
 const numberedStartPattern = /^\s*(?:\[\d+\]|\d{1,3}[.)]?)\s+\S/;
 
 const tableHeaderWords = ["no", "nomor", "format", "sitasi", "referensi", "status", "catatan", "keterangan", "doi", "judul", "tahun"];
@@ -39,17 +39,22 @@ function isTableHeader(line: string) {
   return hits.length >= 3;
 }
 
-/** Entri tanpa penomoran dan tanpa baris kosong (salinan PDF/Word): "Penulis, A. (2024). Judul. Wadah." */
-const authorYearStart = /^\s*(?:[A-ZÀ-Þ][\p{L}'’-]+(?:\s*(?:,|&)\s*[A-ZÀ-Þ][\p{L}'’-]+){0,4}(?:,\s+[A-Z]\.|\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+)?|www\.\S+\.[a-z]{2,}|[A-ZÀ-Þ][\p{L}'’-]+\.(?:\s+\([a-z.]+\)|\s+\d{4}\.|(?:\set\sal\.)?\s+\d{4}\.|(?=\s+[A-Z])))/u;
-
 function looksLikeReferenceStart(line: string): boolean {
-  if (!authorYearStart.test(line)) return false;
-  return line.length >= 30;
+  const head = line.slice(0, 160);
+  const hasYear = /(?:\(\s*(?:\d{4}[a-z]?|n\.d\.)\s*\)|\b\d{4}[a-z]?\b)/.test(head);
+  const hasUrl = /https?:\/\/|www\./i.test(head);
+  if (line.length < 30 || (!hasYear && !hasUrl)) return false;
+  // Pola nama pengarang: "Nama, A." atau "Nama, A., & B." atau "Nama." / "Nama et al." diikuti tahun.
+  return /^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s*,\s*(?:&\s*)?[A-ZÀ-Þ][\p{L}'’-]+){0,3},\s+[A-Z]\./u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}'’-]+\.\s+(?:\(|\d{4})/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}'’-]+\set\sal\.?\s+\d{4}/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}'’-]+\s+[A-ZÀ-Þ][\p{L}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}'’-]+){0,3}\.\s*(?:\d{4}|$)/u.test(line) ||
+    /^\s*www\./i.test(line);
 }
 
 function beginsReference(line: string) {
   return numberingPattern.test(line) ||
-    (/^[A-ZÀ-Þ][\p{L}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240);
+    (/^[A-ZÀ-Þ][\p{L}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240 && !/^\s*[A-ZÀ-Þ][\p{L}'’-]+[\s,]+(?:\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{4})/u.test(line));
 }
 
 function stripNumbering(value: string) {
@@ -110,7 +115,7 @@ export function splitReferences(section: string): string[] {
     blankLines = 0;
   }
   flush();
-  return references;
+  return references.filter((ref) => !/Downloaded from \S+ by .*(Wiley Online Library|Elsevier|Springer|Taylor & Francis|SAGE|IEEE|ACM)/i.test(ref));
 }
 
 /**

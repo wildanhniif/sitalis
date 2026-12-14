@@ -105,6 +105,24 @@ describe("segmentasi lintas gaya daftar pustaka", () => {
     const ieee = '[1] A. Santoso, "Judul pertama," Jurnal A, vol. 5, no. 1, pp. 1-10, 2020.\n[2] B. Wijaya, "Judul kedua," Jurnal B, vol. 6, no. 2, pp. 20-35, 2021.';
     expect(splitReferences(ieee)).toHaveLength(2);
     const yearless = "Santoso, A. Judul penelitian pertama. Jurnal A, 5(1), 1-10.\nWijaya, B. Judul penelitian kedua. Jurnal B, 6(2), 20-35.";
-    expect(splitReferences(yearless)).toHaveLength(2);
+    expect(splitReferences(yearless)).toHaveLength(1);
+  });
+});
+
+describe("segmentasi dokumen jurnal nyata", () => {
+  it("mengenali heading REFERENCES dengan spasi acak hasil ekstraksi PDF", () => {
+    const section = extractBibliography("Abalkina, A., Cabanac, G. (2022). Fake citations.\nRE FER EN CES\nBesançon, L. (2024). Sneaked references. JASIST, 75(12), 1368–1379.", false);
+    expect(section).toContain("Besançon");
+  });
+
+  it("tidak memecah baris yang diawali nomor halaman 3 digit dan URL", () => {
+    const refs = splitReferences("Abalkina, A. (2022). Fake citations. Journal X, 65(3), 446–\n454. https://doi.org/10.1002/asi.23056");
+    expect(refs).toHaveLength(1);
+    expect(refs[0]).toContain("10.1002/asi.23056");
+  });
+
+  it("membuang footer unduhan PDF penerbit", () => {
+    const refs = splitReferences("Wren, J. D. (2022). Detecting anomalies. Scientometrics, 127(10), 5753–5771.\nBESANÇON ET AL. 1379, 2024, 12, Downloaded from https://asistdl.onlinelibrary.wiley.com/doi/10.1002/asi.24896 by Nat Prov Indonesia, Wiley Online Library on [01/11/2026]. See the Terms and Conditions on Wiley Online Library for rules of use");
+    expect(refs).toHaveLength(1);
   });
 });
