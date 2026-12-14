@@ -76,3 +76,24 @@ describe("segmentasi salinan PDF/Word tanpa baris kosong", () => {
     expect(splitReferences(sentence)).toHaveLength(1);
   });
 });
+
+describe("segmentasi gaya APA tanpa kurung tahun", () => {
+  it("memisahkan entri dengan tahun tanpa kurung, organisasi, domain, dan dua penulis berkoma", () => {
+    const section = [
+      "Budiastuti, A. D. P., & Muid, D. 2020. Analisis Faktor Pengaruh Minat. Diponegoro Journal of Accounting, 9(4), 1-10.",
+      "Davis, F. D., Bagozzi, & Warshaw. 1989. Perceived Usefulness. MIS Quarterly, 13(3), 318-339.",
+      "Hair et al. 2014. Multivariate Data Analysis. Pearson Education Limited.",
+      "Novitasari, & Sari, M. A. 2019. Analisis Faktor Minat Beli. Jurnal EKonomi Bisnis, 18(2), 97-108.",
+      "Sugiyono. 2017. Metodologi Penelitian Kuantitatif. Alfabeta.",
+      "www.databoks.katadata.co.id. 2022. Penggunaan Dompet Digital. https://databoks.katadata.co.id/",
+    ].join("\n");
+    const result = splitReferences(section);
+    expect(result).toHaveLength(6);
+    expect(result[0]).toContain("Budiastuti");
+    expect(result[1]).toContain("Davis");
+    expect(result[2]).toContain("Hair");
+    expect(result[3]).toContain("Novitasari");
+    expect(result[4]).toContain("Sugiyono");
+    expect(result[5]).toContain("databoks");
+  });
+});
