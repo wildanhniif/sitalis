@@ -97,3 +97,14 @@ describe("segmentasi gaya APA tanpa kurung tahun", () => {
     expect(result[5]).toContain("databoks");
   });
 });
+
+describe("segmentasi lintas gaya daftar pustaka", () => {
+  it("mengenali gaya lama bernomor, IEEE, dan entri tanpa tahun", () => {
+    const oldStyle = "1. Santoso, A. (2020). Judul pertama. Jurnal A, 5(1), 1-10.\n2. Wijaya, B. (2021). Judul kedua. Jurnal B, 6(2), 20-35.\n[3] Pratama, C. (2022). Judul ketiga. Jurnal C, 7(3), 40-55.";
+    expect(splitReferences(oldStyle)).toHaveLength(3);
+    const ieee = '[1] A. Santoso, "Judul pertama," Jurnal A, vol. 5, no. 1, pp. 1-10, 2020.\n[2] B. Wijaya, "Judul kedua," Jurnal B, vol. 6, no. 2, pp. 20-35, 2021.';
+    expect(splitReferences(ieee)).toHaveLength(2);
+    const yearless = "Santoso, A. Judul penelitian pertama. Jurnal A, 5(1), 1-10.\nWijaya, B. Judul penelitian kedua. Jurnal B, 6(2), 20-35.";
+    expect(splitReferences(yearless)).toHaveLength(2);
+  });
+});

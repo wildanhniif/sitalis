@@ -40,12 +40,10 @@ function isTableHeader(line: string) {
 }
 
 /** Entri tanpa penomoran dan tanpa baris kosong (salinan PDF/Word): "Penulis, A. (2024). Judul. Wadah." */
-const authorYearStart = /^\s*(?:[A-ZÀ-Þ][\p{L}'’-]+(?:\s*(?:,|&)\s*[A-ZÀ-Þ][\p{L}'’-]+){0,4}(?:,\s+[A-Z]\.|\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+)?|www\.\S+\.[a-z]{2,}|[A-ZÀ-Þ][\p{L}'’-]+\.(?:\s+\([a-z.]+\)|\s+\d{4}\.|(?:\set\sal\.)?\s+\d{4}\.))/u;
-const yearMarker = /(?:\(\s*(?:\d{4}[a-z]?|n\.d\.)\s*\)|(?:^|\s)\d{4}[a-z]?\.\s)/u;
+const authorYearStart = /^\s*(?:[A-ZÀ-Þ][\p{L}'’-]+(?:\s*(?:,|&)\s*[A-ZÀ-Þ][\p{L}'’-]+){0,4}(?:,\s+[A-Z]\.|\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+)?|www\.\S+\.[a-z]{2,}|[A-ZÀ-Þ][\p{L}'’-]+\.(?:\s+\([a-z.]+\)|\s+\d{4}\.|(?:\set\sal\.)?\s+\d{4}\.|(?=\s+[A-Z])))/u;
 
 function looksLikeReferenceStart(line: string): boolean {
   if (!authorYearStart.test(line)) return false;
-  if (!yearMarker.test(line.slice(0, 160))) return false;
   return line.length >= 30;
 }
 
