@@ -148,3 +148,18 @@ describe("segmentasi AAAI student abstract", () => {
     expect(refs[2]).toContain("Bethge");
   });
 });
+
+describe("segmentasi entri nama organisasi", () => {
+  it("memisahkan organisasi multi-kata dari entri sebelumnya", () => {
+    const section = [
+      "EBSCO. (2026). Database. Available online: https://www.ebsco.com/research-starters (accessed on 6 March 2026).",
+      "Education Resources Information Center. (2026). ERIC database. Available online: https://eric.ed.gov/ (accessed on 6 March 2026).",
+      "Griffith, B. C., Servi, P. N., Anker, A. L., & Carl Drott, M. (1979). The education of scientists. Science, 35(3), 179–196.",
+    ].join("\n");
+    const refs = splitReferences(section);
+    expect(refs).toHaveLength(3);
+    expect(refs[0]).toContain("EBSCO");
+    expect(refs[1]).toContain("Education Resources Information Center");
+    expect(refs[2]).toContain("Griffith");
+  });
+});

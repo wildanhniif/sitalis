@@ -50,6 +50,7 @@ function looksLikeReferenceStart(line: string, nextLine?: string): boolean {
   if (!hasYear && !hasUrl) return false;
   // Pola nama pengarang: "Nama, A." atau "Nama, A., & B." atau "Nama." / "Nama et al." diikuti tahun.
   return /^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s*,\s*(?:&\s*)?[A-ZÀ-Þ][\p{L}'’-]+){0,3},\s+[A-Z]\./u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}'’-]+){1,3}\.\s+\(/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}'’-]+\.\s+(?:\(|\d{4})/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}'’-]+\set\sal\.?\s+\d{4}/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}'’-]+\s+[A-ZÀ-Þ][\p{L}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}'’-]+){0,3}\.\s*(?:\d{4}|$)/u.test(line) ||
