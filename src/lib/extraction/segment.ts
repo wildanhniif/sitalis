@@ -39,11 +39,15 @@ function isTableHeader(line: string) {
   return hits.length >= 3;
 }
 
-function looksLikeReferenceStart(line: string): boolean {
+function looksLikeReferenceStart(line: string, nextLine?: string): boolean {
   const head = line.slice(0, 160);
-  const hasYear = /(?:\(\s*(?:\d{4}[a-z]?|n\.d\.)\s*\)|\b\d{4}[a-z]?\b)/.test(head);
+  const next = (nextLine ?? "").slice(0, 80);
+  const hasYear = /(?:\(\s*(?:\d{4}[a-z]?|n\.d\.)\s*\)|\b\d{4}[a-z]?\b)/.test(head) || /\b\d{4}[a-z]?\b/.test(next);
   const hasUrl = /https?:\/\/|www\./i.test(head);
-  if (line.length < 30 || (!hasYear && !hasUrl)) return false;
+  // Baris daftar nama yang berakhir koma/"and"/"&" biasanya berlanjut ke baris berikutnya
+  const endsOpen = /(?:,|&|and)\s*$/u.test(line) && line.length < 120;
+  if (line.length < 30 && !endsOpen) return false;
+  if (!hasYear && !hasUrl) return false;
   // Pola nama pengarang: "Nama, A." atau "Nama, A., & B." atau "Nama." / "Nama et al." diikuti tahun.
   return /^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s*,\s*(?:&\s*)?[A-ZÀ-Þ][\p{L}'’-]+){0,3},\s+[A-Z]\./u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}'’-]+\.\s+(?:\(|\d{4})/u.test(line) ||
@@ -52,9 +56,13 @@ function looksLikeReferenceStart(line: string): boolean {
     /^\s*www\./i.test(line);
 }
 
+function endsWithOpenAuthor(line: string) {
+  return /(?:,|&|and)\s*$/u.test(line) && line.length < 120;
+}
+
 function beginsReference(line: string) {
   return numberingPattern.test(line) ||
-    (/^[A-ZÀ-Þ][\p{L}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240 && !/^\s*[A-ZÀ-Þ][\p{L}'’-]+[\s,]+(?:\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{4})/u.test(line));
+    (/^[A-ZÀ-Þ][\p{L}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240 && !/^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s*,\s*[A-ZÀ-Þ][\p{L}'’-]+)*\s*,\s*\d{4}/u.test(line) && !/^\s*[A-ZÀ-Þ][\p{L}'’-]+[\s,]+(?:\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{4})/u.test(line));
 }
 
 function stripNumbering(value: string) {
@@ -104,13 +112,16 @@ export function splitReferences(section: string): string[] {
     current = "";
   };
 
-  for (const line of lines) {
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
     if (!line) {
       blankLines++;
       if (current && blankLines === 1) flush();
       continue;
     }
-    if ((beginsReference(line) || (!tableMode && looksLikeReferenceStart(line))) && current) flush();
+    const prev = index > 0 ? lines[index - 1] : "";
+    const isLastAuthor = endsWithOpenAuthor(prev) && /^\s*[A-ZÀ-Þ][\p{L}'’-]+,\s+[A-Z]\.\s*\d{4}/u.test(line);
+    if (!isLastAuthor && (beginsReference(line) || (!tableMode && looksLikeReferenceStart(line, lines[index + 1]))) && current) flush();
     current += `${current ? " " : ""}${line}`;
     blankLines = 0;
   }

@@ -126,3 +126,25 @@ describe("segmentasi dokumen jurnal nyata", () => {
     expect(refs).toHaveLength(1);
   });
 });
+
+describe("segmentasi AAAI student abstract", () => {
+  it("mengenali entri dengan pemisah titik-koma dan tahun di baris berikutnya", () => {
+    const section = [
+      "Dahl, M.; Magesh, V.; Suzgun, M.; and Ho, D. E. 2024.",
+      "Large Legal Fictions: Profiling Legal Hallucinations in",
+      "Large Language Models. Journal of Legal Analysis, 16(1): 64–93.",
+      "Jesson, A.; Beltran-Velez, N.; Chu, Q.; Karlekar, S.; Kossen,",
+      "J.; Gal, Y.; Cunningham, J. P.; and Blei, D. 2024. Estimating",
+      "the Hallucination Rate of Generative AI. arXiv:2406.07457.",
+      "Press, O.; Hochlehnert, A.; Prabhu, A.; Udandarao, V.; and",
+      "Bethge, M. 2024. CiteME: Can Language Models Accurately Cite",
+      "Scientific Claims? In Proceedings of the NeurIPS Datasets and",
+      "Benchmarks Track.",
+    ].join("\n");
+    const refs = splitReferences(section);
+    expect(refs).toHaveLength(3);
+    expect(refs[0]).toContain("Dahl");
+    expect(refs[1]).toContain("Jesson");
+    expect(refs[2]).toContain("Bethge");
+  });
+});
