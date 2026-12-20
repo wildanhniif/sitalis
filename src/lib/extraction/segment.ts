@@ -1,5 +1,5 @@
 const headingPattern = /^\s*(?:daftar\s+(?:pustaka|referensi)|(?:R\s?E\s?F\s?E\s?R\s?E\s?N\s?S\s?I)|(?:R\s?E\s?F\s?E\s?R\s?E\s?N\s?C\s?E\s?S)|(?:B\s?I\s?B\s?L\s?I\s?O\s?G\s?R\s?A\s?P\s?H\s?Y))\s*:?\s*$/i;
-const appendixPattern = /^\s*(lampiran|appendix|appendices)\b/i;
+const appendixPattern = /^\s*(?:lampiran|appendix|appendices)\b|^\s*[A-H]\s+[A-Z][A-Za-z ]{8,}$/i;
 const numberingPattern = /^(?:\[\d+\]|\d{1,2}[.)]?)\s+/;
 const numberedStartPattern = /^\s*(?:\[\d+\]|\d{1,3}[.)]?)\s+\S/;
 
@@ -25,6 +25,7 @@ export function extractBibliography(text: string, requireHeading = false): strin
 function cleanLines(text: string) {
   return text
     .replace(/\r/g, "")
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "")
     .replace(/-\n(?=[a-z])/g, "")
     .split("\n")
     .map((line) => line.trim());
@@ -39,21 +40,35 @@ function isTableHeader(line: string) {
   return hits.length >= 3;
 }
 
-function looksLikeReferenceStart(line: string, nextLine?: string): boolean {
+function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: string): boolean {
   const head = line.slice(0, 160);
   const next = (nextLine ?? "").slice(0, 80);
-  const hasYear = /(?:\(\s*(?:\d{4}[a-z]?|n\.d\.)\s*\)|\b\d{4}[a-z]?\b)/.test(head) || /\b\d{4}[a-z]?\b/.test(next);
+  const next2 = (nextLine2 ?? "").slice(0, 80);
+  const hasYear = /(?:\(\s*(?:\d{4}[a-z]?|n\.d\.)\s*\)|\b\d{4}[a-z]?\b)/.test(head) || /\b\d{4}[a-z]?\b/.test(next) || /\b\d{4}[a-z]?\b/.test(next2);
   const hasUrl = /https?:\/\/|www\./i.test(head);
   // Baris daftar nama yang berakhir koma/"and"/"&" biasanya berlanjut ke baris berikutnya
   const endsOpen = /(?:,|&|and)\s*$/u.test(line) && line.length < 120;
   if (line.length < 30 && !endsOpen) return false;
+  // Daftar pengarang panjang (4+ nama) hampir pasti awal entri, tahun bisa 4+ baris di bawah.
+  const NAME = "[A-ZÀ-Þ][\\p{L}\\p{M}\\p{Sk}'’-]+(?:\\s+(?:[A-Z]\\.?|[A-ZÀ-Þ][\\p{L}\\p{M}\\p{Sk}'’-]+)){0,2}";
+  if (new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*" + NAME + "){2,}[,.]?\\s*$", "u").test(line)) return true;
   if (!hasYear && !hasUrl) return false;
   // Pola nama pengarang: "Nama, A." atau "Nama, A., & B." atau "Nama." / "Nama et al." diikuti tahun.
-  return /^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s*,\s*(?:&\s*)?[A-ZÀ-Þ][\p{L}'’-]+){0,3},\s+[A-Z]\./u.test(line) ||
-    /^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}'’-]+){1,3}\.\s+\(/u.test(line) ||
-    /^\s*[A-ZÀ-Þ][\p{L}'’-]+\.\s+(?:\(|\d{4})/u.test(line) ||
-    /^\s*[A-ZÀ-Þ][\p{L}'’-]+\set\sal\.?\s+\d{4}/u.test(line) ||
-    /^\s*[A-ZÀ-Þ][\p{L}'’-]+\s+[A-ZÀ-Þ][\p{L}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}'’-]+){0,3}\.\s*(?:\d{4}|$)/u.test(line) ||
+  return /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?(?:\s*,\s*(?:&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3},\s+[A-Z]\./u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){1,3}\.\s+\(/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3}(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3})*(?:,\s*et\sal)?\s*\(/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3}(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3}){2,}/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s+(?:\(|\d{4})/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\set\sal\.?\s+\d{4}/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3}\.\s*(?:\d{4}|$)/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2})*\s*,?\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\.\s*(?:\d{4}|$)/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2})+,?\s*(?:and\s*)?$/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2})*[,.]?\s*$/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2})*\s*,?\s*(?:and\s+)?et\.?\s*al\.?\s*\.?\s*(?:\d{4}|$)/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s+et\s+al\.?\s+\.?\s*\d{4}/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}){2,}[,.]?\s*$/u.test(line) ||
+    /^\s*[a-z]+[A-Z]\w*\.\s*(?:\(|\d{4})/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\s+and\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\.\s*(?:\d{4}|\()/u.test(line) ||
     /^\s*www\./i.test(line);
 }
 
@@ -63,7 +78,7 @@ function endsWithOpenAuthor(line: string) {
 
 function beginsReference(line: string) {
   return numberingPattern.test(line) ||
-    (/^[A-ZÀ-Þ][\p{L}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240 && !/^\s*[A-ZÀ-Þ][\p{L}'’-]+(?:\s*,\s*[A-ZÀ-Þ][\p{L}'’-]+)*\s*,\s*\d{4}/u.test(line) && !/^\s*[A-ZÀ-Þ][\p{L}'’-]+[\s,]+(?:\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{4})/u.test(line));
+    (/^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240 && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)*\s*,\s*\d{4}/u.test(line) && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+[\s,]+(?:\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{4})/u.test(line));
 }
 
 function stripNumbering(value: string) {
@@ -121,13 +136,29 @@ export function splitReferences(section: string): string[] {
       continue;
     }
     const prev = index > 0 ? lines[index - 1] : "";
-    const isLastAuthor = endsWithOpenAuthor(prev) && /^\s*[A-ZÀ-Þ][\p{L}'’-]+,\s+[A-Z]\.\s*\d{4}/u.test(line);
-    if (!isLastAuthor && (beginsReference(line) || (!tableMode && looksLikeReferenceStart(line, lines[index + 1]))) && current) flush();
+    const isTitleContinuation = /:$/.test(prev) && /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+,/u.test(line);
+    const isNameContinuation = /[\p{L}]$/u.test(prev) &&
+      !/https?:\/\/|\d$|[.)]$/.test(prev) &&
+      /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]{2,},/u.test(line);
+    const isLastAuthor = endsWithOpenAuthor(prev) && (
+      /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+,\s+[A-Z]\.\s*\d{4}/u.test(line) ||
+      /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*\d{4}/u.test(line) ||
+      /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3}[,.]/u.test(line)
+    );
+    const isUrlContinuation = /^https?:\/\/|www\./i.test(line) && /https?:\/\/\s*$|www\.\s*$/i.test(prev);
+    if (!isNameContinuation && !isTitleContinuation && !isLastAuthor && !isUrlContinuation && (beginsReference(line) || (!tableMode && looksLikeReferenceStart(line, lines[index + 1], lines[index + 2]))) && current) flush();
     current += `${current ? " " : ""}${line}`;
     blankLines = 0;
   }
   flush();
-  return references.filter((ref) => !/Downloaded from \S+ by .*(Wiley Online Library|Elsevier|Springer|Taylor & Francis|SAGE|IEEE|ACM)/i.test(ref));
+  return references.filter((ref) => {
+    if (/Downloaded from \S+ by .*(Wiley Online Library|Elsevier|Springer|Taylor & Francis|SAGE|IEEE|ACM)/i.test(ref)) return false;
+    // Header halaman hasil ekstraksi PDF: "Page 48 of 54 Judul..."
+    if (/^Page \d+ of \d+\s/.test(ref)) return false;
+    // Afiliasi penulis (bukan referensi): diawali Department/Faculty/Institute/Laboratory/Center/Centre/School/College/University
+    if (/^(?:Department|Faculty|Institute|Laboratory|Center|Centre|School|College|University|Energy and Resources Institute|Applied Artificial Intelligence)\b/.test(ref) && !/\(\d{4}\)/.test(ref)) return false;
+    return true;
+  });
 }
 
 /**
@@ -144,16 +175,16 @@ export function needsAiSegmentation(section: string, references: string[]): bool
   if (numbered >= 3 && references.length * 2 <= numbered) return true;
   const inlineNumbering = (trimmed.match(/(?:^|\s)(?:\[\d+\]|\d{1,3}[.)]?)\s+\p{Lu}/gu) ?? []).length;
   if (references.length <= 2 && inlineNumbering >= 3) return true;
-  // Baris teks yang berakhir koma/"and"/"&" adalah indikasi entri terpotong salah.
-  const rawLines = trimmed.split("\n").map((line) => line.trim()).filter(Boolean);
-  const openEnded = rawLines.filter((line) => /(?:,|&|and)\s*$/u.test(line) && line.length < 200).length;
-  if (openEnded >= 1 && references.length >= 2) return true;
-  // Entri yang jauh lebih pendek dari median kemungkinan fragmen baris lanjutan.
+
+  // Entri yang jauh lebih pendek dari median dan tidak memuat tahun/URL
+  // kemungkinan fragmen baris lanjutan.
   if (references.length >= 5) {
     const lengths = references.map((item) => item.length).sort((a, b) => a - b);
     const median = lengths[Math.floor(lengths.length / 2)];
-    const short = lengths.filter((len) => len < median * 0.35).length;
-    if (short >= 1 && short / references.length <= 0.3) return true;
+    const suspicious = references.filter((item) =>
+      item.length < median * 0.35 && !/\d{4}/.test(item) && !/https?:\/\/|www\./i.test(item)
+    ).length;
+    if (suspicious >= 1 && suspicious / references.length <= 0.3) return true;
   }
   return false;
 }

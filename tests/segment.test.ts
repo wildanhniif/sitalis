@@ -165,14 +165,12 @@ describe("segmentasi entri nama organisasi", () => {
 });
 
 describe("deteksi segmentasi meragukan", () => {
-  it("menandai entri terpotong (baris berakhir koma) untuk dirapikan AI", () => {
+  it("menandai entri raksasa (gabungan entri) untuk dirapikan AI", () => {
+    const long = "A".repeat(1500);
     const section = [
-      "Dahl, M.; Magesh, V.; Suzgun, M.; and Ho, D. E. 2024.",
-      "Large Legal Fictions: Profiling Legal Hallucinations in",
-      "Large Language Models. Journal of Legal Analysis, 16(1): 64–93.",
-      "Jesson, A.; Beltran-Velez, N.; Chu, Q.; Karlekar, S.; Kossen,",
-      "J.; Gal, Y.; Cunningham, J. P.; and Blei, D. 2024. Estimating",
-      "the Hallucination Rate of Generative AI. arXiv:2406.07457.",
+      "Santoso, A. (2020). " + long + ". Jurnal A, 5(1), 1-10.",
+      "Wijaya, B. (2021). Judul kedua. Jurnal B, 6(2), 20-35.",
+      "Pratama, C. (2022). Judul ketiga. Jurnal C, 7(3), 40-55.",
     ].join("\n");
     expect(needsAiSegmentation(section, splitReferences(section))).toBe(true);
   });

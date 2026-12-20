@@ -91,7 +91,7 @@ Kontrak JSON, nama key, dan nilai source_type yang diizinkan dikunci sistem dan 
 ## Alur pemeriksaan
 
 1. **Ekstraksi** dilakukan lokal di route handler Node. PDF memakai `unpdf`; DOCX memakai `mammoth`. Bagian Daftar Pustaka/References terakhir diambil sampai Lampiran atau akhir dokumen.
-2. **Segmentasi** menggunakan penomoran, baris kosong, dan pola penulis-tahun. Pengguna meninjau serta dapat mengubah, menambah, atau menghapus entri.
+2. **Segmentasi** menggunakan penomoran, baris kosong, dan pola penulis-tahun, dengan dukungan gaya Springer Nature, ACM, IEEE, APA, dan nama organisasi. Bila hasil heuristik diragukan (entri raksasa, penomoran tidak cocok, entri fragmen), segmen otomatis diteruskan ke LLM melalui `/api/segment`. Pengguna meninjau serta dapat mengubah, menambah, atau menghapus entri.
 3. **Parsing LLM** dilakukan per entri dengan temperature 0. DOI juga diekstrak lebih dahulu dengan regex. Output divalidasi zod dan dicoba maksimal tiga kali total.
 4. **Crossref** menjadi sumber utama fakta keberadaan karya. DOI diperiksa dengan `/works/{doi}`; 404 dilanjutkan ke `/works/{doi}/agency`. DOI yang merujuk karya lain memicu pencarian teks.
 5. **Pencarian teks** memakai satu `query.bibliographic` berisi referensi lengkap, `rows=5`, dan field `select` yang diperlukan. Tidak ada filter terpisah.
