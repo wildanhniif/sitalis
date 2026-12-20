@@ -56,13 +56,27 @@ export function jaroWinklerSimilarity(a: string, b: string) {
   return jaro + commonPrefix * 0.1 * (1 - jaro);
 }
 
+const titleStopWords = new Set(["a", "an", "the", "of", "for", "in", "on", "to", "with", "and", "from", "by", "using", "based"]);
+
+function tokenOverlap(a: string, b: string) {
+  const left = normalizeText(a).split(" ").filter((word) => word && !titleStopWords.has(word));
+  const right = normalizeText(b).split(" ").filter((word) => word && !titleStopWords.has(word));
+  if (!left.length || !right.length) return levenshteinSimilarity(a, b);
+  const rightSet = new Set(right);
+  const shared = left.filter((word) => rightSet.has(word)).length;
+  return shared / (left.length + right.length - shared);
+}
+
 export function titleSimilarity(a: string | null, b: string | null) {
-  return Math.max(levenshteinSimilarity(a ?? "", b ?? ""), jaroWinklerSimilarity(a ?? "", b ?? ""));
+  return Math.max(levenshteinSimilarity(a ?? "", b ?? ""), tokenOverlap(a ?? "", b ?? ""));
 }
 
 export function surname(value: string) {
-  const cleaned = value.replace(/\([^)]*\)/g, "").trim();
-  if (cleaned.includes(",")) return normalizeText(cleaned.split(",")[0]).split(" ")[0] ?? "";
-  const parts = normalizeText(cleaned).split(" ");
+  const cleaned = value
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\s+(?:et\s+al\.?|jr\.?|sr\.?|iii|iv|ph\.?d\.?)\s*$/i, "")
+    .trim();
+  if (cleaned.includes(",")) return normalizeText(cleaned.split(",")[0]).split(" ").filter(Boolean).at(-1) ?? "";
+  const parts = normalizeText(cleaned).split(" ").filter(Boolean);
   return parts.at(-1) ?? "";
 }

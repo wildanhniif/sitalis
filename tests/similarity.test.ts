@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jaroWinklerSimilarity, levenshteinSimilarity, normalizeText, titleSimilarity } from "@/lib/matching/similarity";
+import { jaroWinklerSimilarity, levenshteinSimilarity, normalizeText, surname, titleSimilarity } from "@/lib/matching/similarity";
 import { matchCandidate } from "@/lib/matching/matcher";
 import { parsedReferenceSchema } from "@/lib/types";
 
@@ -8,6 +8,21 @@ describe("metadata similarity", () => {
     expect(normalizeText("Analisis: Café!")).toBe("analisis cafe");
     expect(levenshteinSimilarity("Analisis Sistem", "analisis sistem")).toBe(1);
     expect(jaroWinklerSimilarity("Santoso", "Santosa")).toBeGreaterThan(0.9);
+  });
+
+  it("parses surname with et al., suffixes, and last-first order", () => {
+    expect(surname("Fengli Zhang et al.")).toBe("zhang");
+    expect(surname("John Smith Jr.")).toBe("smith");
+    expect(surname("van der Berg, Johannes")).toBe("berg");
+    expect(surname("Santoso, Andi")).toBe("santoso");
+  });
+
+  it("scores a different article with a shared prefix far below a true match", () => {
+    const entry = "A Machine Learning-based Approach for Automated Vulnerability Remediation Analysis";
+    const wrong = "A Machine Learning Approach to Classify Security Patches into Vulnerability Types";
+    expect(titleSimilarity(entry, wrong)).toBeLessThan(0.6);
+    expect(titleSimilarity(entry, entry)).toBe(1);
+    expect(titleSimilarity("A Survey on Hallucination in Large Language Models", "A Survey of Hallucinations in Large Language Models")).toBeGreaterThan(0.9);
   });
 
   it("scores exact metadata above a different title", () => {
