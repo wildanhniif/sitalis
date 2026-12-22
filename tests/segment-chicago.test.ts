@@ -153,3 +153,67 @@ describe("skenario skripsi", () => {
     expect(refs).toHaveLength(2);
   });
 });
+
+describe("entri ter-wrap tanpa baris kosong", () => {
+  it("memisahkan entri APA yang nama pengarangnya berakhir titik di baris sendiri", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "SupratmanSW. Analisis Data Mining",
+      "pada Kesehatan. Jurnal Teknoif. 2021;7(1):168-189.",
+      "Sianturi, Nasari.",
+      "(2021). Tinjauan",
+      "Pustaka Sistematis.",
+      "Cogito Smart Journal.",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(2);
+    expect(refs[0]).toContain("SupratmanSW");
+    expect(refs[1]).toContain("Sianturi, Nasari");
+    expect(refs[1]).toContain("(2021)");
+  });
+
+  it("menyatu nama jurnal Vancouver dengan entri sebelumnya", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "NugrohoBR. Analisis Data",
+      "Mining pada Kesehatan.",
+      "CESS. 2011;10(4):184-201.",
+      "RahaningsihAS. Tinjauan Pustaka Sistematis.",
+      "INFOKUM. 2022;6(2):99-110.",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(2);
+    expect(refs[0]).toContain("CESS. 2011");
+    expect(refs[1]).toContain("INFOKUM. 2022");
+  });
+
+  it("menyatu judul berawalan kutip dengan daftar penulis Chicago", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "Supratman, Sinta, and Sianturi, Fina.",
+      "\"Tinjauan Pustaka Sistematis.\" CESS.10.2 (2010): 119-126.",
+      "Rahaningsih, Sekar, and Alfaris, Sari.",
+      "\"Analisis Data Mining pada Kesehatan.\" Jurnal Teknoif.4.1 (2018): 64-70.",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(2);
+    expect(refs[0]).toContain("Supratman, Sinta");
+    expect(refs[0]).toContain("Tinjauan Pustaka");
+    expect(refs[1]).toContain("Rahaningsih, Sekar");
+  });
+
+  it("menyatu baris tahun APA dengan daftar penulis 2-4 nama", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "Hartama, Sinta.",
+      "(2019). Tinjauan Pustaka Sistematis. Jurnal Teknoif.",
+      "Santoso, Yuda, & Alfaris, Sekar.",
+      "(2017). Analisis Data Mining pada Kesehatan. Cogito Smart Journal.",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(2);
+    expect(refs[0]).toContain("Hartama, Sinta");
+    expect(refs[0]).toContain("(2019)");
+    expect(refs[1]).toContain("(2017)");
+  });
+});

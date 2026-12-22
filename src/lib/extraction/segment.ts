@@ -19,7 +19,7 @@ export function extractBibliography(text: string, requireHeading = false): strin
   const end = lines.slice(start).findIndex((line) => appendixPattern.test(line));
   const section = lines.slice(start, end < 0 ? undefined : start + end)
     // Sub-kategori daftar pustaka ("A. Buku", "B. Jurnal", "C. Internet") bukan entri.
-    .filter((line) => !/^\s*[A-H]\.\s+\p{Lu}[\p{L}\s]{2,30}\s*$/u.test(line))
+    .filter((line) => !/^\s*[A-H]\.\s+(?:Buku|Jurnal|Internet|Website|Prosiding|Artikel|Bahan|Majalah|Koran|Dokumen|Lainnya|Other|Books|Journals|Articles|Websites|Web|News|Reports|Thesis|Paper)\s*$/u.test(line))
     .join("\n").trim();
   if (!section) throw new Error("Bagian Daftar Pustaka kosong. Tempel referensi secara manual.");
   return section;
@@ -43,7 +43,7 @@ function isTableHeader(line: string) {
   return hits.length >= 3;
 }
 
-function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: string): boolean {
+function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: string, prevLine?: string): boolean {
   const head = line.slice(0, 160);
   const next = (nextLine ?? "").slice(0, 80);
   const next2 = (nextLine2 ?? "").slice(0, 80);
@@ -51,25 +51,50 @@ function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: st
   const hasUrl = /https?:\/\/|www\./i.test(head);
   // Baris daftar nama yang berakhir koma/"and"/"&" biasanya berlanjut ke baris berikutnya
   const endsOpen = /(?:,|&|and)\s*$/u.test(line) && line.length < 120;
-  if (line.length < 30 && !endsOpen) return false;
+  // Baris penulis IEEE terpotong ("C. Sianturi and S.") pendek tapi sah sebagai awal entri.
+  const shortIeee = /^\s*[A-Z]\.\s*[A-Z]?\.?\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:and|&)(?:\s+[A-Z]\.\s*[A-Z]?\.?\s*(?:[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?)?)?\s*,?$/u.test(line);
+  // Baris Vancouver ("SupratmanYA. Judul") juga pendek tapi sah.
+  const shortVancouver = /^\s*[A-Z][a-z]+[A-Z]{1,3}\.\s*[A-ZÀ-Þ]/u.test(line);
+  // Baris penulis APA pendek ("Sianturi, Nasari.") juga sah.
+  const shortAuthors = /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}){0,2}\s*\.\s*$/u.test(line);
+  if (line.length < 30 && !endsOpen && !shortIeee && !shortVancouver && !shortAuthors) return false;
   // Daftar pengarang panjang (4+ nama) hampir pasti awal entri, tahun bisa 4+ baris di bawah.
   const NAME = "[A-ZÀ-Þ][\\p{L}\\p{M}\\p{Sk}'’-]+(?:\\s+(?:[A-Z]\\.?|[A-ZÀ-Þ][\\p{L}\\p{M}\\p{Sk}'’-]+)){0,2}";
   if (new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*(?:and\\s+|&\\s*)?" + NAME + "){2,}(?:,\\s*(?:and\\s+|&\\s*)?" + NAME + ")?[,.]?\\s*$", "u").test(line)) return true;
   // Baris daftar penulis berakhir "and"/"," (entri bersambung baris berikutnya).
-  if (new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*(?:and\\s+|&\\s*)?" + NAME + "){1,}(?:,\\s*)?(?:and\\s*)?$", "u").test(line)) return true;
+  // Baris daftar penulis berakhir "and"/"&"/"," (entri bersambung baris berikutnya).
+  if (new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*(?:and\\s+|&\\s*)?" + NAME + "){0,}(?:,\\s*)?(?:and\\s*|&\\s*)?$", "u").test(line)) return true;
+  // Gaya Vancouver: "NamaInisialSH. Judul" (nama digabung inisial tanpa spasi).
+  if (/^\s*[A-Z][a-z]+[A-Z]{1,3}\.\s*[A-ZÀ-Þ]/u.test(line)) return true;
+  // "SianturiC F. Judul" (inisial terpisah spasi).
+  if (/^\s*[A-Z][a-z]+[A-Z]{1,3}\s+[A-Z]{1,3}\.\s*[A-ZÀ-Þ]/u.test(line)) return true;
   // Gaya Chicago/Indonesia: "Nama, Nama, dan Nama. "Judul." ..." tanpa tahun di 3 baris awal.
   if (/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3}(?:,\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})+\s*\.\s*["“]/u.test(line)) return true;
   // Gaya IEEE: "A. B. Nama (and C. D. Nama), "Judul," ..." tanpa tahun di baris awal.
+  // Baris daftar penulis IEEE bisa terpotong: "C. Sianturi and S." (nama berikutnya di baris lain).
+  if (/^\s*[A-Z]\.\s*[A-Z]?\.?\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:and|&)(?:\s+[A-Z]\.\s*[A-Z]?\.?\s*(?:[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?)?)?\s*,?$/u.test(line)) return true;
   if (/^\s*[A-Z]\.\s*[A-Z]?\.?\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:and|&)\s+[A-Z]\.\s*[A-Z]?\.?\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\s*,/u.test(line)) return true;
   if (!hasYear && !hasUrl) return false;
+  // Nama jurnal ("Jurnal Teknoif. 2018;...", "Cogito Smart Journal. 2018;...")
+  // bukan awal entri: kata pertama atau terakhir sebelum ". Tahun" adalah kata jurnal.
+  const journalTail = line.match(/^\s*(.*?)\s*\.\s*(?:\(|\d{4})/u);
+  const isJournalName = !!journalTail && /(?:Jurnal|Journal|Prosiding|Proceedings|Conference|International|National|Seminar|Konferensi|Media|Bulletin|Annals|Review|Reports|Transactions)/iu.test(journalTail[1].trim().split(/\s+/)[0]) || !!journalTail && /(?:Jurnal|Journal|Prosiding|Proceedings|Conference|International|National|Seminar|Konferensi|Media|Bulletin|Annals|Review|Reports|Transactions)/iu.test(journalTail[1].trim().split(/\s+/).slice(-1)[0]);
+  if (isJournalName) return false;
+  // "Nama, Nama." / "Nama, Nama, & Nama." berakhir titik (penulis APA, tahun di baris berikutnya).
+  if (/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}){0,1}\s*\.\s*$/u.test(line)) return true;
   // Pola nama pengarang: "Nama, A." atau "Nama, A., & B." atau "Nama." / "Nama et al." diikuti tahun.
   return /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?(?:\s*,\s*(?:&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3},\s+[A-Z]\./u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){1,3}\.\s+\(/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3}(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3})*(?:,\s*et\sal)?\s*\(/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3}(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-Z]{1,3}){2,}/u.test(line) ||
-    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s+(?:\(|\d{4})/u.test(line) ||
+    // Nama jurnal ("CESS. 2011;...") bukan awal entri (tahun diikuti ";").
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s+(?:\(|\d{4})/u.test(line) && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s+\d{4}\s*;/u.test(line) ||
+    // "Nama, Nama (Nama){0,3}. (Tahun)" atau "Nama, Nama. Tahun" (APA wrapped).
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3}\.\s*(?:\(|\d{4})/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\set\sal\.?\s+\d{4}/u.test(line) ||
-    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3}\.\s*(?:\d{4}|$)/u.test(line) ||
+    // Nama jurnal ("Jurnal Teknoif. 2018;...") bukan awal entri.
+    // Tanpa tahun: hanya awal entri jika baris sebelumnya BUKAN akhir kalimat (judul).
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3}\.\s*(?:\d{4}|$)/u.test(line) && (/\d{4}/u.test(line) || !/,/u.test(line) && !/[."]\s*$/u.test(prevLine ?? "") || (prevLine ?? "").length === 0) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2})*\s*,?\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\.\s*(?:\d{4}|$)/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2})+,?\s*(?:and\s*)?$/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2})*[,.]?\s*$/u.test(line) ||
@@ -77,12 +102,16 @@ function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: st
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s+et\s+al\.?\s+\.?\s*\d{4}/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}){2,}[,.]?\s*$/u.test(line) ||
     /^\s*[a-z]+[A-Z]\w*\.\s*(?:\(|\d{4})/u.test(line) ||
+    // "(2021). Judul" -- baris tahun APA yang terpisah dari nama pengarang.
+    // Tidak berlaku jika baris sebelumnya adalah kelanjutan daftar penulis.
+    /^\s*\(\d{4}[a-z]?\)\s*[.,]?\s*[A-ZÀ-Þ"“]/u.test(line) && !/^(?:&|and|dan)\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s*,?/u.test(prevLine ?? "") && !new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*(?:and\\s+|&\\s*)?" + NAME + "){2,}(?:,\\s*(?:and\\s+|&\\s*)?" + NAME + ")?[,.]?\\s*$", "u").test(prevLine ?? "") && !/^\s*(?:(?:and|&|dan)\s+)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}){0,3}\s*\.\s*$/u.test(prevLine ?? "") ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\s+and\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\.\s*(?:\d{4}|\()/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3}(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})*(?:,\s*(?:and|dan|&)\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})?\s*\.\s*["“]/u.test(line) ||
     // Entri web murni: baris hanya URL (boleh diikuti keterangan akses), tanpa judul sebelum URL.
     /^\s*https?:\/\/\S+(?:\s*\((?:diakses|accessed)[^)]*\))?\s*$/i.test(line) ||
     // Entri yang dibungkus tanda kutip atau markdown underscore (hasil salin dari Word): "Nama, ... (Tahun): hal."
-    /^\s*["“_][A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s*[,._\p{Lu}]/u.test(line) && /\b\d{4}\b/.test(line) ||
+    // Judul berawalan kutip bukan awal entri jika baris sebelumnya daftar penulis.
+    /^\s*["“_][A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s*[,._\p{Lu}]/u.test(line) && /\b\d{4}\b/.test(line) && !endsWithOpenAuthor(prevLine ?? "") && !/^\s*(?:(?:and|&|dan)\s+)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}){0,3}\s*\.\s*$/u.test(prevLine ?? "") ||
     /^\s*www\./i.test(line);
 }
 
@@ -92,7 +121,7 @@ function endsWithOpenAuthor(line: string) {
 
 function beginsReference(line: string) {
   return numberingPattern.test(line) ||
-    (/^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240 && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)*\s*,\s*\d{4}/u.test(line) && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+[\s,]+(?:\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{4})/u.test(line));
+    (/^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:,\s+(?:[A-Z]\.?|[A-Z][\p{L}'’-]+))?(?:\s+(?:&|dan|and)\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+|(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)+)*[,.\s]*\(?\d{4}[a-z]?\)?/u.test(line) && line.length < 240 && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)*\s*,\s*\d{4}/u.test(line) && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+[\s,]+(?:\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{4})/u.test(line) && !/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s+\d{4}\s*;/u.test(line));
 }
 
 function stripNumbering(value: string) {
@@ -151,17 +180,21 @@ export function splitReferences(section: string): string[] {
     }
     const prev = index > 0 ? lines[index - 1] : "";
     const isTitleContinuation = /:$/.test(prev) && /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+,/u.test(line);
-    const isNameContinuation = /[\p{L}]$/u.test(prev) &&
+    const isNameContinuation = (/[\p{L}]$|,\s*$/u.test(prev)) &&
       !/https?:\/\/|\d$|[.)]$/.test(prev) &&
-      (/^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]{2,},/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*["“]/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*["“]/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){2,3}\.\s*["“]/u.test(line));
+      (/^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]{2,},/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*["“]/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*["“]/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){2,3}\.\s*["“]/u.test(line) ||
+        // "and Hartama, Budi." / "and S. Rahaningsih," setelah daftar penulis bersambung.
+        /^(?:and|&|dan)\s+(?:[A-Z]\.\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+/u.test(line));
     const isLastAuthor = endsWithOpenAuthor(prev) && (
       /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+,\s+[A-Z]\.\s*\d{4}/u.test(line) ||
       /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*\d{4}/u.test(line) ||
-      /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?[,.]/u.test(line)
+      /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?[,.]/u.test(line) ||
+      // "S. Rahaningsih," (inisial di depan) setelah "W. Alfaris and" (daftar terpotong).
+      /^[A-Z]\.\s*[A-Z]?\.?\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s*,/u.test(line)
     );
     const isUrlContinuation = /^https?:\/\/|www\./i.test(line) &&
       (/https?:\/\/\s*$|www\.\s*$/i.test(prev) || /(?:diakses|accessed)\s+(?:pada\s+)?[^,]+,\s*dari\s*$|dari\s*$/i.test(prev));
-    if (!isNameContinuation && !isTitleContinuation && !isLastAuthor && !isUrlContinuation && (beginsReference(line) || (!tableMode && looksLikeReferenceStart(line, lines[index + 1], lines[index + 2]))) && current) flush();
+    if (!isNameContinuation && !isTitleContinuation && !isLastAuthor && !isUrlContinuation && (beginsReference(line) || (!tableMode && looksLikeReferenceStart(line, lines[index + 1], lines[index + 2], prev))) && current) flush();
     current += `${current ? " " : ""}${line}`;
     blankLines = 0;
   }
