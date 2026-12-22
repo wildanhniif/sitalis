@@ -51,7 +51,13 @@ function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: st
   if (line.length < 30 && !endsOpen) return false;
   // Daftar pengarang panjang (4+ nama) hampir pasti awal entri, tahun bisa 4+ baris di bawah.
   const NAME = "[A-ZÀ-Þ][\\p{L}\\p{M}\\p{Sk}'’-]+(?:\\s+(?:[A-Z]\\.?|[A-ZÀ-Þ][\\p{L}\\p{M}\\p{Sk}'’-]+)){0,2}";
-  if (new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*" + NAME + "){2,}[,.]?\\s*$", "u").test(line)) return true;
+  if (new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*(?:and\\s+|&\\s*)?" + NAME + "){2,}(?:,\\s*(?:and\\s+|&\\s*)?" + NAME + ")?[,.]?\\s*$", "u").test(line)) return true;
+  // Baris daftar penulis berakhir "and"/"," (entri bersambung baris berikutnya).
+  if (new RegExp("^\\s*" + NAME + "\\s*,\\s*" + NAME + "(?:\\s*,\\s*(?:and\\s+|&\\s*)?" + NAME + "){1,}(?:,\\s*)?(?:and\\s*)?$", "u").test(line)) return true;
+  // Gaya Chicago/Indonesia: "Nama, Nama, dan Nama. "Judul." ..." tanpa tahun di 3 baris awal.
+  if (/^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3}(?:,\s*(?:and\s+|&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})+\s*\.\s*["“]/u.test(line)) return true;
+  // Gaya IEEE: "A. B. Nama (and C. D. Nama), "Judul," ..." tanpa tahun di baris awal.
+  if (/^\s*[A-Z]\.\s*[A-Z]?\.?\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:and|&)\s+[A-Z]\.\s*[A-Z]?\.?\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\s*,/u.test(line)) return true;
   if (!hasYear && !hasUrl) return false;
   // Pola nama pengarang: "Nama, A." atau "Nama, A., & B." atau "Nama." / "Nama et al." diikuti tahun.
   return /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?(?:\s*,\s*(?:&\s*)?[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3},\s+[A-Z]\./u.test(line) ||
@@ -69,6 +75,7 @@ function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: st
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}(?:\s*,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,2}){2,}[,.]?\s*$/u.test(line) ||
     /^\s*[a-z]+[A-Z]\w*\.\s*(?:\(|\d{4})/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\s+and\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\.\s*(?:\d{4}|\()/u.test(line) ||
+    /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3}(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})*(?:,\s*(?:and|dan|&)\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})?\s*\.\s*["“]/u.test(line) ||
     /^\s*www\./i.test(line);
 }
 
@@ -139,11 +146,11 @@ export function splitReferences(section: string): string[] {
     const isTitleContinuation = /:$/.test(prev) && /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+,/u.test(line);
     const isNameContinuation = /[\p{L}]$/u.test(prev) &&
       !/https?:\/\/|\d$|[.)]$/.test(prev) &&
-      /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]{2,},/u.test(line);
+      (/^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]{2,},/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*["“]/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*["“]/u.test(line) || /^[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){2,3}\.\s*["“]/u.test(line));
     const isLastAuthor = endsWithOpenAuthor(prev) && (
       /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+,\s+[A-Z]\.\s*\d{4}/u.test(line) ||
       /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*\d{4}/u.test(line) ||
-      /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+){0,3}[,.]/u.test(line)
+      /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?[,.]/u.test(line)
     );
     const isUrlContinuation = /^https?:\/\/|www\./i.test(line) && /https?:\/\/\s*$|www\.\s*$/i.test(prev);
     if (!isNameContinuation && !isTitleContinuation && !isLastAuthor && !isUrlContinuation && (beginsReference(line) || (!tableMode && looksLikeReferenceStart(line, lines[index + 1], lines[index + 2]))) && current) flush();
