@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitReferences } from "../src/lib/extraction/segment";
+import { splitReferences, needsAiSegmentation } from "../src/lib/extraction/segment";
 
 describe("segmentasi gaya Chicago/Indonesia dan IEEE", () => {
   it("memecah daftar pustaka gaya Chicago/Indonesia (Nama, Nama, dan Nama. \"Judul.\")", () => {
@@ -60,5 +60,23 @@ describe("segmentasi gaya Chicago/Indonesia dan IEEE", () => {
     const refs = splitReferences(section);
     expect(refs).toHaveLength(1);
     expect(refs[0]).toContain("Sari, Y. R.");
+  });
+});
+
+describe("deteksi segmentasi belum selesai", () => {
+  it("menandai daftar yang entri rata-ratanya jauh lebih panjang dari wajar", () => {
+    // 20 entri yang salah digabung jadi 4 blok x ~1100 karakter
+    const apa20 = Array.from({ length: 20 }, (_, i) =>
+      `Penulis${i + 1}, A. B., & Penulis${i + 1}Lain, C. (${2015 + (i % 8)}). Judul penelitian nomor ${i + 1} tentang clustering data kesehatan. Jurnal Contoh ${i % 5 + 1}(${i % 3 + 1}), ${100 + i}-${110 + i}. doi:10.1234/j.${i}`
+    ).join(" ");
+    const wrong4 = [0, 1, 2, 3].map((i) => apa20.slice(i * 1100, (i + 1) * 1100)).filter(Boolean);
+    expect(needsAiSegmentation(apa20, wrong4)).toBe(true);
+  });
+
+  it("tidak menandai daftar yang pemisahannya sudah benar", () => {
+    const refs = Array.from({ length: 15 }, (_, i) =>
+      `Penulis${i + 1}, A. B., & Penulis${i + 1}Lain, C. (${2015 + (i % 8)}). Judul penelitian nomor ${i + 1} tentang clustering. Jurnal Contoh ${i % 5 + 1}(${i % 3 + 1}), ${100 + i}-${120 + i}.`
+    );
+    expect(needsAiSegmentation(refs.join("\n\n"), refs)).toBe(false);
   });
 });

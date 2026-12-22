@@ -178,6 +178,9 @@ export function needsAiSegmentation(section: string, references: string[]): bool
   if (!references.length) return trimmed.length > 120;
   if (references.length <= 2 && trimmed.length > 500) return true;
   if (references.some((item) => item.length > 1200)) return true;
+  // Entri rata-rata jauh lebih panjang dari wajar (150-400 karakter) menandakan
+  // beberapa entri menyatu: 20 referensi yang terdeteksi 4 biasanya beratternya di sini.
+  if (references.length >= 3 && trimmed.length / references.length > 700) return true;
   const numbered = trimmed.split("\n").filter((line) => numberedStartPattern.test(line)).length;
   if (numbered >= 3 && references.length * 2 <= numbered) return true;
   const inlineNumbering = (trimmed.match(/(?:^|\s)(?:\[\d+\]|\d{1,3}[.)]?)\s+\p{Lu}/gu) ?? []).length;
