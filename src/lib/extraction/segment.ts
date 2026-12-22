@@ -17,7 +17,10 @@ export function extractBibliography(text: string, requireHeading = false): strin
     return text.trim();
   }
   const end = lines.slice(start).findIndex((line) => appendixPattern.test(line));
-  const section = lines.slice(start, end < 0 ? undefined : start + end).join("\n").trim();
+  const section = lines.slice(start, end < 0 ? undefined : start + end)
+    // Sub-kategori daftar pustaka ("A. Buku", "B. Jurnal", "C. Internet") bukan entri.
+    .filter((line) => !/^\s*[A-H]\.\s+\p{Lu}[\p{L}\s]{2,30}\s*$/u.test(line))
+    .join("\n").trim();
   if (!section) throw new Error("Bagian Daftar Pustaka kosong. Tempel referensi secara manual.");
   return section;
 }
@@ -76,6 +79,10 @@ function looksLikeReferenceStart(line: string, nextLine?: string, nextLine2?: st
     /^\s*[a-z]+[A-Z]\w*\.\s*(?:\(|\d{4})/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\s+and\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?\.\s*(?:\d{4}|\()/u.test(line) ||
     /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3}(?:,\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})*(?:,\s*(?:and|dan|&)\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+(?:[A-Z]\.?|[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)){0,3})?\s*\.\s*["“]/u.test(line) ||
+    // Entri web murni: baris hanya URL (boleh diikuti keterangan akses), tanpa judul sebelum URL.
+    /^\s*https?:\/\/\S+(?:\s*\((?:diakses|accessed)[^)]*\))?\s*$/i.test(line) ||
+    // Entri yang dibungkus tanda kutip atau markdown underscore (hasil salin dari Word): "Nama, ... (Tahun): hal."
+    /^\s*["“_][A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s*[,._\p{Lu}]/u.test(line) && /\b\d{4}\b/.test(line) ||
     /^\s*www\./i.test(line);
 }
 
@@ -152,7 +159,8 @@ export function splitReferences(section: string): string[] {
       /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+\.\s*\d{4}/u.test(line) ||
       /^\s*[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+(?:\s+[A-ZÀ-Þ][\p{L}\p{M}\p{Sk}'’-]+)?[,.]/u.test(line)
     );
-    const isUrlContinuation = /^https?:\/\/|www\./i.test(line) && /https?:\/\/\s*$|www\.\s*$/i.test(prev);
+    const isUrlContinuation = /^https?:\/\/|www\./i.test(line) &&
+      (/https?:\/\/\s*$|www\.\s*$/i.test(prev) || /(?:diakses|accessed)\s+(?:pada\s+)?[^,]+,\s*dari\s*$|dari\s*$/i.test(prev));
     if (!isNameContinuation && !isTitleContinuation && !isLastAuthor && !isUrlContinuation && (beginsReference(line) || (!tableMode && looksLikeReferenceStart(line, lines[index + 1], lines[index + 2]))) && current) flush();
     current += `${current ? " " : ""}${line}`;
     blankLines = 0;

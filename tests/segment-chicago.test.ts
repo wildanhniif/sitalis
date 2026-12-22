@@ -100,3 +100,56 @@ describe("pemotongan lampiran", () => {
     expect(refs[0]).toContain("Sari, Y. R.");
   });
 });
+
+describe("skenario skripsi", () => {
+  it("memotong sub-kategori daftar pustaka (A. Buku, B. Jurnal)", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "A. Buku",
+      "Kadir, A. (2015). Pengenalan Sistem Informasi. Yogyakarta: Andi.",
+      "B. Jurnal",
+      "Nasari, F. (2016). Penerapan Algoritma K-Means. Cogito 2.2, 108-119.",
+      "C. Internet",
+      "Kompas. (2025, April 29). Tersangka Bullying. Diakses dari https://kompas.com/artikel",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(3);
+    expect(refs[0]).toContain("Kadir");
+    expect(refs[0]).not.toContain("A. Buku");
+  });
+
+  it("memisahkan entri web murni yang hanya berisi URL", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "https://kompas.com/artikel-1 (diakses 15 April 2025)",
+      "https://detik.com/artikel-2 (diakses 16 April 2025)",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(2);
+    expect(refs[0]).toContain("kompas.com");
+    expect(refs[1]).toContain("detik.com");
+  });
+
+  it("menempelkan URL kembali ke entri yang menyebut Diakses dari", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "Kompas. (2025, April 29). Tersangka Bullying PPDS. Diakses pada 15 April 2026, dari",
+      "https://nasional.kompas.com/read/2025/04/29/tersangka-bullying-ppds-undip-",
+      "lulus-lebih-cepat",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(1);
+    expect(refs[0]).toContain("Kompas");
+    expect(refs[0]).toContain("https://");
+  });
+
+  it("memisahkan entri yang dibungkus tanda kutip", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "\"Nasari, Fina. Penerapan Algoritma K-Means. Cogito 2.2 (2016): 108-119.\"",
+      "\"Setyaningtyas, Sekar. Tinjauan Pustaka. Teknoif 10.2 (2022): 52-61.\"",
+    ].join("\n");
+    const refs = splitReferences(extractBibliography(text, true));
+    expect(refs).toHaveLength(2);
+  });
+});
