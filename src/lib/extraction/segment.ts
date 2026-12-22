@@ -1,5 +1,5 @@
 const headingPattern = /^\s*(?:daftar\s+(?:pustaka|referensi)|(?:R\s?E\s?F\s?E\s?R\s?E\s?N\s?S\s?I)|(?:R\s?E\s?F\s?E\s?R\s?E\s?N\s?C\s?E\s?S)|(?:B\s?I\s?B\s?L\s?I\s?O\s?G\s?R\s?A\s?P\s?H\s?Y))\s*:?\s*$/i;
-const appendixPattern = /^\s*(?:lampiran|appendix|appendices)\b|^\s*[A-H]\s+[A-Z][A-Za-z ]{8,}$/i;
+const appendixPattern = /^\s*(?:lampiran|appendix|appendices)\b|^\s*[A-H]\s+[A-Z][A-Za-z ]{8,}$|^\s*(?:biodata(?:\s+penulis)?|riwayat\s+hidup(?:\s+penulis)?|profil\s+penulis)\s*$/i;
 const numberingPattern = /^(?:\[\d+\]|\d{1,2}[.)]?)\s+/;
 const numberedStartPattern = /^\s*(?:\[\d+\]|\d{1,3}[.)]?)\s+\S/;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitReferences, needsAiSegmentation } from "../src/lib/extraction/segment";
+import { extractBibliography, splitReferences, needsAiSegmentation } from "../src/lib/extraction/segment";
 
 describe("segmentasi gaya Chicago/Indonesia dan IEEE", () => {
   it("memecah daftar pustaka gaya Chicago/Indonesia (Nama, Nama, dan Nama. \"Judul.\")", () => {
@@ -78,5 +78,25 @@ describe("deteksi segmentasi belum selesai", () => {
       `Penulis${i + 1}, A. B., & Penulis${i + 1}Lain, C. (${2015 + (i % 8)}). Judul penelitian nomor ${i + 1} tentang clustering. Jurnal Contoh ${i % 5 + 1}(${i % 3 + 1}), ${100 + i}-${120 + i}.`
     );
     expect(needsAiSegmentation(refs.join("\n\n"), refs)).toBe(false);
+  });
+});
+
+describe("pemotongan lampiran", () => {
+  it("memotong lampiran BIODATA PENULIS dari daftar pustaka", () => {
+    const text = [
+      "DAFTAR PUSTAKA",
+      "Sari, Y. R., et al. (2020). Penerapan Algoritma K-Means. CESS 5(2), 192,",
+      "doi:10.24114/cess.v5i2.18519.",
+      "BIODATA PENULIS",
+      "Penulis : Pertama",
+      "Nama : Dian Ahsana Matsway",
+      "Email : ahsanadian74@gmail.com",
+    ].join("\n");
+    const section = extractBibliography(text, true);
+    expect(section).not.toContain("BIODATA");
+    expect(section).not.toContain("ahsanadian74");
+    const refs = splitReferences(section);
+    expect(refs).toHaveLength(1);
+    expect(refs[0]).toContain("Sari, Y. R.");
   });
 });
